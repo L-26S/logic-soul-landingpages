@@ -533,5 +533,24 @@ footer a:hover{color:var(--gold)}
   activate("prepare");
 })();
 
+// OpenAI Ads: __oppref-Cookie an den Shopify-Checkout-Link weiterreichen,
+// damit die Conversion später serverseitig zugeordnet werden kann.
+(function () {
+  function getCookie(name) {
+    var match = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+    return match ? decodeURIComponent(match[1]) : null;
+  }
+  document.querySelectorAll(".js-shopify-monthly").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var oppref = getCookie("__oppref");
+      if (!oppref) return;
+      try {
+        var url = new URL(a.href);
+        url.searchParams.set("oppref", oppref);
+        a.href = url.toString();
+      } catch (e) { /* falls URL-Parsing scheitert, Link unverändert lassen */ }
+    });
+  });
+})();
 </script>
 </body></html>
