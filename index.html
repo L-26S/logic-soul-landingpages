@@ -45,6 +45,8 @@ h1 em,h2 em,.quote em{font-style:italic;color:var(--gold-dark)}
 .hero h1 em,.quoteBand .quote em,.cards h2 em,.offer h2 em{color:var(--gold)}
 h2{font-size:clamp(1.6rem,2.8vw,2.2rem);line-height:1.3;margin:.9rem 0 1.5rem}
 .eyebrow,.kicker,.planEyebrow,.num,.pl,.journey-label,.teaser-eyebrow{font-size:.55rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);font-weight:400;display:block}
+.heroChips{display:flex;flex-wrap:wrap;gap:.5rem;font-size:.78rem;font-weight:500;letter-spacing:.01em;color:rgba(255,255,255,.78);margin:1.25rem 0 1.5rem}
+.heroChips span{color:var(--gold)}
 .lead{font-size:.92rem;line-height:2;color:var(--mid);max-width:680px}
 
 /* BUTTONS – eckig, uppercase, weit gesperrt */
@@ -211,6 +213,15 @@ footer{background:var(--navy);border-top:1px solid rgba(197,160,89,.15);padding:
 footer a{color:rgba(255,255,255,.35)}
 footer a:hover{color:var(--gold)}
 
+.stickyBar{position:fixed;left:0;right:0;bottom:0;z-index:600;background:var(--navy);border-top:1px solid rgba(197,160,89,.3);box-shadow:0 -8px 30px rgba(0,0,0,.25);transform:translateY(100%);transition:transform .3s ease}
+.stickyBar.show{transform:translateY(0)}
+.stickyBarInner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.stickyBarPrice{font-size:.78rem;color:rgba(255,255,255,.85);line-height:1.3}
+.stickyBarPrice strong{color:var(--gold);font-weight:500;font-size:.95rem}
+.stickyBarPrice span{display:block;font-size:.62rem;color:rgba(255,255,255,.45);margin-top:.1rem}
+.stickyBarBtn{background:var(--gold);color:#fff;padding:.75rem 1.3rem;font-size:.6rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;flex-shrink:0;transition:background .2s}
+.stickyBarBtn:hover{background:var(--gold-dark)}
+body.stickyBarVisible{padding-bottom:58px}
 @media(max-width:1024px){
   .wrap{padding-left:1.5rem;padding-right:1.5rem}
   .heroGrid,.compare,.check,.cardsGrid,.plans,.businessBox,.scenario-panel.active{grid-template-columns:1fr}
@@ -245,6 +256,7 @@ footer a:hover{color:var(--gold)}
 <div class="eyebrow">ALMA · Dein digitaler Sparringspartner für Führung</div>
 <h1>Du brauchst nicht noch eine KI, <em>die dir sagt, was du tun sollst.</em></h1>
 <p>Du brauchst manchmal jemanden, der mit dir herausfindet, <em>wie du führen willst.</em> ALMA begleitet dich vor, während und nach schwierigen Führungssituationen – als digitaler Sparringspartner.</p>
+<div class="heroChips">Vorbereiten <span>·</span> Widerstand üben <span>·</span> Sparring <span>·</span> Nachbereiten</div>
 <div class="ctas"><a class="btn primary" href="#demo">ALMA erleben →</a><a class="btn secondary" href="#warum">Warum ALMA?</a></div>
 <div class="micro">Für schwierige Gespräche, Konflikte, Entscheidungen und die Momente danach.</div>
 </div>
@@ -440,8 +452,6 @@ footer a:hover{color:var(--gold)}
 <div class="card"><strong>Handlungsfähiger</strong><p>Auch dann, wenn dein Gegenüber anders reagiert als erwartet.</p></div>
 </div></div></section>
 
-<section class="section cards"><div class="wrap cardsGrid"><div><div class="kicker">ALMA + Karten</div><h2>Und was hilft dir, wenn mitten im Konflikt keine Zeit für Sparring bleibt?</h2><p class="lead">Dann kommt die Karte ins Spiel. ALMA begleitet dich vor und nach dem Moment. Die Karte unterbricht dein Muster im Moment.</p><p><strong>ALMA → Sparring & Entwicklung</strong><br>Karten → Pattern Interrupt<br>Workbook → Vertiefung<br>Reflexionscheck → Entwicklung sichtbar machen</p></div><div class="stack"><div class="fake"><small>Selbstreflexion</small><h4>Was ist gerade Beobachtung – und was bereits Bewertung?</h4></div><div class="fake"><small>Führung im Moment</small><h4>Welche Haltung möchtest du jetzt verkörpern?</h4></div><div class="fake"><small>Logic | Soul</small><h4>Was brauchst du, um gerade nicht sofort zu reagieren?</h4></div></div></div></section>
-
 
 <section class="offer section" id="angebot">
   <div class="wrap">
@@ -507,6 +517,13 @@ footer a:hover{color:var(--gold)}
 
 <footer><div class="wrap" style="display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;align-items:center"><span>© 2026 Logic | Soul · Yana Thomée</span><span style="display:flex;gap:1.75rem;flex-wrap:wrap"><a href="https://logic-soul.com/datenschutz/">Datenschutz</a><a href="https://logic-soul.com/widerruf/">Vertrag widerrufen</a><a href="https://logic-soul.com/kontakt/">Kontakt</a></span></div></footer>
 
+<div class="stickyBar" id="stickyBar">
+  <div class="wrap stickyBarInner">
+    <div class="stickyBarPrice">Erster Monat <strong>44,90 €</strong><span>danach 89 € / Monat, monatlich kündbar</span></div>
+    <a class="stickyBarBtn planBtn js-shopify-monthly" href="https://shop.logic-soul.com/products/alma-einzellizenz" target="_blank" rel="noopener" aria-label="ALMA für 44,90 € im ersten Monat starten">Jetzt starten →</a>
+  </div>
+</div>
+
 <script>
 (function(){
   const tabs = document.querySelectorAll(".tab[data-tab]");
@@ -560,6 +577,43 @@ footer a:hover{color:var(--gold)}
       } catch (e) { /* falls URL-Parsing scheitert, Link unverändert lassen */ }
     });
   });
+})();
+
+// Sticky-Bottom-Bar: erscheint, sobald der Hero-Bereich verlassen wird,
+// verschwindet wieder, solange die eigentliche Angebots-Box im Blickfeld ist
+// (kein doppelter Kauf-Button gleichzeitig sichtbar).
+(function () {
+  var bar = document.getElementById("stickyBar");
+  var hero = document.querySelector(".hero");
+  var angebot = document.getElementById("angebot");
+  if (!bar || !hero) return;
+
+  var pastHero = false;
+  var inAngebot = false;
+
+  function update() {
+    var show = pastHero && !inAngebot;
+    bar.classList.toggle("show", show);
+    document.body.classList.toggle("stickyBarVisible", show);
+  }
+
+  new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (e) { pastHero = !e.isIntersecting; });
+      update();
+    },
+    { threshold: 0 }
+  ).observe(hero);
+
+  if (angebot) {
+    new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (e) { inAngebot = e.isIntersecting; });
+        update();
+      },
+      { threshold: 0.3 }
+    ).observe(angebot);
+  }
 })();
 </script>
 </body></html>
