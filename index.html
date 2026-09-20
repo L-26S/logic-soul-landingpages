@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta name="p:domain_verify" content="3656fd6cdba0e94ecf25125be281e217"/>
 <script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f)}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"Kvpt4LE5iAAupBNSu4nZcn",debug:true});</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -211,6 +210,14 @@ h2{font-size:clamp(1.6rem,2.8vw,2.2rem);line-height:1.3;margin:.9rem 0 1.5rem}
 
 /* FOOTER */
 footer{background:var(--navy);border-top:1px solid rgba(197,160,89,.15);padding:2rem 0;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+.legalOverlay{display:none;position:fixed;inset:0;background:rgba(13,27,42,.6);backdrop-filter:blur(4px);z-index:900;align-items:center;justify-content:center;padding:1.5rem}
+.legalOverlay.open{display:flex}
+.legalBox{background:#fff;max-width:520px;width:100%;max-height:80vh;overflow-y:auto;border-top:2px solid var(--gold)}
+.legalBoxHead{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 1.5rem;border-bottom:1px solid var(--border)}
+.legalBoxHead h3{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--navy);font-weight:400;margin:0}
+.legalBoxHead button{background:none;border:1px solid var(--border);width:28px;height:28px;cursor:pointer;color:var(--dim);font-size:.9rem;line-height:1}
+.legalBoxBody{padding:1.5rem;font-size:.8rem;line-height:1.85;color:var(--mid);text-transform:none;letter-spacing:normal}
+.legalBoxBody p{margin:0 0 .9rem}
 footer a{color:rgba(255,255,255,.35)}
 footer a:hover{color:var(--gold)}
 
@@ -516,7 +523,23 @@ body.stickyBarVisible{padding-bottom:58px}
 </section>
 
 
-<footer><div class="wrap" style="display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;align-items:center"><span>© 2026 Logic | Soul · Yana Thomée</span><span style="display:flex;gap:1.75rem;flex-wrap:wrap"><a href="https://logic-soul.com/datenschutz/">Datenschutz</a><a href="https://logic-soul.com/widerruf/">Vertrag widerrufen</a><a href="https://logic-soul.com/kontakt/">Kontakt</a></span></div></footer>
+<footer><div class="wrap" style="display:flex;flex-direction:column;gap:1.25rem">
+  <div style="text-align:center;font-size:.72rem;letter-spacing:.02em;text-transform:none;color:rgba(255,255,255,.6)">Du willst ALMA für dein Unternehmen einführen? <a href="https://logic-soul.com/kontakt/" style="color:var(--gold);font-weight:500">Dann buch ein Erstgespräch →</a></div>
+  <div style="display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;align-items:center"><span>© 2026 Logic | Soul · Yana Thomée</span><span style="display:flex;gap:1.75rem;flex-wrap:wrap"><a href="#" id="impressumLink">Impressum</a><a href="https://logic-soul.com/datenschutz/">Datenschutz</a><a href="https://logic-soul.com/widerruf/">Vertrag widerrufen</a><a href="https://logic-soul.com/kontakt/">Kontakt</a></span></div>
+</div></footer>
+
+<div class="legalOverlay" id="impressumOverlay">
+  <div class="legalBox">
+    <div class="legalBoxHead"><h3>Impressum</h3><button id="impressumClose" aria-label="Schließen">✕</button></div>
+    <div class="legalBoxBody">
+      <p>Yana Thomée<br>Hölzleswiesen 13<br>70619 Stuttgart<br>Deutschland</p>
+      <p>Tel.: +4917620495934<br>E-Mail: <a href="mailto:hello@logic-soul.com" style="color:var(--gold-dark)">hello@logic-soul.com</a></p>
+      <p>Umsatzsteuer-Identifikationsnummer: DE368068146</p>
+      <p>Wir sind zur Teilnahme an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle weder verpflichtet noch bereit.</p>
+      <p style="font-size:.72rem;color:var(--dim)">Stand: 07.06.2026</p>
+    </div>
+  </div>
+</div>
 
 <div class="stickyBar" id="stickyBar">
   <div class="wrap stickyBarInner">
@@ -615,6 +638,22 @@ body.stickyBarVisible{padding-bottom:58px}
       { threshold: 0.3 }
     ).observe(angebot);
   }
+})();
+
+// Impressum-Modal
+(function () {
+  var link = document.getElementById("impressumLink");
+  var overlay = document.getElementById("impressumOverlay");
+  var closeBtn = document.getElementById("impressumClose");
+  if (!link || !overlay) return;
+  link.addEventListener("click", function (e) {
+    e.preventDefault();
+    overlay.classList.add("open");
+  });
+  function close() { overlay.classList.remove("open"); }
+  closeBtn.addEventListener("click", close);
+  overlay.addEventListener("click", function (e) { if (e.target === overlay) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
 })();
 </script>
 </body></html>
