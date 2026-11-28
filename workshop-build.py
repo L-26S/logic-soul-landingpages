@@ -12,7 +12,7 @@ VIDEO = '--video' in sys.argv
 ANMELDE_LINK = '[LINK ZUR ANMELDUNG]'  # ablefy-Link, sobald vorhanden
 
 SRC = pathlib.Path(glob.glob('/mnt/user-data/outputs/artifacts/06ac0a91-*/project/Main.dc.html')[0])
-OUT = pathlib.Path('/home/claude/logic-soul-landingpages/workshop')
+OUT = pathlib.Path(__file__).resolve().parent / 'workshop'
 SITE = 'https://workshop.logic-soul.com'
 
 s = SRC.read_text(encoding='utf-8')
