@@ -11,7 +11,8 @@ OFFEN = '--offen' in sys.argv
 VIDEO = '--video' in sys.argv
 ANMELDE_LINK = '[LINK ZUR ANMELDUNG]'  # ablefy-Link, sobald vorhanden
 
-SRC = pathlib.Path(glob.glob('/mnt/user-data/outputs/artifacts/06ac0a91-*/project/Main.dc.html')[0])
+import os
+SRC = pathlib.Path(os.environ.get('WS_SRC') or pathlib.Path(__file__).resolve().parent / 'src' / 'Main.dc.html')
 OUT = pathlib.Path(__file__).resolve().parent / 'workshop'
 SITE = 'https://workshop.logic-soul.com'
 
