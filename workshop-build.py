@@ -36,6 +36,7 @@ blobs = {
     '98b34a2259574f5c5a36f7f92863d034': '/fonts/dm-sans.woff2',
     '841e27ea38d8188c7862b4a9ee900cb9': '/fonts/playfair-display.woff2',
     '61499b5516d509f50b1520f5d93a5649': '/fonts/playfair-display-italic.woff2',
+    'yana-avatar': '/img/yana-avatar.jpg',
     'e86ae3a1ed228cbfe11968d11e46cc69': '/img/yana-thomee.jpg',
     '78dfb9912f742f10fb35b73b49d65848': '/img/arbeitsbuch-tag-1.jpg',
     'ec840bc419a77e6f5ba8acf834a333e2': '/img/arbeitsbuch-tag-3.jpg',
@@ -134,6 +135,7 @@ for a, b in [('/home/claude/fontdl/dmsans.woff2', 'fonts/dm-sans.woff2'),
              ('/home/claude/fontdl/playfair-italic.woff2', 'fonts/playfair-display-italic.woff2'),
              ('/home/claude/fontdl/OFL.txt', 'fonts/OFL.txt'),
              ('/mnt/user-data/outputs/yana-portraet.jpg', 'img/yana-thomee.jpg'),
+             ('/home/claude/assets/yana-avatar.jpg', 'img/yana-avatar.jpg'),
              ('/home/claude/assets/arbeitsbuch-tag1.jpg', 'img/arbeitsbuch-tag-1.jpg'),
              ('/home/claude/assets/arbeitsbuch-tag3.jpg', 'img/arbeitsbuch-tag-3.jpg')]:
     shutil.copy(a, OUT / b)
