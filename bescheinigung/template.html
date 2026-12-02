@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Teilnahmebescheinigung · Logic | Soul</title>
+<style>
+@font-face{font-family:'DM Sans';src:url('dmsans.woff2') format('woff2');font-weight:100 900}
+@font-face{font-family:'Playfair Display';src:url('playfair.woff2') format('woff2');font-weight:400 900}
+@font-face{font-family:'Playfair Display';font-style:italic;src:url('playfair-italic.woff2') format('woff2');font-weight:400 900}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:'DM Sans',Arial,sans-serif;color:#0D1B2A;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;position:relative;background:#FAFAF8;overflow:hidden}
+.band{background:#0D1B2A;height:46mm;padding:16mm 20mm 0;color:#FAFAF8}
+.logo{font-size:10.5pt;letter-spacing:3.5px;text-transform:uppercase}
+.logo .p{color:#C5A059}.logo .s{font-family:'Playfair Display';font-style:italic;letter-spacing:0;text-transform:none;font-size:13.5pt}
+.band .kicker{margin-top:9mm;font-size:8.5pt;letter-spacing:2.5px;text-transform:uppercase;color:#C5A059}
+.frame{position:absolute;inset:8mm;border:0.6pt solid rgba(197,160,89,.55);pointer-events:none}
+.content{padding:20mm 22mm 0}
+h1{font-family:'Playfair Display';font-weight:500;font-size:34pt;line-height:1.05;margin:0 0 12mm}
+.lbl{font-size:8.5pt;letter-spacing:2px;text-transform:uppercase;color:#8A6A2F;margin-bottom:2.5mm}
+.name{font-family:'Playfair Display';font-size:26pt;line-height:1.15;padding-bottom:3mm;border-bottom:1pt solid #C5A059;margin-bottom:9mm}
+.lead{font-size:12pt;line-height:1.55;margin:0 0 7mm;color:#0D1B2A}
+.lead b{font-family:'Playfair Display';font-weight:600;font-style:italic;font-size:13pt}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:0 0 9mm}
+.fact{border-top:1pt solid #DDD7C9;padding-top:2.5mm}
+.fact .v{font-size:11pt;margin-top:1mm}
+ol{margin:0;padding:0;list-style:none;columns:2;column-gap:8mm;font-size:9.6pt;line-height:1.45;color:#3A4654}
+ol li{break-inside:avoid;margin-bottom:1.6mm;padding-left:7mm;position:relative}
+ol li span{position:absolute;left:0;color:#8A6A2F;font-family:'Playfair Display'}
+.note{margin-top:7mm;font-size:8.8pt;line-height:1.5;color:#6F7A86}
+.foot{position:absolute;left:22mm;right:22mm;bottom:22mm;display:flex;justify-content:space-between;align-items:flex-end}
+.sig{width:72mm}
+.sig .script{font-family:'Playfair Display';font-style:italic;font-size:20pt;color:#8A6A2F;height:11mm}
+.sig .line{border-top:0.8pt solid #0D1B2A;padding-top:1.5mm;font-size:9pt;line-height:1.4}
+.meta{text-align:right;font-size:8.5pt;line-height:1.6;color:#6F7A86}
+</style></head>
+<body><div class="page"><div class="frame"></div>
+<div class="band"><div class="logo">Logic <span class="p">|</span> <span class="s">Soul</span></div>
+<div class="kicker">Online-Selbstlernprogramm für Führungskräfte</div></div>
+<div class="content">
+<h1>Teilnahme&shy;bescheinigung</h1>
+<div class="lbl">Hiermit wird bestätigt, dass</div>
+<div class="name">{{NAME}}</div>
+<p class="lead">am Online-Selbstlernprogramm <b>„Was dein Team wirklich hört“</b> teilgenommen hat. Das Programm behandelt, wie Sätze von Führungskräften im Team ankommen, und überträgt das jeden Tag mit einer Aufgabe in den eigenen Führungsalltag.</p>
+<div class="facts">
+<div class="fact"><div class="lbl">Zeitraum</div><div class="v">{{ZEITRAUM}}</div></div>
+<div class="fact"><div class="lbl">Umfang</div><div class="v">10 Kurstage, rund 10 Stunden</div></div>
+<div class="fact"><div class="lbl">Format</div><div class="v">Video, Arbeitsbuch, Praxisaufgaben</div></div>
+</div>
+<div class="lbl">Inhalte</div>
+<ol>
+<li><span>1</span>Gesagt ist nicht gehört: Absicht und Wirkung</li>
+<li><span>2</span>Ansprechbar sein, ohne nur die Tür offen zu lassen</li>
+<li><span>3</span>Kritik klar äußern, ohne „aber“</li>
+<li><span>4</span>Anerkennung, die wirklich ankommt</li>
+<li><span>5</span>Vertrauen und Delegation</li>
+<li><span>6</span>Verstehen zeigen im Konfliktgespräch</li>
+<li><span>7</span>Gespräche ankündigen, ohne Unruhe zu erzeugen</li>
+<li><span>8</span>Kommunikation in unsicheren Zeiten</li>
+<li><span>9</span>Entscheidungen von oben glaubwürdig vermitteln</li>
+<li><span>10</span>Die eigenen Sätze und das Teamgespräch</li>
+</ol>
+<p class="note">Das Programm ist ein Selbstlernprogramm. Die Bescheinigung bestätigt die Teilnahme und enthält keine Leistungsbewertung.</p>
+</div>
+<div class="foot">
+<div class="sig"><div class="script">{{SIGNATUR}}</div><div class="line">Yana Thomée<br>Logic | Soul, Stuttgart</div></div>
+<div class="meta">Stuttgart, {{DATUM}}<br>Bescheinigungs-Nr. {{NUMMER}}</div>
+</div>
+</div></body></html>
