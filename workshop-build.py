@@ -67,21 +67,36 @@ extra_css = """
 script = r"""
 <script>
 (function(){
-  var f=document.querySelector('form.wl'); if(!f||!window.fetch) return;
-  var msg=f.querySelector('.wl-msg'), btn=f.querySelector('button[type=submit]');
-  var OK='Fast geschafft. Bitte bestätige deine Adresse über den Link in der Mail, die du gerade bekommen hast. Danach kommt der Selbsttest.';
-  function show(t,err){msg.textContent=t;msg.hidden=false;msg.classList.toggle('err',!!err);if(!err)f.classList.add('sent');}
-  f.addEventListener('submit',function(e){
-    e.preventDefault(); if(btn.disabled) return;
-    btn.disabled=true; msg.hidden=true;
-    var d=new FormData(f); d.append('isAjax','1');
-    fetch(f.action,{method:'POST',body:d}).then(function(r){return r.json();}).then(function(j){
-      if(j&&j.success){show(j.message||OK);}
-      else{btn.disabled=false;show('Das hat leider nicht geklappt. Bitte prüf deine E-Mail-Adresse und versuch es noch einmal.',true);}
-    }).catch(function(){
-      btn.disabled=false;
-      if(navigator.onLine===false){show('Gerade scheint keine Internetverbindung zu bestehen. Bitte versuch es gleich noch einmal.',true);}
-      else{show(OK);}
+  if(!window.fetch) return;
+  var FEHLER='Das hat leider nicht geklappt. Bitte prüf deine E-Mail-Adresse und versuch es noch einmal.';
+  var OFFLINE='Gerade scheint keine Internetverbindung zu bestehen. Bitte versuch es gleich noch einmal.';
+  var STD='Fast geschafft. Bitte bestätige deine Adresse über den Link in der Mail, die du gerade bekommen hast. Danach kommt der Selbsttest.';
+  Array.prototype.forEach.call(document.querySelectorAll('form.wl'),function(f){
+    var msg=f.querySelector('.wl-msg'), btn=f.querySelector('button[type=submit]'), nl=f.querySelector('.nl-opt');
+    var OK=f.getAttribute('data-ok')||STD;
+    function show(t,err){msg.textContent=t;msg.hidden=false;msg.classList.toggle('err',!!err);if(!err)f.classList.add('sent');}
+    function newsletter(){
+      if(!nl||!nl.checked) return '';
+      var n=new FormData();
+      n.append('VORNAME',f.elements.VORNAME?f.elements.VORNAME.value:'');
+      n.append('EMAIL',f.elements.EMAIL.value);
+      n.append('OPT_IN','1'); n.append('locale','de'); n.append('html_type','simple');
+      n.append('email_address_check',''); n.append('isAjax','1');
+      fetch(nl.getAttribute('data-nl'),{method:'POST',body:n,keepalive:true}).catch(function(){});
+      return ' Für den Newsletter kommt noch eine eigene kurze Mail zum Bestätigen.';
+    }
+    f.addEventListener('submit',function(e){
+      e.preventDefault(); if(btn.disabled) return;
+      btn.disabled=true; msg.hidden=true;
+      var d=new FormData(f); d.append('isAjax','1');
+      fetch(f.action,{method:'POST',body:d}).then(function(r){return r.json();}).then(function(j){
+        if(j&&j.success){show(OK+newsletter());}
+        else{btn.disabled=false;show(FEHLER,true);}
+      }).catch(function(){
+        btn.disabled=false;
+        if(navigator.onLine===false){show(OFFLINE,true);}
+        else{show(OK+newsletter());}
+      });
     });
   });
 })();
@@ -89,7 +104,7 @@ script = r"""
 """
 
 title = 'Was dein Team wirklich hört · Online-Workshop für Führungskräfte · Logic | Soul'
-desc = ('Online-Workshop für Führungskräfte mit Yana Thomée: In zwei Wochen lernst du, früher zu merken, '
+desc = ('Online-Workshop für Führungskräfte mit Yana Thomée: Innerhalb von zwei Wochen lernst du, früher zu merken, '
         'wenn ein Satz anders ankommt, als du ihn gemeint hast. Und wie du es offen ansprichst. Start 11. Januar 2027.')
 
 head = f"""<!doctype html>
@@ -111,7 +126,7 @@ head = f"""<!doctype html>
 <meta property="og:site_name" content="Logic | Soul">
 <meta property="og:url" content="{SITE}/">
 <meta property="og:title" content="Was dein Team wirklich hört · Online-Workshop für Führungskräfte">
-<meta property="og:description" content="In zwei Wochen lernst du, früher zu merken, wenn ein Satz anders ankommt, als du ihn gemeint hast. Und wie du es offen ansprichst.">
+<meta property="og:description" content="Innerhalb von zwei Wochen lernst du, früher zu merken, wenn ein Satz anders ankommt, als du ihn gemeint hast. Und wie du es offen ansprichst.">
 <meta property="og:image" content="{SITE}/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
