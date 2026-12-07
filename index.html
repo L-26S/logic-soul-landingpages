@@ -1,12 +1,11 @@
 <!doctype html>
 <html lang="de">
 <head>
-<script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f)}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"Kvpt4LE5iAAupBNSu4nZcn",debug:true});</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>ALMA | ALMA</title>
-<meta name="description" content="ALMA begleitet Führungskräfte vor, während und nach schwierigen Führungssituationen – mit Sparring, Übungsgesprächen und Reflexion statt schnellen Standardantworten.">
+<title>ALMA Business | Logic &amp; Soul</title>
+<meta name="description" content="ALMA Business verbindet privates Sparring mit konkreten Methoden für schwierige Führungsgespräche. Probiere einen fiktiven Führungsfall aus.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
@@ -79,59 +78,6 @@ h2{font-size:clamp(1.6rem,2.8vw,2.2rem);line-height:1.3;margin:.9rem 0 1.5rem}
 .section{padding:5rem 0 6rem}
 .section.alt{background:var(--bg-alt)}
 
-/* VERGLEICHSKARTEN */
-.compare{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem}
-.card{background:var(--bg-alt);border-top:2px solid var(--gold);padding:2.5rem}
-.section.alt .card:not(.dark){background:#fff}
-.card.dark{background:var(--navy);color:rgba(255,255,255,.8)}
-.card h3{font-size:1.5rem;color:var(--navy);margin-bottom:1rem}
-.card.dark h3{color:rgba(255,255,255,.92)}
-.card ul{list-style:none}
-.card li{position:relative;padding-left:1.25rem;margin:.6rem 0;font-size:.88rem;line-height:1.85;color:var(--mid)}
-.card.dark li{color:rgba(255,255,255,.6)}
-.card li::before{content:'—';position:absolute;left:0;color:var(--gold)}
-.card strong{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:400;display:block;margin-bottom:.6rem}
-.card p{font-size:.88rem;line-height:1.9;color:var(--mid)}
-
-/* ZITATBAND */
-.quoteBand{background:var(--navy);padding:4.5rem 0;text-align:center}
-.quote{font-size:clamp(1.15rem,2.2vw,1.6rem);font-style:italic;color:rgba(255,255,255,.88);line-height:1.7;max-width:760px;margin:0 auto}
-.quote span{color:var(--gold);font-style:normal}
-.quoteBand p{font-size:.85rem;color:rgba(255,255,255,.45);margin-top:1.5rem}
-
-/* DEMO / SZENARIEN */
-.demo{margin-top:2.5rem}
-.tabs{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2rem}
-.tab{background:none;border:1px solid var(--border);color:var(--mid);padding:.7rem 1.4rem}
-.tab:hover{border-color:var(--gold);color:var(--gold-dark)}
-.tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
-.scenario-panel{display:none}
-.scenario-panel.active{display:grid;grid-template-columns:.9fr 1.1fr;gap:1.75rem}
-.scenario-head{grid-column:1/-1;margin-bottom:.5rem}
-.scenario{font-size:1.5rem;line-height:1.35;margin:.75rem 0 1rem;color:var(--navy)}
-.scenario-head p{font-size:.88rem;line-height:1.95;color:var(--mid);max-width:680px}
-.journey{background:var(--bg-alt);border-top:2px solid var(--gold);padding:2rem}
-.journey-step{padding:.15rem 0}
-.journey-label{margin-bottom:.5rem}
-.journey-text{font-size:1.05rem;line-height:1.55;font-style:italic;color:var(--navy)}
-.journey-arrow{font-size:1.1rem;color:var(--gold);padding:.6rem 0}
-.journey-step.emphasis{background:#fff;border-left:2px solid var(--gold);padding:1.1rem 1.25rem;margin:.2rem 0 1.25rem}
-.journey-step.what{border-top:1px solid var(--border);padding-top:1.25rem;margin-top:.6rem}
-.journey-step.what p{font-size:.85rem;line-height:1.9;color:var(--mid)}
-.chat{background:var(--navy);border-top:2px solid var(--gold);padding:2rem;min-height:520px}
-.chatHead{text-align:center;font-size:.55rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);font-family:'DM Sans',sans-serif;margin-bottom:1.75rem}
-.db{max-width:88%;padding:1rem 1.15rem;margin:.85rem 0;font-size:.85rem;line-height:1.8}
-.du{margin-left:auto;background:rgba(255,255,255,.05);color:rgba(255,255,255,.62)}
-.da{margin-right:auto;background:var(--gd);border-left:2px solid var(--gold);color:rgba(255,255,255,.85)}
-.da b{color:var(--gold);font-weight:400}
-.tag{display:block;font-size:.5rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
-.hidden-step{display:none}
-.chat.show-all .hidden-step{display:block}
-.controls{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.75rem}
-.stepnote{font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.3)}
-.next{background:none;border:1.5px solid var(--gold);color:var(--gold);padding:.65rem 1.4rem}
-.next:hover{background:var(--gold);color:#fff}
-
 /* FEATURES */
 .features,.grid4{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
 .grid4{grid-template-columns:repeat(4,1fr)}
@@ -152,47 +98,6 @@ h2{font-size:clamp(1.6rem,2.8vw,2.2rem);line-height:1.3;margin:.9rem 0 1.5rem}
 .barTop strong{color:var(--gold-dark);font-weight:500}
 .bar{height:3px;background:rgba(13,27,42,.07)}
 .fill{height:100%;background:var(--gold)}
-
-/* KARTEN */
-.cards{background:var(--navy);color:rgba(255,255,255,.8)}
-.cardsGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
-.cards h2{color:rgba(255,255,255,.92)}
-.cards .lead{color:rgba(255,255,255,.5)}
-.cards p{font-size:.88rem;line-height:2;color:rgba(255,255,255,.55)}
-.cards strong{color:var(--gold);font-weight:400}
-.stack{position:relative;height:320px}
-.fake{position:absolute;width:220px;height:290px;padding:1.5rem;border-top:2px solid var(--gold);box-shadow:0 20px 50px rgba(0,0,0,.3)}
-.fake:nth-child(1){left:35px;top:18px;transform:rotate(-8deg);background:#F1F0EC}
-.fake:nth-child(2){left:115px;top:12px;transform:rotate(7deg);background:#FAFAF8}
-.fake:nth-child(3){left:76px;top:0;background:#fff}
-.fake small{font-size:.5rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold-dark)}
-.fake h4{font-size:1.25rem;line-height:1.4;color:var(--navy);margin-top:5rem}
-
-/* ANGEBOT */
-.offer{background:var(--navy);color:rgba(255,255,255,.8)}
-.offer h2{color:rgba(255,255,255,.92)}
-.offer .lead{color:rgba(255,255,255,.5);margin-left:auto;margin-right:auto}
-.offerIntro{text-align:center;max-width:760px;margin:0 auto}
-.trialPrice{display:flex;align-items:baseline;justify-content:center;gap:1rem;margin:2.25rem 0 .5rem}
-.trialPrice span{font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;color:rgba(255,255,255,.45)}
-.trialPrice strong{font-size:2.6rem;font-weight:400;color:var(--gold)}
-.trialNote{font-size:.82rem;color:rgba(255,255,255,.45)}
-.plans-single{grid-template-columns:1fr!important;max-width:460px}
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:920px;margin:3rem auto 0}
-.plan{position:relative;background:#fff;color:var(--navy);border-top:2px solid var(--gold);padding:2.5rem}
-.plan.featured{background:var(--bg-alt);border-top:2px solid var(--gold);box-shadow:0 12px 40px rgba(0,0,0,.25)}
-.plan h3{font-size:1.5rem;margin:.6rem 0 1.5rem}
-.planTrial{font-size:.85rem;color:var(--mid)}
-.planTrial strong{font-weight:500;color:var(--navy)}
-.after{font-size:.5rem;letter-spacing:.4em;text-transform:uppercase;color:var(--dim);margin:1.25rem 0 .35rem}
-.planPrice{display:flex;align-items:baseline;gap:.5rem}
-.planPrice strong{font-size:2.2rem;font-weight:400}
-.planPrice span{font-size:.72rem;color:var(--mid)}
-.plan p{font-size:.85rem;line-height:1.9;color:var(--mid);min-height:3.5rem;margin-top:.75rem}
-.planBtn{width:100%;text-align:center;margin-top:1.5rem}
-.badge{position:absolute;right:0;top:-2px;background:var(--gold);color:#fff;font-size:.5rem;letter-spacing:.25em;text-transform:uppercase;font-weight:500;padding:.5rem .85rem}
-.billingNote{max-width:920px;margin:1.5rem auto 0;border-left:2px solid var(--gold);padding:1.1rem 1.5rem;font-size:.8rem;line-height:1.9;color:rgba(255,255,255,.5)}
-.billingNote strong{display:block;color:rgba(255,255,255,.85);font-weight:400;font-family:'Playfair Display',serif;font-style:italic;margin-bottom:.35rem}
 
 /* UNTERNEHMEN */
 .business{background:var(--bg-alt)}
@@ -221,15 +126,6 @@ footer{background:var(--navy);border-top:1px solid rgba(197,160,89,.15);padding:
 footer a{color:rgba(255,255,255,.35)}
 footer a:hover{color:var(--gold)}
 
-.stickyBar{position:fixed;left:0;right:0;bottom:0;z-index:600;background:var(--navy);border-top:1px solid rgba(197,160,89,.3);box-shadow:0 -8px 30px rgba(0,0,0,.25);transform:translateY(100%);transition:transform .3s ease}
-.stickyBar.show{transform:translateY(0)}
-.stickyBarInner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
-.stickyBarPrice{font-size:.78rem;color:rgba(255,255,255,.85);line-height:1.3}
-.stickyBarPrice strong{color:var(--gold);font-weight:500;font-size:.95rem}
-.stickyBarPrice span{display:block;font-size:.62rem;color:rgba(255,255,255,.45);margin-top:.1rem}
-.stickyBarBtn{background:var(--gold);color:#fff;padding:.75rem 1.3rem;font-size:.6rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;flex-shrink:0;transition:background .2s}
-.stickyBarBtn:hover{background:var(--gold-dark)}
-body.stickyBarVisible{padding-bottom:58px}
 @media(max-width:1024px){
   .wrap{padding-left:1.5rem;padding-right:1.5rem}
   .heroGrid,.compare,.check,.cardsGrid,.plans,.businessBox,.scenario-panel.active{grid-template-columns:1fr}
@@ -253,281 +149,96 @@ body.stickyBarVisible{padding-bottom:58px}
   .fake{width:180px;height:250px}
   .fake h4{font-size:1.05rem;margin-top:3.5rem}
 }
+
+/* Klickbarer Führungsfall */
+.demo{max-width:780px;border:1px solid var(--border);border-top:2px solid var(--gold);background:#fff;margin-inline:auto}
+.scenario-head,.exercise{padding:clamp(1rem,4vw,2.4rem)}
+.scenario-head,.evidence,.reaction{background:var(--bg-alt)}
+.scenario-head h2{margin-bottom:.75rem}
+.scenario-head .kicker{color:#806124}
+.evidence,.reaction{border-left:2px solid var(--gold);padding:.75rem 1rem;margin-bottom:1.2rem}
+.evidence summary{cursor:pointer;font-weight:500}
+.evidence ul{padding-left:1.2rem;margin-top:.5rem}
+.choices{display:grid;gap:.55rem;margin-top:.65rem}
+.choice{background:#fff;border:1px solid #aeb5bc;color:var(--navy);display:flex;gap:.65rem;padding:.65rem .85rem;text-align:left;cursor:pointer;line-height:1.45}
+.choice:hover,.choice[aria-pressed=true]{border-color:#806124;background:#f5edd8}
+.letter{font-weight:500;color:#806124}
+.reaction{margin:1rem 0 0}
+.reaction blockquote{font-family:'Playfair Display',serif;margin:.3rem 0}
+.reset{cursor:pointer;border:0;background:none;color:var(--navy);text-decoration:underline;margin-top:.5rem}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid #806124;outline-offset:3px}
+.hero :focus-visible,.final :focus-visible{outline-color:var(--gold)}
+.check{display:block}
+.roles{margin-top:1rem}
+.roles dt{font-weight:500}
+.roles dd{margin-bottom:.7rem;color:var(--mid)}
+.nav{gap:.65rem}
+.navcta{white-space:normal;text-align:center;padding-inline:.65rem}
+@media(max-width:620px){.businessBox{padding:1.2rem}.businessBtn{white-space:normal}.check{padding:1.25rem}.heroCard{padding:1.25rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><div class="brand">Logic<span>|</span><em>Soul</em></div><a class="navcta" href="#angebot">Ersten Monat testen</a></div></header>
-
+<header><div class="wrap nav"><a class="brand" href="https://logic-soul.com/">Logic<span>|</span><em>Soul</em></a><a class="navcta" href="#unternehmen">Für Unternehmen</a></div></header>
+<main>
 <section class="hero">
 <div class="wrap heroGrid">
 <div>
-<div class="eyebrow">ALMA · Dein digitaler Sparringspartner für Führung</div>
-<h1>Du brauchst nicht noch eine KI, <em>die dir sagt, was du tun sollst.</em></h1>
-<p>Du brauchst manchmal jemanden, der mit dir herausfindet, <em>wie du führen willst.</em> ALMA begleitet dich vor, während und nach schwierigen Führungssituationen – als digitaler Sparringspartner.</p>
+<div class="eyebrow">ALMA Business · Logic | Soul</div>
+<h1>Klar führen, <em>wenn es schwierig wird.</em></h1>
+<p>Bereite ein heikles Gespräch vor, übe den Moment, in dem dein Gegenüber widerspricht, und halte fest, was du danach anders machen willst. ALMA Business verbindet privates Sparring mit konkreten Methoden für deinen Führungsalltag.</p>
 <div class="heroChips">Vorbereiten <span>·</span> Widerstand üben <span>·</span> Sparring <span>·</span> Nachbereiten</div>
-<div class="ctas"><a class="btn primary" href="#demo">ALMA erleben →</a><a class="btn secondary" href="#warum">Warum ALMA?</a></div>
-<div class="micro">Für schwierige Gespräche, Konflikte, Entscheidungen und die Momente danach.</div>
+<div class="ctas"><a class="btn primary" href="#demo">Führungsfall ausprobieren</a><a class="btn secondary" href="https://logic-soul.com/kontakt/">Erstgespräch fürs Unternehmen</a></div>
 </div>
 <div class="heroCard">
-<div class="hcTop"><div class="mark">✦</div><div><strong>ALMA</strong><small>Dein digitaler Sparringspartner</small></div></div>
-<div class="bubble user">Ich weiß gerade nicht, was in dieser Situation richtig ist.</div>
-<div class="bubble alma"><b>Dann lass uns nicht vorschnell lösen.</b> Was davon ist für dich gerade wirklich dein Problem – und was sind die Erwartungen der anderen?</div>
-<div class="bubble user">Ich glaube, ich versuche es allen recht zu machen.</div>
-<div class="bubble alma">Angenommen, du müsstest es niemandem recht machen: <b>Was wäre dann dein erster Impuls?</b></div>
+<div class="hcTop"><div class="mark" aria-hidden="true">✦</div><div><strong>ALMA Business</strong><small>Aus dem fiktiven Führungsfall</small></div></div>
+<div class="bubble user">„Dann hast du die Freigabe doch übernommen, oder?“</div>
+<div class="bubble alma"><b>Freitag wurde als Ziel genannt.</b> Wer die Freigabe erteilt, wurde im Meeting nicht besprochen.</div>
 </div>
 </div>
 </section>
-
-<section class="section alt" id="warum">
-<div class="wrap">
-<div class="kicker">Warum ALMA?</div>
-<h2>Du nutzt KI bereits, um Probleme zu lösen. ALMA ist dafür gebaut, dich als Sparringspartner, Gesprächspartner und Übungspartner in deiner Führung zu begleiten.</h2>
-<p class="lead">Eine allgemeine KI kann dir eine Situation analysieren, Formulierungen vorschlagen oder Ideen liefern. ALMA arbeitet mit dir an dem, was dahinter liegt: deiner Haltung, deinen Mustern, deiner Reaktion unter Druck und deiner Handlungsfähigkeit.</p>
-<div class="compare">
-<div class="card"><h3>Eine gute KI-Antwort</h3><ul><li>liefert Optionen und mögliche Vorgehensweisen</li><li>hilft beim Formulieren</li><li>ordnet eine konkrete Situation</li><li>gibt dir schnelle Orientierung</li></ul></div>
-<div class="card dark"><h3>ALMA</h3><ul><li>hinterfragt, bevor sie löst</li><li>öffnet Perspektiven mit systemischen Fragen</li><li>lässt dich reale Gespräche ausprobieren</li><li>führt dich zu deiner eigenen Haltung</li><li>begleitet dich über Situationen hinweg</li></ul></div>
+<section class="section" id="demo" aria-label="Führungsfall"><div class="wrap">
+<article class="demo" aria-labelledby="case-title">
+<div class="scenario-head"><p class="kicker">Fiktiver Fall · ca. 3 Minuten</p><h2 id="case-title">Bis Freitag muss es raus</h2><p>Im Projektmeeting wird Freitag als Ziel genannt. Zwei Teams sollen beitragen. Wer die Freigabe erteilt, wurde im Meeting nicht besprochen. Danach schreibt ein Kollege: „Dann hast du die Freigabe doch übernommen, oder?“</p></div>
+<div class="exercise">
+<details class="evidence"><summary>Einordnung aus dem Meeting-Druck-Check</summary><ul><li><strong>Besprochen:</strong> Freitag wurde als Ziel genannt.</li><li><strong>Offen:</strong> Die Freigabe wurde im Meeting nicht besprochen.</li><li><strong>Annahme:</strong> Der Kollege vermutet, dass du die Freigabe übernommen hast.</li></ul></details>
+<h3 id="choice-heading">Wie eröffnest du das Gespräch?</h3>
+<div class="choices" role="group" aria-labelledby="choice-heading">
+<button class="choice" type="button" aria-pressed="false" data-option="accept"><span class="letter" aria-hidden="true">A</span><span>„Ich übernehme die Freigabe.“</span></button>
+<button class="choice" type="button" aria-pressed="false" data-option="challenge"><span class="letter" aria-hidden="true">B</span><span>„Wer hat gesagt, dass ich das mache?“</span></button>
+<button class="choice" type="button" aria-pressed="false" data-option="clarify"><span class="letter" aria-hidden="true">C</span><span>„Ich habe Freitag als Ziel verstanden. Wer gibt frei, und was soll ich bis dahin übernehmen?“</span></button>
 </div>
+<section class="reaction" aria-labelledby="reaction-heading" hidden>
+<h3 id="reaction-heading" tabindex="-1">So reagiert der Kollege</h3>
+<blockquote id="reply"></blockquote>
+<p id="feedback"></p>
+<button class="reset" type="button">Noch einmal versuchen</button>
+</section>
 </div>
-</section>
-
-<section class="quoteBand"><div class="wrap"><div class="quote">Du hast bereits eine KI, die dir Antworten gibt.<br><span>ALMA stellt dir die Fragen, die dich weiterbringen.</span></div><p>Damit am Ende nicht die KI weiß, was du tun solltest – sondern du.</p></div></section>
-
-<section class="section" id="demo">
-<div class="wrap">
-<div class="kicker">Echte ALMA-Momente</div>
-<h2>Drei Situationen. Drei Arten, wie ALMA dich begleitet.</h2>
-<p class="lead">Keine Feature-Liste. Die Vorschau basiert auf drei tatsächlich durchgespielten ALMA-Szenarien.</p>
-
-<div class="demo">
-  <div class="tabs" role="tablist" aria-label="ALMA Szenarien">
-    <button class="tab active" data-tab="prepare" role="tab" aria-selected="true">01 · Vorbereitung</button>
-    <button class="tab" data-tab="practice" role="tab" aria-selected="false">02 · Übungsgespräch</button>
-    <button class="tab" data-tab="sparring" role="tab" aria-selected="false">03 · Sparring</button>
-  </div>
-
-  <div class="scenario-panel active" data-panel="prepare">
-    <div class="scenario-head">
-      <div class="kicker">VORBEREITUNG</div>
-      <div class="scenario">Wenn du selbst noch keine Antwort hast.</div>
-      <p>Eine kurzfristige Umstrukturierung steht an. Das Team ist angespannt. Die Führungskraft soll morgen Orientierung geben – obwohl sie selbst noch nicht weiß, was konkret passieren wird.</p>
-    </div>
-
-    <div class="journey">
-      <div class="journey-step">
-        <span class="journey-label">GESTARTET MIT</span>
-        <div class="journey-text">„Ich weiß überhaupt nicht, wie ich morgen vor mein Team treten soll.“</div>
-      </div>
-      <div class="journey-arrow">↓</div>
-      <div class="journey-step emphasis">
-        <span class="journey-label">ERARBEITET</span>
-        <div class="journey-text">„Ich muss keine Sicherheit vorspielen. Ich kann Orientierung geben.“</div>
-      </div>
-      <div class="journey-step what">
-        <span class="journey-label">WAS ALMA HIER TUT</span>
-        <p>ALMA gibt keinen fertigen Kommunikationsplan. Sie führt von Unsicherheit über Ziel und Haltung hin zu einem eigenen, tragfähigen Einstieg.</p>
-      </div>
-    </div>
-
-    <div class="chat">
-      <div class="chatHead">ALMA</div>
-      <div class="chat-sequence">
-        <div class="db du">Ich habe heute erfahren, dass wir kurzfristig umstrukturieren müssen und unser Budget deutlich gekürzt wird. Ich muss das morgen meinem Team mitteilen.</div>
-        <div class="db da">Bevor wir ins Detail gehen: <b>Was ist das wichtigste Ziel für dieses Meeting aus Deiner Sicht?</b></div>
-
-        <div class="db du hidden-step">Ich möchte meinem Team Sicherheit geben. Gleichzeitig kann ich ihnen aber keine Sicherheit versprechen, weil ich selbst noch nicht weiß, was die Umstrukturierung konkret bedeutet.</div>
-        <div class="db da hidden-step">Wie möchtest Du mit dieser Unsicherheit umgehen, <b>ohne unrealistische Versprechen zu machen?</b></div>
-
-        <div class="db du hidden-step">Wenn ich offen sage, dass ich selbst noch keine Antworten habe, habe ich Angst, unsicher zu wirken.</div>
-        <div class="db da hidden-step">Es könnte sein, dass Deine Unsicherheit weniger ein Zeichen von Schwäche ist, sondern ein Ausdruck von Realismus. <b>Was wäre, wenn Du diese Unsicherheit transparent machst und gleichzeitig Deine Haltung klar positionierst?</b></div>
-
-        <div class="db du hidden-step">Für mich bedeutet Führen wahrscheinlich, Orientierung zu geben. Klar zu sagen, was wir wissen, was wir noch nicht wissen und worauf sich mein Team trotzdem verlassen kann.</div>
-        <div class="db da hidden-step"><b>Was würde Dein Team von Dir brauchen, um sich in dieser unsicheren Phase auf Dich verlassen zu können?</b></div>
-      </div>
-      <div class="controls">
-        <div class="stepnote">Echte ALMA-Vorschau</div>
-        <button class="next js-stepper" type="button">Weiter →</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="scenario-panel" data-panel="practice">
-    <div class="scenario-head">
-      <div class="kicker">ÜBUNGSGESPRÄCH</div>
-      <div class="scenario">Wenn dein Gespräch im Kopf gut läuft – bis dein Gegenüber antwortet.</div>
-      <p>Eine erfahrene Mitarbeiterin soll auf nachlassende Leistung angesprochen werden. ALMA übernimmt ihre Rolle: vertraut, defensiv und bei Kritik eher rechtfertigend.</p>
-    </div>
-
-    <div class="journey">
-      <div class="journey-step">
-        <span class="journey-label">GESTARTET MIT</span>
-        <div class="journey-text">„Ich weiß, was ich ansprechen möchte.“</div>
-      </div>
-      <div class="journey-arrow">↓</div>
-      <div class="journey-step emphasis">
-        <span class="journey-label">ERLEBT</span>
-        <div class="journey-text">„Was bleibt von meiner Klarheit übrig, wenn mein Gegenüber widerspricht?“</div>
-      </div>
-      <div class="journey-step what">
-        <span class="journey-label">WAS ALMA HIER TUT</span>
-        <p>ALMA erzeugt realistischen Widerstand, damit du deine Reaktion ausprobieren kannst, bevor ein echter Mensch vor dir sitzt.</p>
-      </div>
-    </div>
-
-    <div class="chat">
-      <div class="chatHead">ALMA</div>
-      <div class="chat-sequence">
-        <div class="db du">Anna, mir ist in den letzten Monaten aufgefallen, dass deine Leistung etwas nachgelassen hat und ich das gerne mit dir besprechen würde.</div>
-        <div class="db da"><span class="tag">ALMA als Anna</span>(blickt dich überrascht an) „Ach so, ja klar. Das ist aber komisch, ich habe das eigentlich gar nicht so wahrgenommen. Was genau meinst du denn?“</div>
-
-        <div class="db du hidden-step">Insgesamt habe ich einfach das Gefühl, dass du gerade nicht mehr ganz auf dem Niveau arbeitest, das ich von dir kenne.</div>
-        <div class="db da hidden-step"><span class="tag">ALMA als Anna</span>„Ich verstehe nicht ganz, was du meinst. Ich arbeite doch ganz normal, so wie immer. Ich bin doch engagiert, das weißt du doch.“</div>
-
-        <div class="db du hidden-step">Vielleicht habe ich mich gerade etwas unglücklich ausgedrückt. Mir geht es nur darum, dass mir das in letzter Zeit häufiger aufgefallen ist.</div>
-        <div class="db da hidden-step"><span class="tag">ALMA als Anna</span>„Naja, woran soll das schon liegen? Es gibt halt Phasen, da ist mehr los und da muss man eben Prioritäten setzen.“</div>
-
-        <div class="db du hidden-step">Bei den letzten beiden Auswertungen musste ich mehrfach nachfragen und zwei vereinbarte Termine wurden nicht eingehalten.</div>
-        <div class="db da hidden-step"><span class="tag">ALMA als Anna</span>„Ja, das stimmt … aber das ist doch kein Grund, gleich so ein Fass aufzumachen. Ich arbeite doch immer noch gewissenhaft.“</div>
-      </div>
-      <div class="controls">
-        <div class="stepnote">Echte ALMA-Vorschau</div>
-        <button class="next js-stepper" type="button">Weiter →</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="scenario-panel" data-panel="sparring">
-    <div class="scenario-head">
-      <div class="kicker">SPARRING</div>
-      <div class="scenario">Wenn es keine einfache richtige Antwort gibt.</div>
-      <p>Die Führungskraft steckt zwischen Geschäftsführung und Team fest. Beide Seiten erwarten Loyalität. Sie selbst weiß nicht mehr, was eigentlich ihre eigene Position ist.</p>
-    </div>
-
-    <div class="journey">
-      <div class="journey-step">
-        <span class="journey-label">GESTARTET MIT</span>
-        <div class="journey-text">„Ich weiß selbst nicht mehr, was eigentlich meine Position dazu ist.“</div>
-      </div>
-      <div class="journey-arrow">↓</div>
-      <div class="journey-step emphasis">
-        <span class="journey-label">ERARBEITET</span>
-        <div class="journey-text">„Was ist nicht verhandelbar – und was kann ich innerhalb dieses Rahmens gestalten?“</div>
-      </div>
-      <div class="journey-step what">
-        <span class="journey-label">WAS ALMA HIER TUT</span>
-        <p>ALMA entscheidet nicht für dich. Sie verändert die Perspektive, prüft Annahmen und macht sichtbar, welche Erwartungen deine eigene Position beeinflussen.</p>
-      </div>
-    </div>
-
-    <div class="chat">
-      <div class="chatHead">ALMA</div>
-      <div class="chat-sequence">
-        <div class="db du">Ich stecke zwischen meiner Geschäftsführung und meinem Team fest. Ich versuche es beiden Seiten recht zu machen und weiß inzwischen selbst nicht mehr, was meine Position ist.</div>
-        <div class="db da">Angenommen, du würdest versuchen, es niemandem recht zu machen, sondern nur dir selbst: <b>Was wäre dann dein erster Impuls?</b></div>
-
-        <div class="db du hidden-step">Mein erster Impuls wäre, mich gegen die Entscheidung zu stellen. Aber ich weiß nicht, ob das meine Überzeugung ist oder ob ich nur den Konflikt mit meinem Team vermeiden will.</div>
-        <div class="db da hidden-step">Wenn du diesen Impuls weiterdenkst: <b>Was wäre die konkrete Konsequenz – für dich, dein Team und die Geschäftsführung?</b></div>
-
-        <div class="db du hidden-step">Kurzfristig würde mein Team vielleicht merken, dass ich hinter ihnen stehe. Langfristig könnte ich aber Erwartungen erzeugen, die ich gar nicht erfüllen kann.</div>
-        <div class="db da hidden-step">Angenommen, die Entscheidung steht tatsächlich unverrückbar fest: <b>Was wäre dann der nächste tragfähige Schritt, um deine Rolle zu wahren und dein Team bestmöglich zu begleiten?</b></div>
-
-        <div class="db du hidden-step">Dann wäre mein Job nicht, gegen die Entscheidung zu kämpfen, sondern ehrlich zu sagen, dass sie steht und gleichzeitig den Raum zu gestalten, den wir noch beeinflussen können.</div>
-        <div class="db da hidden-step">Das ist eine klare Unterscheidung zwischen dem, was nicht mehr verhandelbar ist, und dem, was noch gestaltet werden kann. <b>Woran würdest du erkennen, dass dieser Ansatz für dein Team tatsächlich tragfähig ist?</b></div>
-      </div>
-      <div class="controls">
-        <div class="stepnote">Echte ALMA-Vorschau</div>
-        <button class="next js-stepper" type="button">Weiter →</button>
-      </div>
-    </div>
-  </div>
-</div><section class="section alt"><div class="wrap"><div class="kicker">Nicht nur darüber reden</div><h2>ALMA begleitet dich vor, während und nach schwierigen Führungsmomenten.</h2><div class="features">
-<div class="feature"><div class="num">01</div><h3>Vorbereiten</h3><p>Innere Klarheit herstellen, Perspektiven sortieren und einen eigenen Einstieg finden, bevor du ins Gespräch gehst.</p></div>
-<div class="feature"><div class="num">02</div><h3>Üben</h3><p>ALMA übernimmt die Rolle deines Gegenübers – inklusive Kommunikationsstil, Grundhaltung und Reaktion auf Kritik.</p></div>
-<div class="feature"><div class="num">03</div><h3>Sparring</h3><p>Wenn es keine einfache Antwort gibt, öffnet ALMA deinen Blick und hilft dir, die eigene Position wiederzufinden.</p></div>
-</div></div></section>
-
-<section class="section"><div class="wrap"><div class="kicker">Entwicklung statt Einzellösung</div><h2>Du sollst nicht nur glauben, dass du dich entwickelst.</h2><p class="lead">Mit regelmäßigen Reflexionschecks kannst du sichtbar machen, was sich in deiner Klarheit, Souveränität, Konfliktfähigkeit und Handlungsfähigkeit verändert.</p>
-<div class="check"><div><h2 style="font-size:39px;margin-top:0">Nicht nur heute klarer. Monat für Monat.</h2><p>Ein einzelner Konflikt sagt wenig über deine Führung aus. Wiederkehrende Muster und Veränderungen über Zeit schon. ALMA begleitet dich nicht nur durch Situationen – sondern durch deine Entwicklung.</p></div><div class="bars">
-<div class="row"><div class="barTop"><span>Klarheit</span><strong>82%</strong></div><div class="bar"><div class="fill" style="width:82%"></div></div></div>
-<div class="row"><div class="barTop"><span>Souveränität</span><strong>74%</strong></div><div class="bar"><div class="fill" style="width:74%"></div></div></div>
-<div class="row"><div class="barTop"><span>Konfliktfähigkeit</span><strong>69%</strong></div><div class="bar"><div class="fill" style="width:69%"></div></div></div>
-<div class="row"><div class="barTop"><span>Handlungsfähigkeit</span><strong>78%</strong></div><div class="bar"><div class="fill" style="width:78%"></div></div></div>
-</div></div></div></section>
-
-<section class="section alt"><div class="wrap"><div class="kicker">Was sich verändert</div><h2>Bis du immer öfter so führst, wie du eigentlich führen willst.</h2><div class="grid4">
-<div class="card"><strong>Klarer</strong><p>Du erkennst schneller, worum es wirklich geht – und was nur deine erste Interpretation ist.</p></div>
-<div class="card"><strong>Souveräner</strong><p>Du reagierst weniger aus Druck und mehr aus deiner eigenen Haltung heraus.</p></div>
-<div class="card"><strong>Konfliktfähiger</strong><p>Du weichst schwierigen Situationen nicht nur aus, sondern lernst, sie bewusst zu führen.</p></div>
-<div class="card"><strong>Handlungsfähiger</strong><p>Auch dann, wenn dein Gegenüber anders reagiert als erwartet.</p></div>
-</div></div></section>
-
-
-<section class="offer section" id="angebot">
-  <div class="wrap">
-    <div class="offerIntro">
-      <div class="kicker">DEINE NÄCHSTE FÜHRUNGSWOCHE</div>
-      <h2>Nimm ALMA mit in deinen echten Führungsalltag.</h2>
-      <p class="lead">Du hast gesehen, wie ALMA arbeitet. Jetzt nutze sie für deine eigenen Situationen: vorbereiten, nachbereiten, Gespräche üben, Sparring nutzen und deine Entwicklung reflektieren.</p>
-      <div class="trialPrice"><span>Erster Monat</span><strong>44,90 €</strong></div>
-      <p class="trialNote">Danach 89 € pro Monat. Monatlich kündbar.<br>Einführungspreis für die ersten Kundinnen und Kunden.</p>
-    </div>
-
-    <div class="plans plans-single">
-      <div class="plan featured">
-        <div class="badge">EINFÜHRUNGSPREIS</div>
-        <div class="planEyebrow">EINZELZUGANG</div>
-        <h3>ALMA monatlich</h3>
-        <div class="planTrial">Der erste Monat <strong>44,90 €</strong></div>
-        <div class="after">danach</div>
-        <div class="planPrice"><strong>89 €</strong><span>/ Monat</span></div>
-        <p>Voller Zugang zu allen Modi: Vorbereitung, Übungsgespräche, Sparring, Nachbereitung und Reflexionscheck. Monatlich kündbar.</p>
-        <a class="planBtn js-shopify-monthly" href="https://shop.logic-soul.com/products/alma-einzellizenz" target="_blank" rel="noopener" aria-label="ALMA für 44,90 € im ersten Monat starten">Ersten Monat starten →</a>
-      </div>
-    </div>
-
-    <div class="billingNote">
-      <strong>Transparent von Anfang an.</strong>
-      <span>Der erste Monat kostet 44,90 €, danach werden 89 € pro Monat abgebucht. Du kannst jederzeit zum Monatsende kündigen. Kündigst du im ersten Monat, entstehen keine weiteren Kosten.</span>
-    </div>
-
-    <div class="billingNote">
-      <strong>Kein App-Store-Download.</strong>
-      <span>ALMA ist bewusst nicht im App Store oder bei Google Play zu finden – das ist Teil des datenschutzkonformen Aufbaus. Nach dem Kauf bekommst du eine E-Mail mit deinem persönlichen Zugang und einer kurzen Anleitung, wie du dir ALMA in wenigen Schritten wie eine App auf dein Handy holst.</span>
-    </div>
-  </div>
-</section>
-
-<section class="business section">
-  <div class="wrap businessBox">
-    <div>
-      <div class="kicker">ALMA FÜR UNTERNEHMEN</div>
-      <h2>Du möchtest, dass mehrere Führungskräfte in deinem Unternehmen ALMA nutzen?</h2>
-      <p>Dann vereinbare ein kostenfreies erstes Gespräch mit Logic | Soul. Wir sprechen darüber, wie ALMA zu eurer Führungsarbeit passt und welche Möglichkeiten sich für mehrere Nutzer innerhalb eines Unternehmens ergeben.</p>
-      <div class="businessPoints">
-        <span>Mehrere Führungskräfte</span>
-        <span>Einführung & Begleitung</span>
-        <span>Reflexion & Entwicklung</span>
-        <span>Workshops & ergänzende Formate</span>
-      </div>
-    </div>
-    <a class="businessBtn" href="https://logic-soul.com/kontakt/">Kostenfreies Erstgespräch →</a>
-  </div>
-</section>
-
-<section class="final">
-  <div class="wrap">
-    <div class="kicker">ALMA</div>
-    <h2>Werde immer mehr die Führungskraft, die du dir selbst gewünscht hättest.</h2>
-    <p>Nicht im Seminarraum. Sondern genau in den Momenten, in denen Führung schwierig wird.</p>
-    <a class="btn primary" href="#angebot">Ersten Monat mit ALMA starten →</a>
-  </div>
-</section>
-
-
+</article>
+</div></section>
+<section class="section alt" id="methoden"><div class="wrap">
+<h2>Was du ins nächste Gespräch mitnimmst</h2>
+<div class="features">
+<div class="feature"><h3>Meeting-Druck-Check</h3><p>Trenne Vereinbarungen von Annahmen und benenne die Entscheidung, die noch offen ist.</p></div>
+<div class="feature"><h3>Konfliktkompass</h3><p>Wenn Geschäftsführung und Team Unterschiedliches erwarten, sortiere Rollen und Erwartungen. Entscheide, was du zuerst ansprechen willst.</p></div>
+<div class="feature"><h3>Gesprächsübung</h3><p>Übe vor einem schwierigen Leistungsgespräch deinen ersten Satz und erprobe deine Reaktion auf Widerspruch.</p></div>
+</div>
+<div class="check"><h2>Dein privater Rückblick</h2><p>Halte fest, was du ausprobieren willst. Schau nach dem Gespräch darauf zurück: Was hat funktioniert? Was machst du beim nächsten Mal anders?</p></div>
+</div></section>
+<section class="business section" id="unternehmen"><div class="wrap">
+<div class="businessBox"><div>
+<h2>ALMA Business im Unternehmen einführen</h2>
+<p>Im Erstgespräch klären wir, in welchen Führungssituationen ALMA Business euch unterstützen soll, wer mit der Nutzung beginnt und wie die Einführung aussehen kann.</p>
+<dl class="roles"><dt>Führungskräfte</dt><dd>Nutzen die Methoden und Übungen im persönlichen Führungsbereich und halten dort ihre nächsten Schritte und Rückblicke fest.</dd><dt>HR und Geschäftsführung</dt><dd>Verwalten Zugänge und Lizenzen im Unternehmensbereich.</dd></dl>
+</div><a class="businessBtn" href="https://logic-soul.com/kontakt/">Erstgespräch anfragen</a></div>
+</div></section>
+</main>
 <footer><div class="wrap" style="display:flex;flex-direction:column;gap:1.25rem">
-  <div style="text-align:center;font-size:.72rem;letter-spacing:.02em;text-transform:none;color:rgba(255,255,255,.6)">Du willst ALMA für dein Unternehmen einführen? <a href="https://logic-soul.com/kontakt/" style="color:var(--gold);font-weight:500">Dann buch ein Erstgespräch →</a></div>
+  <div style="text-align:center;font-size:.72rem;letter-spacing:.02em;text-transform:none;color:rgba(255,255,255,.6)">Du willst ALMA Business in deinem Unternehmen einführen? <a href="https://logic-soul.com/kontakt/" style="color:var(--gold);font-weight:500">Dann buch ein Erstgespräch →</a></div>
   <div style="display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;align-items:center"><span>© 2026 Logic | Soul · Yana Thomée</span><span style="display:flex;gap:1.75rem;flex-wrap:wrap"><a href="#" id="impressumLink">Impressum</a><a href="https://logic-soul.com/datenschutz/">Datenschutz</a><a href="https://logic-soul.com/widerruf/">Vertrag widerrufen</a><a href="https://logic-soul.com/kontakt/">Kontakt</a></span></div>
 </div></footer>
-
 <div class="legalOverlay" id="impressumOverlay">
   <div class="legalBox">
     <div class="legalBoxHead"><h3>Impressum</h3><button id="impressumClose" aria-label="Schließen">✕</button></div>
@@ -540,106 +251,47 @@ body.stickyBarVisible{padding-bottom:58px}
     </div>
   </div>
 </div>
-
-<div class="stickyBar" id="stickyBar">
-  <div class="wrap stickyBarInner">
-    <div class="stickyBarPrice">Erster Monat <strong>44,90 €</strong><span>danach 89 € / Monat, monatlich kündbar</span></div>
-    <a class="stickyBarBtn planBtn js-shopify-monthly" href="https://shop.logic-soul.com/products/alma-einzellizenz" target="_blank" rel="noopener" aria-label="ALMA für 44,90 € im ersten Monat starten">Jetzt starten →</a>
-  </div>
-</div>
-
 <script>
-(function(){
-  const tabs = document.querySelectorAll(".tab[data-tab]");
-  const panels = document.querySelectorAll(".scenario-panel");
-
-  function activate(name){
-    tabs.forEach(tab=>{
-      const on = tab.dataset.tab === name;
-      tab.classList.toggle("active", on);
-      tab.setAttribute("aria-selected", on ? "true" : "false");
-    });
-    panels.forEach(panel=>{
-      panel.classList.toggle("active", panel.dataset.panel === name);
-    });
+const responses = {
+  accept: {
+    reply: '„Danke, dann sage ich den Teams, dass die Freigabe bei dir liegt.“',
+    feedback: 'Die Rückfrage ist schnell erledigt. Gleichzeitig entsteht eine Zusage, obwohl noch offen ist, wer entscheiden darf.'
+  },
+  challenge: {
+    reply: '„Keine Ahnung, so kam es bei mir an. Frag doch die Bereichsleitung.“',
+    feedback: 'Die Annahme wird hinterfragt. Die Formulierung lenkt das Gespräch darauf, von wem sie stammt. Die Freigabe bleibt offen.'
+  },
+  clarify: {
+    reply: '„Ich dachte, das liegt bei dir. Lass uns klären, wer entscheidet.“',
+    feedback: 'Du trennst das gemeinsame Ziel von der offenen Zuständigkeit. Ein möglicher nächster Schritt ist, die Freigabe mit der Bereichsleitung zu klären.'
   }
+};
 
-  tabs.forEach(tab=>{
-    tab.addEventListener("click", ()=>activate(tab.dataset.tab));
+const choices = [...document.querySelectorAll('.choice')];
+const reaction = document.querySelector('.reaction');
+const reactionHeading = document.querySelector('#reaction-heading');
+const reply = document.querySelector('#reply');
+const feedback = document.querySelector('#feedback');
+for (const choice of choices) {
+  choice.addEventListener('click', () => {
+    const response = responses[choice.dataset.option];
+    for (const button of choices) {
+      button.setAttribute('aria-pressed', String(button === choice));
+    }
+    reply.textContent = response.reply;
+    feedback.textContent = response.feedback;
+    reaction.hidden = false;
+    reactionHeading.focus();
   });
+}
 
-  document.querySelectorAll(".js-stepper").forEach(btn=>{
-    btn.addEventListener("click", ()=>{
-      const chat = btn.closest(".chat");
-      const isOpen = chat.classList.toggle("show-all");
-      btn.textContent = isOpen ? "Weniger anzeigen ↑" : "Weiter →";
-    });
-  });
-
-  activate("prepare");
-})();
-
-// OpenAI Ads: __oppref-Cookie sowie UTM-Parameter an den
-// Shopify-Checkout-Link weiterreichen, damit beides der Bestellung
-// zugeordnet werden kann.
-(function () {
-  function getCookie(name) {
-    var match = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
-    return match ? decodeURIComponent(match[1]) : null;
-  }
-  var pageParams = new URLSearchParams(window.location.search);
-  document.querySelectorAll(".js-shopify-monthly").forEach(function (a) {
-    a.addEventListener("click", function () {
-      try {
-        var url = new URL(a.href);
-        var oppref = getCookie("__oppref");
-        if (oppref) url.searchParams.set("oppref", oppref);
-        pageParams.forEach(function (value, key) {
-          if (key.indexOf("utm_") === 0) url.searchParams.set(key, value);
-        });
-        a.href = url.toString();
-      } catch (e) { /* falls URL-Parsing scheitert, Link unverändert lassen */ }
-    });
-  });
-})();
-
-// Sticky-Bottom-Bar: erscheint, sobald der Hero-Bereich verlassen wird,
-// verschwindet wieder, solange die eigentliche Angebots-Box im Blickfeld ist
-// (kein doppelter Kauf-Button gleichzeitig sichtbar).
-(function () {
-  var bar = document.getElementById("stickyBar");
-  var hero = document.querySelector(".hero");
-  var angebot = document.getElementById("angebot");
-  if (!bar || !hero) return;
-
-  var pastHero = false;
-  var inAngebot = false;
-
-  function update() {
-    var show = pastHero && !inAngebot;
-    bar.classList.toggle("show", show);
-    document.body.classList.toggle("stickyBarVisible", show);
-  }
-
-  new IntersectionObserver(
-    function (entries) {
-      entries.forEach(function (e) { pastHero = !e.isIntersecting; });
-      update();
-    },
-    { threshold: 0 }
-  ).observe(hero);
-
-  if (angebot) {
-    new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (e) { inAngebot = e.isIntersecting; });
-        update();
-      },
-      { threshold: 0.3 }
-    ).observe(angebot);
-  }
-})();
-
+document.querySelector('.reset').addEventListener('click', () => {
+  for (const choice of choices) choice.setAttribute('aria-pressed', 'false');
+  reaction.hidden = true;
+  choices[0].focus();
+});
+</script>
+<script>
 // Impressum-Modal
 (function () {
   var link = document.getElementById("impressumLink");
