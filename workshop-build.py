@@ -9,7 +9,8 @@ import re, sys, shutil, glob, pathlib
 
 OFFEN = '--offen' in sys.argv
 VIDEO = '--video' in sys.argv
-ANMELDE_LINK = '[LINK ZUR ANMELDUNG]'  # ablefy-Link, sobald vorhanden
+ANMELDE_PLATZHALTER = '[LINK ZUR ANMELDUNG]'
+ANMELDE_LINK = 'https://myablefy.com/s/logic-soul/was-dein-team-wirklich-hoert-workshop/payment'  # ablefy-Produkt 547500 (Kursstart ab Datum)
 
 import os
 SRC = pathlib.Path(os.environ.get('WS_SRC') or pathlib.Path(__file__).resolve().parent / 'src' / 'Main.dc.html')
@@ -48,9 +49,8 @@ assert '/_blob/' not in helmet + body
 
 # 4. Eigene Datenschutzerklärung der Workshop-Seite
 body = body.replace('https://logic-soul.com/datenschutz/', '/datenschutz/')
-body = body.replace(ANMELDE_LINK, ANMELDE_LINK)  # bleibt Platzhalter, solange keine Anmeldung offen
-if OFFEN:
-    assert ANMELDE_LINK not in body or ANMELDE_LINK.startswith('http'), 'Anmeldelink fehlt'
+body = body.replace(ANMELDE_PLATZHALTER, ANMELDE_LINK)
+assert ANMELDE_PLATZHALTER not in body
 
 # 5. Formular: Meldungsbereich ergänzen
 body = body.replace(
