@@ -42,6 +42,8 @@ body{margin:0}
 .hero h1{font-size:54px;line-height:1.1;grid-column:1 / -1;text-align:center}
 .hero .note{margin-top:8px}
 .hero h1 em{color:var(--gold);font-style:italic;font-weight:400}
+.hero-title{font-size:13px;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:26px!important}
+.hero-title b{display:block;font-family:'Playfair Display',serif;font-size:36px;line-height:1.15;letter-spacing:0;text-transform:none;color:var(--gold);font-style:italic;font-weight:400;margin-top:8px}
 .hero-lead{font-family:'Playfair Display',serif;font-size:26px;line-height:1.35;color:var(--cream);max-width:560px}
 .hero-sub{margin-top:16px!important;font-size:17px;color:#C9CFD6;max-width:540px}
 .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:36px}
@@ -319,12 +321,12 @@ body{margin:0}
 <section class="hero" aria-labelledby="hero-titel">
 <h1 id="hero-titel">Führung. <em>Irgendwie logisch.</em></h1>
 <div class="hero-main">
-<p class="hero-lead">In zwei Wochen lernst du, früher zu merken, wenn ein Satz anders ankommt, als du ihn gemeint hast. Und wie du es offen ansprichst.</p>
-<p class="hero-sub">„Was dein Team wirklich hört“ ist ein Online-Workshop über Sätze, die Führungskräfte jeden Tag sagen. Mit Aufgaben, die du am selben Tag in deinem Arbeitsalltag ausprobierst.</p>
+<p class="hero-title">Online-Workshop für Führungskräfte<b>Was dein Team wirklich hört</b></p>
+<p class="hero-lead">Innerhalb von zwei Wochen lernst du, früher zu merken, wenn ein Satz anders ankommt, als du ihn gemeint hast. Und wie du es offen ansprichst.</p>
+<p class="hero-sub">Ein Online-Workshop über Sätze, die Führungskräfte jeden Tag sagen. Mit Aufgaben, die du am selben Tag in deinem Arbeitsalltag ausprobierst.</p>
 <sc-if value="{{ offen }}" hint-placeholder-val="{{ false }}">
 <div class="hero-actions">
 <a href="#workshop" class="btn">Zum Workshop im Januar</a>
-<a href="#warteliste" class="textlink">oder auf die Warteliste</a>
 </div>
 <p class="hero-meta">Start: Mo 11.01.2027 · 10 Kurstage · Startpreis 390&nbsp;€ · mit Geld-zurück-Zusage</p>
 </sc-if>
@@ -509,10 +511,12 @@ body{margin:0}
 <section id="warteliste" class="cta" aria-labelledby="cta-titel">
 <div class="cta-in">
 <h2 id="cta-titel">Irgendwie logisch, oder?</h2>
-<sc-if value="{{ offen }}" hint-placeholder-val="{{ false }}"><p>Die erste Runde startet am 11. Januar 2027. Bis zum 10. Januar gilt der Startpreis von 390&nbsp;€ zzgl. USt. Für spätere Termine kommst du auf die Warteliste.</p>
+<sc-if value="{{ offen }}" hint-placeholder-val="{{ false }}"><p>Die erste Runde startet am 11. Januar 2027. Bis zum 10. Januar gilt der Startpreis von 390&nbsp;€ zzgl. USt.</p>
 <div class="hero-actions" style="justify-content:center;margin-top:10px"><a href="[LINK ZUR ANMELDUNG]" class="btn">Zum Startpreis anmelden</a></div></sc-if>
 <sc-if value="{{ warteliste }}" hint-placeholder-val="{{ true }}"><p>Die erste Runde startet am 11. Januar 2027, zum Startpreis von 390&nbsp;€. Trag dich auf die Warteliste ein: Du bekommst sofort den Selbsttest aus Tag 1 und erfährst als Erstes, wann die Anmeldung öffnet.</p></sc-if>
-<form class="wl" method="POST" action="https://f9d582da.sibforms.com/serve/MUIFALNd76CJik3iH_bXF_UozDhognAPBurDHWlHU5YBps24gUMYDzhdSJFTwGhdXifqzZjyFojgLkk1Qjcw9lVVfdhnwfbAVdVqb_GCOHIC9SRmpgnnrjV5U2u-4tYsRSJBfkFPrZLJ1mTyWiZH6FkUyjSPM0SunElG94CA1Cf5EFqn4m9dJfg8d-ZMhSALinnZ9kyaFRiiXWT_cw==" aria-label="Warteliste">
+<sc-if value="{{ offen }}" hint-placeholder-val="{{ false }}"><p class="nl-hint">Noch nicht der richtige Zeitpunkt? Mein Newsletter „Irgendwie logisch, oder?“ erscheint einmal im Monat auf LinkedIn.</p>
+<div class="hero-actions" style="justify-content:center;margin-top:14px"><a href="https://www.linkedin.com/newsletters/7533975919598964737/" class="textlink" target="_blank" rel="noopener">Newsletter abonnieren</a></div></sc-if>
+<sc-if value="{{ warteliste }}" hint-placeholder-val="{{ true }}"><form class="wl" method="POST" action="https://f9d582da.sibforms.com/serve/MUIFALNd76CJik3iH_bXF_UozDhognAPBurDHWlHU5YBps24gUMYDzhdSJFTwGhdXifqzZjyFojgLkk1Qjcw9lVVfdhnwfbAVdVqb_GCOHIC9SRmpgnnrjV5U2u-4tYsRSJBfkFPrZLJ1mTyWiZH6FkUyjSPM0SunElG94CA1Cf5EFqn4m9dJfg8d-ZMhSALinnZ9kyaFRiiXWT_cw==" aria-label="Warteliste">
 <div class="wl-row">
 <label>Vorname<input type="text" name="VORNAME" autocomplete="given-name"></label>
 <label>E-Mail-Adresse<input type="email" name="EMAIL" autocomplete="email" required=""></label>
@@ -523,7 +527,7 @@ body{margin:0}
 <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="wl-hp">
 <button type="submit" class="btn">Auf die Warteliste</button>
 <p class="wl-hint">Du bekommst gleich eine Mail, in der du deine Adresse bestätigst. Danach kommt der Selbsttest.</p>
-</form>
+</form></sc-if>
 </div>
 </section>
 
