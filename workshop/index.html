@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Was dein Team wirklich hört · Online-Workshop für Führungskräfte · Logic | Soul</title>
-<meta name="description" content="Online-Workshop für Führungskräfte mit Yana Thomée: In zwei Wochen lernst du, früher zu merken, wenn ein Satz anders ankommt, als du ihn gemeint hast. Und wie du es offen ansprichst. Start 11. Januar 2027.">
+<meta name="description" content="Online-Workshop für Führungskräfte mit Yana Thomée: Innerhalb von zwei Wochen lernst du, früher zu merken, wenn ein Satz anders ankommt, als du ihn gemeint hast. Und wie du es offen ansprichst. Start 11. Januar 2027.">
 <link rel="canonical" href="https://workshop.logic-soul.com/">
 <meta name="theme-color" content="#0D1B2A">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="Logic | Soul">
 <meta property="og:url" content="https://workshop.logic-soul.com/">
 <meta property="og:title" content="Was dein Team wirklich hört · Online-Workshop für Führungskräfte">
-<meta property="og:description" content="In zwei Wochen lernst du, früher zu merken, wenn ein Satz anders ankommt, als du ihn gemeint hast. Und wie du es offen ansprichst.">
+<meta property="og:description" content="Innerhalb von zwei Wochen lernst du, früher zu merken, wenn ein Satz anders ankommt, als du ihn gemeint hast. Und wie du es offen ansprichst.">
 <meta property="og:image" content="https://workshop.logic-soul.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -209,6 +209,7 @@ body{margin:0}
 .p .wl .check a{color:var(--gold)}
 .wl button{font:inherit;font-weight:500;border:0;cursor:pointer;align-self:center;margin-top:6px}
 .p .cta .wl-hint{font-size:14px;color:#9AA5B1;text-align:center}
+.p .cta .wl-hint a{color:#E6E3DA}
 .soon{font-size:14px;color:#B9C2CC;text-align:center}
 .foot{background:#0A1520;color:#B9C2CC;font-size:14px}
 .foot-in{padding-top:40px;padding-bottom:40px;display:flex;flex-direction:column;gap:22px}
@@ -523,8 +524,20 @@ body{margin:0}
 <p>Die erste Runde startet am 11. Januar 2027. Bis zum 10. Januar gilt der Startpreis von 390&nbsp;€ zzgl. USt.</p>
 <div class="hero-actions" style="justify-content:center;margin-top:10px"><a href="https://myablefy.com/s/logic-soul/was-dein-team-wirklich-hoert-workshop/payment" class="btn">Zum Startpreis anmelden</a></div>
 
-<p class="nl-hint">Noch nicht der richtige Zeitpunkt? Mein Newsletter „Irgendwie logisch, oder?“ erscheint einmal im Monat auf LinkedIn.</p>
-<div class="hero-actions" style="justify-content:center;margin-top:14px"><a href="https://www.linkedin.com/newsletters/7533975919598964737/" class="textlink" target="_blank" rel="noopener">Newsletter abonnieren</a></div>
+<p class="nl-hint">Noch nicht der richtige Zeitpunkt? Mein Newsletter „Irgendwie logisch, oder?“ kommt einmal im Monat: über Führungsmythen und darüber, was zwischen Führung und Team wirklich passiert.</p>
+<form class="wl" method="POST" action="https://f9d582da.sibforms.com/serve/MUIFAGbSFzbtEEY72yLD6JElk3AlRvEr6iiFEIjyvvXNZpC0BeOFZRcXoOWfO_H-DgB2t67X6GQv1ZPYWtLRVC6rVY_CF7O-3LpV6Gg3wzXzYxZjADPHHhHVmZ6_vtXmN9cFd8_Cd5cNirt3o_Xvlsh4Ez94pl9wGl004Sjcbd_Uw7Tb_b8EDVBv6XawqR6gDgfwfqKG8D7RYf0jlA==" aria-label="Newsletter" data-ok="Fast geschafft. Bitte bestätige deine Adresse über den Link in der Mail, die du gerade bekommen hast. Danach kommt der Newsletter einmal im Monat.">
+<div class="wl-row">
+<label>Vorname<input type="text" name="VORNAME" autocomplete="given-name"></label>
+<label>E-Mail-Adresse<input type="email" name="EMAIL" autocomplete="email" required=""></label>
+</div>
+<label class="check"><input type="checkbox" name="OPT_IN" value="1" required=""><span>Schick mir einmal im Monat den Newsletter „Irgendwie logisch, oder?“ per E-Mail. Abmelden kann ich mich jederzeit über den Link in jeder Mail. Mehr dazu in der <a href="/datenschutz/">Datenschutzerklärung</a>.</span></label>
+<input type="hidden" name="locale" value="de">
+<input type="hidden" name="html_type" value="simple">
+<input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="wl-hp">
+<button type="submit" class="btn">Newsletter abonnieren</button>
+<p class="wl-msg" role="status" aria-live="polite" hidden></p>
+<p class="wl-hint">Du bekommst gleich eine Mail, in der du deine Adresse bestätigst. Lieber auf LinkedIn lesen? <a href="https://www.linkedin.com/newsletters/7533975919598964737/" target="_blank" rel="noopener">Hier geht es zum Newsletter auf LinkedIn.</a></p>
+</form>
 
 </div>
 </section>
@@ -558,21 +571,36 @@ body{margin:0}
 
 <script>
 (function(){
-  var f=document.querySelector('form.wl'); if(!f||!window.fetch) return;
-  var msg=f.querySelector('.wl-msg'), btn=f.querySelector('button[type=submit]');
-  var OK='Fast geschafft. Bitte bestätige deine Adresse über den Link in der Mail, die du gerade bekommen hast. Danach kommt der Selbsttest.';
-  function show(t,err){msg.textContent=t;msg.hidden=false;msg.classList.toggle('err',!!err);if(!err)f.classList.add('sent');}
-  f.addEventListener('submit',function(e){
-    e.preventDefault(); if(btn.disabled) return;
-    btn.disabled=true; msg.hidden=true;
-    var d=new FormData(f); d.append('isAjax','1');
-    fetch(f.action,{method:'POST',body:d}).then(function(r){return r.json();}).then(function(j){
-      if(j&&j.success){show(j.message||OK);}
-      else{btn.disabled=false;show('Das hat leider nicht geklappt. Bitte prüf deine E-Mail-Adresse und versuch es noch einmal.',true);}
-    }).catch(function(){
-      btn.disabled=false;
-      if(navigator.onLine===false){show('Gerade scheint keine Internetverbindung zu bestehen. Bitte versuch es gleich noch einmal.',true);}
-      else{show(OK);}
+  if(!window.fetch) return;
+  var FEHLER='Das hat leider nicht geklappt. Bitte prüf deine E-Mail-Adresse und versuch es noch einmal.';
+  var OFFLINE='Gerade scheint keine Internetverbindung zu bestehen. Bitte versuch es gleich noch einmal.';
+  var STD='Fast geschafft. Bitte bestätige deine Adresse über den Link in der Mail, die du gerade bekommen hast. Danach kommt der Selbsttest.';
+  Array.prototype.forEach.call(document.querySelectorAll('form.wl'),function(f){
+    var msg=f.querySelector('.wl-msg'), btn=f.querySelector('button[type=submit]'), nl=f.querySelector('.nl-opt');
+    var OK=f.getAttribute('data-ok')||STD;
+    function show(t,err){msg.textContent=t;msg.hidden=false;msg.classList.toggle('err',!!err);if(!err)f.classList.add('sent');}
+    function newsletter(){
+      if(!nl||!nl.checked) return '';
+      var n=new FormData();
+      n.append('VORNAME',f.elements.VORNAME?f.elements.VORNAME.value:'');
+      n.append('EMAIL',f.elements.EMAIL.value);
+      n.append('OPT_IN','1'); n.append('locale','de'); n.append('html_type','simple');
+      n.append('email_address_check',''); n.append('isAjax','1');
+      fetch(nl.getAttribute('data-nl'),{method:'POST',body:n,keepalive:true}).catch(function(){});
+      return ' Für den Newsletter kommt noch eine eigene kurze Mail zum Bestätigen.';
+    }
+    f.addEventListener('submit',function(e){
+      e.preventDefault(); if(btn.disabled) return;
+      btn.disabled=true; msg.hidden=true;
+      var d=new FormData(f); d.append('isAjax','1');
+      fetch(f.action,{method:'POST',body:d}).then(function(r){return r.json();}).then(function(j){
+        if(j&&j.success){show(OK+newsletter());}
+        else{btn.disabled=false;show(FEHLER,true);}
+      }).catch(function(){
+        btn.disabled=false;
+        if(navigator.onLine===false){show(OFFLINE,true);}
+        else{show(OK+newsletter());}
+      });
     });
   });
 })();

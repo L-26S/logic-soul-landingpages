@@ -194,6 +194,7 @@ body{margin:0}
 .p .wl .check a{color:var(--gold)}
 .wl button{font:inherit;font-weight:500;border:0;cursor:pointer;align-self:center;margin-top:6px}
 .p .cta .wl-hint{font-size:14px;color:#9AA5B1;text-align:center}
+.p .cta .wl-hint a{color:#E6E3DA}
 .soon{font-size:14px;color:#B9C2CC;text-align:center}
 .foot{background:#0A1520;color:#B9C2CC;font-size:14px}
 .foot-in{padding-top:40px;padding-bottom:40px;display:flex;flex-direction:column;gap:22px}
@@ -514,19 +515,31 @@ body{margin:0}
 <sc-if value="{{ offen }}" hint-placeholder-val="{{ false }}"><p>Die erste Runde startet am 11. Januar 2027. Bis zum 10. Januar gilt der Startpreis von 390&nbsp;€ zzgl. USt.</p>
 <div class="hero-actions" style="justify-content:center;margin-top:10px"><a href="[LINK ZUR ANMELDUNG]" class="btn">Zum Startpreis anmelden</a></div></sc-if>
 <sc-if value="{{ warteliste }}" hint-placeholder-val="{{ true }}"><p>Die erste Runde startet am 11. Januar 2027, zum Startpreis von 390&nbsp;€. Trag dich auf die Warteliste ein: Du bekommst sofort den Selbsttest aus Tag 1 und erfährst als Erstes, wann die Anmeldung öffnet.</p></sc-if>
-<sc-if value="{{ offen }}" hint-placeholder-val="{{ false }}"><p class="nl-hint">Noch nicht der richtige Zeitpunkt? Mein Newsletter „Irgendwie logisch, oder?“ erscheint einmal im Monat auf LinkedIn.</p>
-<div class="hero-actions" style="justify-content:center;margin-top:14px"><a href="https://www.linkedin.com/newsletters/7533975919598964737/" class="textlink" target="_blank" rel="noopener">Newsletter abonnieren</a></div></sc-if>
+<sc-if value="{{ offen }}" hint-placeholder-val="{{ false }}"><p class="nl-hint">Noch nicht der richtige Zeitpunkt? Mein Newsletter „Irgendwie logisch, oder?“ kommt einmal im Monat: über Führungsmythen und darüber, was zwischen Führung und Team wirklich passiert.</p>
+<form class="wl" method="POST" action="https://f9d582da.sibforms.com/serve/MUIFAGbSFzbtEEY72yLD6JElk3AlRvEr6iiFEIjyvvXNZpC0BeOFZRcXoOWfO_H-DgB2t67X6GQv1ZPYWtLRVC6rVY_CF7O-3LpV6Gg3wzXzYxZjADPHHhHVmZ6_vtXmN9cFd8_Cd5cNirt3o_Xvlsh4Ez94pl9wGl004Sjcbd_Uw7Tb_b8EDVBv6XawqR6gDgfwfqKG8D7RYf0jlA==" aria-label="Newsletter" data-ok="Fast geschafft. Bitte bestätige deine Adresse über den Link in der Mail, die du gerade bekommen hast. Danach kommt der Newsletter einmal im Monat.">
+<div class="wl-row">
+<label>Vorname<input type="text" name="VORNAME" autocomplete="given-name"></label>
+<label>E-Mail-Adresse<input type="email" name="EMAIL" autocomplete="email" required=""></label>
+</div>
+<label class="check"><input type="checkbox" name="OPT_IN" value="1" required=""><span>Schick mir einmal im Monat den Newsletter „Irgendwie logisch, oder?“ per E-Mail. Abmelden kann ich mich jederzeit über den Link in jeder Mail. Mehr dazu in der <a href="https://logic-soul.com/datenschutz/">Datenschutzerklärung</a>.</span></label>
+<input type="hidden" name="locale" value="de">
+<input type="hidden" name="html_type" value="simple">
+<input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="wl-hp">
+<button type="submit" class="btn">Newsletter abonnieren</button>
+<p class="wl-hint">Du bekommst gleich eine Mail, in der du deine Adresse bestätigst. Lieber auf LinkedIn lesen? <a href="https://www.linkedin.com/newsletters/7533975919598964737/" target="_blank" rel="noopener">Hier geht es zum Newsletter auf LinkedIn.</a></p>
+</form></sc-if>
 <sc-if value="{{ warteliste }}" hint-placeholder-val="{{ true }}"><form class="wl" method="POST" action="https://f9d582da.sibforms.com/serve/MUIFALNd76CJik3iH_bXF_UozDhognAPBurDHWlHU5YBps24gUMYDzhdSJFTwGhdXifqzZjyFojgLkk1Qjcw9lVVfdhnwfbAVdVqb_GCOHIC9SRmpgnnrjV5U2u-4tYsRSJBfkFPrZLJ1mTyWiZH6FkUyjSPM0SunElG94CA1Cf5EFqn4m9dJfg8d-ZMhSALinnZ9kyaFRiiXWT_cw==" aria-label="Warteliste">
 <div class="wl-row">
 <label>Vorname<input type="text" name="VORNAME" autocomplete="given-name"></label>
 <label>E-Mail-Adresse<input type="email" name="EMAIL" autocomplete="email" required=""></label>
 </div>
 <label class="check"><input type="checkbox" name="OPT_IN" value="1" required=""><span>Schick mir den Selbsttest und sag mir per E-Mail Bescheid, wann die Anmeldung öffnet und wann neue Termine starten. Abmelden kann ich mich jederzeit über den Link in jeder Mail. Mehr dazu in der <a href="https://logic-soul.com/datenschutz/">Datenschutzerklärung</a>.</span></label>
+<label class="check"><input type="checkbox" class="nl-opt" data-nl="https://f9d582da.sibforms.com/serve/MUIFAGbSFzbtEEY72yLD6JElk3AlRvEr6iiFEIjyvvXNZpC0BeOFZRcXoOWfO_H-DgB2t67X6GQv1ZPYWtLRVC6rVY_CF7O-3LpV6Gg3wzXzYxZjADPHHhHVmZ6_vtXmN9cFd8_Cd5cNirt3o_Xvlsh4Ez94pl9wGl004Sjcbd_Uw7Tb_b8EDVBv6XawqR6gDgfwfqKG8D7RYf0jlA=="><span>Freiwillig: Schick mir außerdem einmal im Monat den Newsletter „Irgendwie logisch, oder?“ per E-Mail. Auch den kann ich jederzeit abbestellen.</span></label>
 <input type="hidden" name="locale" value="de">
 <input type="hidden" name="html_type" value="simple">
 <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="wl-hp">
 <button type="submit" class="btn">Auf die Warteliste</button>
-<p class="wl-hint">Du bekommst gleich eine Mail, in der du deine Adresse bestätigst. Danach kommt der Selbsttest.</p>
+<p class="wl-hint">Du bekommst gleich eine Mail, in der du deine Adresse bestätigst. Danach kommt der Selbsttest. Wenn du den Newsletter dazunimmst, kommt dafür eine eigene kurze Bestätigungsmail.</p>
 </form></sc-if>
 </div>
 </section>
