@@ -42,6 +42,8 @@ body{margin:0}
 .hero h1{font-size:54px;line-height:1.1;grid-column:1 / -1;text-align:center}
 .hero .note{margin-top:8px}
 .hero h1 em{color:var(--gold);font-style:italic;font-weight:400}
+.hero-title{font-size:13px;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:26px!important}
+.hero-title b{display:block;font-family:'Playfair Display',serif;font-size:36px;line-height:1.15;letter-spacing:0;text-transform:none;color:var(--gold);font-style:italic;font-weight:400;margin-top:8px}
 .hero-lead{font-family:'Playfair Display',serif;font-size:26px;line-height:1.35;color:var(--cream);max-width:560px}
 .hero-sub{margin-top:16px!important;font-size:17px;color:#C9CFD6;max-width:540px}
 .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:36px}
@@ -319,8 +321,9 @@ body{margin:0}
 <section class="hero" aria-labelledby="hero-titel">
 <h1 id="hero-titel">Führung. <em>Irgendwie logisch.</em></h1>
 <div class="hero-main">
+<p class="hero-title">Online-Workshop für Führungskräfte<b>Was dein Team wirklich hört</b></p>
 <p class="hero-lead">Innerhalb von zwei Wochen lernst du, früher zu merken, wenn ein Satz anders ankommt, als du ihn gemeint hast. Und wie du es offen ansprichst.</p>
-<p class="hero-sub">„Was dein Team wirklich hört“ ist ein Online-Workshop über Sätze, die Führungskräfte jeden Tag sagen. Mit Aufgaben, die du am selben Tag in deinem Arbeitsalltag ausprobierst.</p>
+<p class="hero-sub">Ein Online-Workshop über Sätze, die Führungskräfte jeden Tag sagen. Mit Aufgaben, die du am selben Tag in deinem Arbeitsalltag ausprobierst.</p>
 <sc-if value="{{ offen }}" hint-placeholder-val="{{ false }}">
 <div class="hero-actions">
 <a href="#workshop" class="btn">Zum Workshop im Januar</a>
