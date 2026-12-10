@@ -203,10 +203,10 @@ live_body = f"""<section class="head"><div class="wrap head-grid">
 <li>als Geschenk das PDF „Drei Sätze, die im Team anders ankommen“ zum Nachlesen</li>
 </ul>
 <p class="note"><b style="font-weight:500">Gut zu wissen:</b> Kamera und Mikro dürfen aus bleiben. Du brauchst kein Teams-Konto, der Link funktioniert auch im Browser.</p>
-{ME.format('Ich bin Yana Thomée. Ich schaue auf Führung aus der Sicht derer, die geführt werden. Am 11. Januar startet mein Online-Workshop <a href="/" style="color:var(--gold-d)">„Was dein Team wirklich hört“</a>. Die Live-Session ist kein Teil davon, sondern ein kostenloser Einstieg für alle.')}
+{ME.format('Ich bin Yana Thomée. Ich schaue auf Führung aus der Sicht derer, die geführt werden. Am 11. Januar startet mein Online-Workshop <a href="/" style="color:var(--gold-d)">„Was dein Team wirklich hört“</a>. Die Live-Session ist kein Teil davon, sondern ein kostenfreier Einstieg für alle.')}
 </div>
 <div class="card">
-<h2>Kostenlos anmelden</h2>
+<h2>Kostenfrei anmelden</h2>
 <form id="form" method="POST" action="{FORM_LIVE}" data-ok="Du bist dabei. Die Mail mit dem Teams-Link ist unterwegs. Falls sie nicht kommt, schau bitte im Spam-Ordner nach.">
 <div class="fields">
 <label class="f">Vorname<input type="text" name="VORNAME" autocomplete="given-name" required></label>
@@ -215,7 +215,7 @@ live_body = f"""<section class="head"><div class="wrap head-grid">
 <label class="check"><input type="checkbox" class="nl-opt" data-nl="{FORM_NEWSLETTER}"><span>Freiwillig: Schick mir außerdem einmal im Monat den Newsletter „Irgendwie logisch, oder?“ und alle News rund um Logic | Soul. Auch das kann ich jederzeit abbestellen.</span></label>
 <input type="hidden" name="locale" value="de"><input type="hidden" name="html_type" value="simple">
 <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-<button type="submit">Kostenlos anmelden</button>
+<button type="submit">Kostenfrei anmelden</button>
 </div>
 <p class="msg" role="status" aria-live="polite" hidden></p>
 </form>
@@ -223,12 +223,12 @@ live_body = f"""<section class="head"><div class="wrap head-grid">
 </div></main>"""
 
 pages = {
-  'pdf/index.html': page('Drei Sätze, die im Team anders ankommen · Kostenloses PDF · Logic | Soul',
-        'Gut gemeint, anders gehört. Ein kleiner Selbsttest für Führungskräfte: drei Sätze, die im Team oft anders ankommen. Kostenlos als PDF.', '/pdf/', pdf_body, FORM_JS),
+  'pdf/index.html': page('Drei Sätze, die im Team anders ankommen · Kostenfreies PDF · Logic | Soul',
+        'Gut gemeint, anders gehört. Ein kleiner Selbsttest für Führungskräfte: drei Sätze, die im Team oft anders ankommen. Kostenfrei als PDF.', '/pdf/', pdf_body, FORM_JS),
   'pdf/danke/index.html': page('Dein PDF · Drei Sätze, die im Team anders ankommen · Logic | Soul',
         'Hier kannst du das PDF „Drei Sätze, die im Team anders ankommen“ herunterladen.', '/pdf/danke/', danke_body),
-  'live/index.html': page('Kostenlose Live-Session am 7. Januar 2027 · Drei Sätze · Logic | Soul',
-        'Kostenlose Live-Session für Führungskräfte am 7. Januar 2027, 12:30 Uhr, 30 Minuten auf Teams: drei Sätze, die im Team anders ankommen, als sie gemeint sind.', '/live/', live_body, FORM_JS),
+  'live/index.html': page('Kostenfreie Live-Session am 7. Januar 2027 · Drei Sätze · Logic | Soul',
+        'Kostenfreie Live-Session für Führungskräfte am 7. Januar 2027, 12:30 Uhr, 30 Minuten auf Teams: drei Sätze, die im Team anders ankommen, als sie gemeint sind.', '/live/', live_body, FORM_JS),
 }
 for rel, html in pages.items():
     p = OUT / rel; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(html, encoding='utf-8')
