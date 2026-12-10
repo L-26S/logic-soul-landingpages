@@ -59,6 +59,12 @@ textarea:focus,input:focus{outline:none;border-color:var(--gold);background:#fff
 .name-wrap{margin-top:14px}
 .name-wrap[hidden]{display:none}
 .hp{position:absolute;left:-5000px}
+.nl{margin-top:44px;padding-top:32px;border-top:1px solid var(--line)}
+summary.btn2{display:inline-block;list-style:none;cursor:pointer;font-weight:500;border:1.5px solid var(--gold);color:var(--navy);border-radius:2px;padding:14px 28px;font-size:17px}
+summary.btn2::-webkit-details-marker{display:none}
+summary.btn2:hover{background:#F6EFE0}
+details[open] summary.btn2{margin-bottom:22px}
+.msg.ok{color:var(--navy);font-weight:500}
 button{font:inherit;font-weight:500;background:var(--gold);color:var(--navy);border:0;border-radius:2px;padding:16px 30px;cursor:pointer;font-size:17px}
 button:hover{background:#D4B472}
 button[disabled]{opacity:.6;cursor:progress}
@@ -126,6 +132,26 @@ h2.sec{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:26
 <p>Bitte bestätige deine Adresse über den Link in der Mail, die du gerade bekommen hast. Dann sag ich dir Bescheid, sobald die Anmeldung öffnet.</p>
 <p class="sign">Yana</p>
 </div>
+<div class="nl">
+<h2 class="sec">Newsletter „Irgendwie logisch, oder?“</h2>
+<p class="hint">Einmal im Monat eine kleine Führungssituation aus Sicht des Teams, dazu alle News rund um Logic | Soul.</p>
+<details id="nl-box"><summary class="btn2">Für den Newsletter anmelden</summary>
+<form id="nl" method="POST" action="https://f9d582da.sibforms.com/serve/MUIFAGbSFzbtEEY72yLD6JElk3AlRvEr6iiFEIjyvvXNZpC0BeOFZRcXoOWfO_H-DgB2t67X6GQv1ZPYWtLRVC6rVY_CF7O-3LpV6Gg3wzXzYxZjADPHHhHVmZ6_vtXmN9cFd8_Cd5cNirt3o_Xvlsh4Ez94pl9wGl004Sjcbd_Uw7Tb_b8EDVBv6XawqR6gDgfwfqKG8D7RYf0jlA==" aria-label="Newsletter">
+<div class="row2">
+<label>Vorname<input type="text" name="VORNAME" autocomplete="given-name"></label>
+<label>E-Mail-Adresse<input type="email" name="EMAIL" autocomplete="email" required></label>
+</div>
+<label class="check"><input type="checkbox" name="OPT_IN" value="1" required><span>Schick mir einmal im Monat den Newsletter „Irgendwie logisch, oder?“ und alle News rund um Logic | Soul per E-Mail. Abmelden kann ich mich jederzeit über den Link in jeder Mail. Mehr dazu in der <a href="/datenschutz/">Datenschutzerklärung</a>.</span></label>
+<input type="hidden" name="locale" value="de">
+<input type="hidden" name="html_type" value="simple">
+<input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+<button type="submit" id="nl-btn">Newsletter abonnieren</button>
+<p class="msg err" id="nl-err" role="status" aria-live="polite" hidden></p>
+<p class="small">Du bekommst gleich eine Mail, in der du deine Adresse bestätigst.</p>
+</form>
+<p class="msg ok" id="nl-ok" hidden>Fast geschafft. Bitte bestätige deine Adresse über den Link in der Mail, die du gerade bekommen hast.</p>
+</details>
+</div>
 <p class="small">Bis dahin: <a href="/">„Was dein Team wirklich hört“</a> startet am 11. Januar 2027.</p>
 </div>
 </main>
@@ -136,21 +162,24 @@ h2.sec{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:26
 <script>
 (function(){
   if (!window.fetch) return;
-  var f = document.getElementById('wl'), btn = document.getElementById('btn'), err = document.getElementById('err');
-  function done(){ f.hidden = true; document.getElementById('thanks').hidden = false; }
-  function fail(t){ btn.disabled = false; err.textContent = t; err.hidden = false; }
-  f.addEventListener('submit', function(e){
-    e.preventDefault(); if (btn.disabled) return;
-    btn.disabled = true; err.hidden = true;
-    var d = new FormData(f); d.append('isAjax', '1');
-    fetch(f.action, { method: 'POST', body: d }).then(function(r){ return r.json(); }).then(function(j){
-      if (j && j.success) done();
-      else fail('Das hat leider nicht geklappt. Bitte prüf deine E-Mail-Adresse und versuch es noch einmal.');
-    }).catch(function(){
-      if (navigator.onLine === false) fail('Gerade scheint keine Internetverbindung zu bestehen. Bitte versuch es gleich noch einmal.');
-      else done();
+  function wire(fid, bid, eid, done){
+    var f = document.getElementById(fid), btn = document.getElementById(bid), err = document.getElementById(eid);
+    function fail(t){ btn.disabled = false; err.textContent = t; err.hidden = false; }
+    f.addEventListener('submit', function(e){
+      e.preventDefault(); if (btn.disabled) return;
+      btn.disabled = true; err.hidden = true;
+      var d = new FormData(f); d.append('isAjax', '1');
+      fetch(f.action, { method: 'POST', body: d }).then(function(r){ return r.json(); }).then(function(j){
+        if (j && j.success) done(f);
+        else fail('Das hat leider nicht geklappt. Bitte prüf deine E-Mail-Adresse und versuch es noch einmal.');
+      }).catch(function(){
+        if (navigator.onLine === false) fail('Gerade scheint keine Internetverbindung zu bestehen. Bitte versuch es gleich noch einmal.');
+        else done(f);
+      });
     });
-  });
+  }
+  wire('wl', 'btn', 'err', function(f){ f.hidden = true; document.getElementById('thanks').hidden = false; });
+  wire('nl', 'nl-btn', 'nl-err', function(f){ f.hidden = true; document.getElementById('nl-ok').hidden = false; });
 })();
 </script>
 </body>
