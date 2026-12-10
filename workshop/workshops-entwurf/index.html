@@ -70,7 +70,9 @@ main{padding-top:var(--nav-h)}
 .internal-link:hover{color:var(--gold)}
 
 /* Pinnwand */
-.board-grid{display:grid;grid-template-columns:5fr 6fr;gap:4rem;align-items:center}
+.board-grid{display:grid;grid-template-columns:1fr;gap:3rem;justify-items:center;text-align:center}
+.board-grid>div:first-child{max-width:640px}
+.pinwrap{width:min(520px,100%)}
 .pinwrap{text-align:center}
 .pinboard{position:relative;min-height:340px}
 .note{position:absolute;left:50%;top:50%;width:min(380px,84%);min-height:250px;background:#fff;color:var(--navy);padding:1.75rem 1.75rem 1.4rem;text-align:left;box-shadow:0 12px 30px rgba(13,27,42,0.12);transform:translate(-50%,-50%) translate(var(--dx,0),var(--dy,0)) rotate(var(--r,0deg))}
@@ -132,7 +134,7 @@ main{padding-top:var(--nav-h)}
 .legend .lg-sq{border-radius:2px}
 
 /* Preis */
-.offer{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem;align-items:start}
+.offer{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem;align-items:stretch}
 .card{background:#fff;color:var(--navy);border-top:2px solid var(--gold);padding:2.5rem}
 .card .eyebrow{margin-bottom:0.75rem}
 .price{font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:400;line-height:1.1}
@@ -164,7 +166,7 @@ dt{color:var(--text-mid)}dd{text-align:right}
 .about{display:grid;grid-template-columns:260px 1fr;gap:4rem;align-items:center}
 .about img{width:100%;display:block}
 .about .q{font-family:'Playfair Display',serif;font-style:italic;font-size:1.1rem;line-height:1.65;color:var(--navy)}
-.faq{margin-top:2rem;max-width:760px}
+.faq{margin:2.5rem auto 0;max-width:760px}
 .faq details{border-top:1px solid var(--border)}
 .faq details:last-child{border-bottom:1px solid var(--border)}
 .faq summary{list-style:none;cursor:pointer;padding:1rem 0;font-size:0.95rem;line-height:1.6;display:flex;justify-content:space-between;gap:1rem}
@@ -173,7 +175,7 @@ dt{color:var(--text-mid)}dd{text-align:right}
 .faq details[open] summary:after{transform:rotate(-135deg);margin-top:0.7rem}
 .faq p{padding-bottom:1.1rem;font-size:0.88rem;line-height:1.9;color:var(--text-mid)}
 .faq a,.tx a,.ck a{color:var(--gold-dark)}
-.nlbox{max-width:620px;margin-top:4rem;background:#fff;border-top:2px solid var(--gold);padding:2.25rem}
+.nlbox{max-width:620px;margin:3.5rem auto 0;background:#fff;border-top:2px solid var(--gold);padding:2.25rem}
 
 /* Footer */
 footer.site{background:var(--navy);border-top:1px solid rgba(197,160,89,0.15);padding:2rem 3rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem}
@@ -215,6 +217,15 @@ footer.site{background:var(--navy);border-top:1px solid rgba(197,160,89,0.15);pa
 .endcta-t{font-family:'Playfair Display',serif;font-size:1.5rem;line-height:1.3;margin-bottom:1.25rem}
 .endcta p[id]{display:flex;flex-wrap:wrap;align-items:center;gap:0.9rem 1.5rem}
 .endcta span{font-size:0.82rem;color:var(--text-mid)}
+/* Zentriert wie die bisherige Workshop-Seite */
+.sec .title,.sec .body{margin-left:auto;margin-right:auto;text-align:center}
+.sec .meta{text-align:center}
+.ablauf{margin-top:3rem}
+.endcta{margin:0;padding:0;border:0;text-align:center}
+.endcta p[id]{justify-content:center}
+.navy .endcta-t{color:rgba(255,255,255,0.92)}
+.navy .endcta span{color:rgba(255,255,255,0.6)}
+#weiter{border-bottom:1px solid rgba(255,255,255,0.08)}
 @media (max-width:1024px){.ablauf{grid-template-columns:1fr;gap:3rem}.pages{max-width:520px;height:520px}.gets{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.pages{height:385px}.pages img{width:64%}.gets{grid-template-columns:1fr}.get{padding:1.4rem 1.25rem}}
 
@@ -302,10 +313,12 @@ footer.site{background:var(--navy);border-top:1px solid rgba(197,160,89,0.15);pa
 </div>
 </section>
 <section class="sec alt">
-<div class="wrap ablauf">
-<div>
+<div class="wrap">
 <h2 class="title">So sieht ein Kurstag aus.</h2>
 <p class="body">Die Videos sind der kleinere Teil. Der größere passiert in deinem Arbeitsalltag.</p>
+</div>
+<div class="wrap ablauf">
+<div>
 <div class="zeit"><div><b>6:30 Uhr</b><p>Die Mail mit dem neuen Tag ist da.</p></div><div><b>Morgens, 10 bis 20 Minuten</b><p>Der Satz, was ankommt und warum. Mit einer Szene, in der du den Moment selbst erlebst. Das Video stoppt, und du arbeitest im Arbeitsbuch.</p></div><div><b>Im Lauf des Tages</b><p>Eine Aufgabe, die du noch am selben Tag mit deinem Team ausprobierst.</p></div><div><b>Abends, 5 Minuten</b><p>Satz-Tagebuch. Was habe ich gesagt? Was kam an? Was mache ich morgen anders?</p></div></div>
 </div>
 <figure class="pages"><img src="/img/arbeitsbuch-tag-1.jpg" alt="Seite aus dem Arbeitsbuch: Tag 1 mit dem Selbsttest" loading="lazy"><img src="/img/arbeitsbuch-tag-3.jpg" alt="Seite aus dem Arbeitsbuch: Tag 3, „Das ist kein Vorwurf, aber …“" loading="lazy"><figcaption>Zwei Seiten aus dem Arbeitsbuch, zum Ausfüllen am Bildschirm</figcaption></figure>
@@ -351,10 +364,12 @@ footer.site{background:var(--navy);border-top:1px solid rgba(197,160,89,0.15);pa
 </div>
 </section>
 <section class="sec alt">
-<div class="wrap ablauf">
-<div>
+<div class="wrap">
 <h2 class="title">So sieht ein Kurstag aus.</h2>
 <p class="body">Die Videos sind der kleinere Teil. Der größere passiert an deinem Konflikt.</p>
+</div>
+<div class="wrap ablauf">
+<div>
 <div class="zeit"><div><b>6:30 Uhr</b><p>Die Mail mit dem neuen Tag ist da.</p></div><div><b>Morgens, 15 bis 20 Minuten</b><p>Vier kurze Videos. Ein Team, ein Konflikt, der leise beginnt, und eine Führungskraft, die mittendrin steht. Das Video stoppt, und du arbeitest im Arbeitsbuch.</p></div><div><b>Im Lauf des Tages</b><p>Ein kleiner Schritt an deinem echten Konflikt. Hinschauen, nachfragen, vorbereiten.</p></div><div><b>Abends, 5 Minuten</b><p>Konflikt-Tagebuch. Was habe ich heute bemerkt? Was hat sich bewegt? Was ist mein nächster Schritt?</p></div></div>
 </div>
 <figure class="pages"><img src="/img/konflikt-arbeitsbuch-tag-1.jpg" alt="Seite aus dem Arbeitsbuch: Tag 1, Der leise Anfang" loading="lazy"><img src="/img/konflikt-arbeitsbuch-tag-3.jpg" alt="Seite aus dem Arbeitsbuch: Tag 3, Du bist nie neutral" loading="lazy"><figcaption>Zwei Seiten aus dem Arbeitsbuch, zum Ausfüllen am Bildschirm</figcaption></figure>
@@ -436,6 +451,11 @@ footer.site{background:var(--navy);border-top:1px solid rgba(197,160,89,0.15);pa
 <details><summary>Sieht jemand, was ich ins Arbeitsbuch schreibe?</summary><p>Nein. Das Arbeitsbuch bleibt bei dir. Was du über dein Team aufschreibst, verlässt deinen Rechner nicht.</p></details>
 <details><summary>Kann ich auf mein Unternehmen buchen?</summary><p>Ja. Die Rechnung kann auf dein Unternehmen ausgestellt werden. Für mehrere Führungskräfte <a href="https://cal.eu/logic-soul/15min" target="_blank" rel="noopener">buch dir ein kostenloses 15-Minuten-Gespräch</a> oder schreib mir an <a href="mailto:hello@logic-soul.com">hello@logic-soul.com</a>.</p></details>
 </div>
+</div>
+</section>
+
+<section class="sec navy" id="weiter">
+<div class="wrap">
 <div class="endcta">
 <p class="endcta-t">Irgendwie logisch, oder?</p>
 <p id="endcta-1"><a class="btn-gold" href="https://myablefy.com/s/logic-soul/was-dein-team-wirklich-hoert-workshop/payment">Zum Startpreis anmelden</a><span>390 € zzgl. USt., Geld zurück bis 12. Januar</span></p>
