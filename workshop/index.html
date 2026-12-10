@@ -586,13 +586,13 @@ section.firma .firma-in{padding-top:72px;padding-bottom:76px}
 .sec .board-grid>div:first-child{display:flex;flex-direction:column}
 .sec .board-grid .title,.sec .board-grid .body,.sec .board-grid .meta,.sec .board-grid .cta-row{text-align:left;margin-left:0;margin-right:0}
 .sec .board-grid .title{margin-top:0}
-.sec .board-grid .cta-row{margin-top:auto;padding-top:1.5rem}
+.sec .board-grid .cta-row{padding-top:1.5rem}
 .sec .board-grid .pinwrap{display:flex;flex-direction:column}
 .sec .board-grid .pinboard{min-height:0;height:232px;margin-top:12px}
 .sec .board-grid .note{width:min(330px,80%);min-height:220px;padding:1.4rem 1.5rem 1.1rem}
 .sec .board-grid .note-said{font-size:1.12rem;margin-bottom:0.8rem}
 .sec .board-grid .note-foot{margin-top:0.8rem}
-.sec .board-grid .pick-h{margin-top:auto;padding-top:1.25rem}
+.sec .board-grid .pick-h{padding-top:0.5rem}
 }
 </style>
 </head>
@@ -1113,22 +1113,22 @@ Danke dir und viele Grüße
   var N1=[[2,'Meine Tür steht immer offen.','Wenn du was willst, musst du kommen. Und wenn du kommst, störst du.'],
     [4,'Gut gemacht.','Du hast nicht gesehen, was ich eigentlich gemacht habe.'],
     [8,'Macht euch keine Sorgen.','Es gibt einen Grund zur Sorge. Und keiner spricht ihn aus.']];
-  var N2=[[1,'Ist doch nichts passiert.','Für dich vielleicht nicht.'],
-    [3,'Ich halte mich da raus.','Dann hat eben der Lautere recht.'],
-    [9,'Jetzt vertragt euch mal wieder.','Hauptsache, es ist ruhig. Gelöst ist nichts.']];
-  function board(chipsId,boardId,N){
+  var N2=[[1,'Ist doch nichts passiert.','Der Ärger geht nicht weg. Er wird nur leiser.'],
+    [3,'Ich halte mich da raus.','Am Ende setzt sich durch, wer lauter ist.'],
+    [9,'Jetzt vertragt euch mal wieder.','Es wird ruhig. Gelöst ist nichts.']];
+  function board(chipsId,boardId,N,lab,q){
     var bd=$(boardId),ch=$(chipsId),seed=0;
     function rnd(a,b){seed=(seed*9301+49297)%233280;return a+(b-a)*seed/233280}
     function pin(i,anim){var n=N[i],f=document.createElement('figure');f.className='note'+(anim&&!reduce?' new':'');
       f.style.setProperty('--r',rnd(-3.2,3.2).toFixed(2)+'deg');f.style.setProperty('--dx',rnd(-28,28).toFixed(0)+'px');f.style.setProperty('--dy',rnd(-8,8).toFixed(0)+'px');
-      f.innerHTML='<p class="note-k">Du sagst:</p><p class="note-said"><s>„'+n[1]+'“</s></p><p class="note-k note-k2">Was ankommen kann:</p><p class="note-heard">„'+n[2]+'“</p><p class="note-foot">Tag '+n[0]+' im Workshop</p>';
+      f.innerHTML='<p class="note-k">Du sagst:</p><p class="note-said"><s>„'+n[1]+'“</s></p><p class="note-k note-k2">'+lab+'</p><p class="note-heard">'+(q?'„'+n[2]+'“':n[2])+'</p><p class="note-foot">Tag '+n[0]+' im Workshop</p>';
       [].forEach.call(bd.children,function(o){o.classList.add('old');o.classList.remove('new');o.removeAttribute('aria-current')});
       bd.appendChild(f);while(bd.children.length>3)bd.removeChild(bd.firstChild)}
     N.forEach(function(n,i){var b=document.createElement('button');b.textContent='„'+n[1]+'“';b.setAttribute('aria-pressed',i===0);
       b.addEventListener('click',function(){if(b.getAttribute('aria-pressed')==='true')return;[].forEach.call(ch.children,function(o){o.setAttribute('aria-pressed',o===b)});pin(i,true)});ch.appendChild(b)});
     pin(2,false);pin(1,false);pin(0,false);
   }
-  board('chips1','board1',N1);board('chips2','board2',N2);
+  board('chips1','board1',N1,'Was ankommen kann:',true);board('chips2','board2',N2,'Was daraus werden kann:',false);
 
   // Tage als Akkordeon
   function acc(id,items,onOpen){var btns=[];items.forEach(function(d,i){var w=document.createElement('div');w.className='day';
@@ -1260,6 +1260,11 @@ function pick(i){names.forEach(function(n,j){var on=i===j;n.setAttribute('aria-s
 function setup(){if(mq.matches){ol.classList.add('tabs');ol.setAttribute('role','tablist');names.forEach(function(n){n.setAttribute('role','tab')});if(!ol.querySelector('ul.on'))pick(1)}else{ol.classList.remove('tabs');ol.removeAttribute('role');names.forEach(function(n){n.removeAttribute('role');n.removeAttribute('aria-selected');n.removeAttribute('tabindex')})}}
 names.forEach(function(n,i){n.addEventListener('click',function(){if(ol.classList.contains('tabs'))pick(i)});n.addEventListener('keydown',function(e){if(!ol.classList.contains('tabs'))return;var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(k){e.preventDefault();var j=(i+k+names.length)%names.length;pick(j);names[j].focus()}})});
 setup();if(mq.addEventListener)mq.addEventListener('change',setup)})();
+</script>
+<script>
+(function(){var mq=matchMedia('(min-width:1025px)');
+function align(){[].forEach.call(document.querySelectorAll('.board-grid'),function(g){var row=g.querySelector('.cta-row'),chip=g.querySelector('.chips button');if(!row||!chip)return;row.style.marginTop='';if(!mq.matches||!g.offsetParent)return;var btn=row.querySelector('a');var base=parseFloat(getComputedStyle(row).marginTop)||0;var d=chip.getBoundingClientRect().top-btn.getBoundingClientRect().top;if(d>0)row.style.marginTop=(base+d)+'px'})}
+window.addEventListener('load',align);window.addEventListener('resize',align);document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.pick button,.chips button'))setTimeout(align,50)});setTimeout(align,300)})();
 </script>
 </body>
 </html>
