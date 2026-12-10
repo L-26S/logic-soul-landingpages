@@ -79,15 +79,14 @@ main{padding-top:var(--nav-h)}
 .note.old>*{visibility:hidden}
 .note-k{font-size:0.72rem;color:var(--text-dim);line-height:1.6}
 .note-said{font-family:'Playfair Display',serif;font-size:1.25rem;line-height:1.35;margin:0.2rem 0 1.1rem}
-.note-said s{text-decoration:none;position:relative}
-.note-said s:after{content:"";position:absolute;left:-2px;right:-2px;top:55%;height:1.5px;background:var(--gold-dark);transform-origin:left;transform:rotate(-1.5deg)}
-.note-heard{font-family:'Playfair Display',serif;font-style:italic;font-size:1.15rem;line-height:1.4;margin-top:0.2rem;color:var(--gold-dark)}
+.note-said s{text-decoration:none;background:linear-gradient(var(--gold-dark),var(--gold-dark)) no-repeat 0 58%/100% 1.5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.note-heard{font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;line-height:1.45;margin-top:0.2rem;color:var(--gold-dark)}
 .note-foot{font-size:0.7rem;color:var(--text-dim);margin-top:1.1rem;border-top:1px solid var(--border);padding-top:0.6rem;line-height:1.6}
 @keyframes pin{0%{opacity:0;transform:translate(-50%,-50%) translate(var(--dx,0),calc(var(--dy,0px) - 34px)) rotate(calc(var(--r,0deg) * -2)) scale(1.05)}60%{opacity:1}100%{opacity:1;transform:translate(-50%,-50%) translate(var(--dx,0),var(--dy,0)) rotate(var(--r,0deg)) scale(1)}}
-@keyframes strike{from{transform:scaleX(0) rotate(-1.5deg)}to{transform:scaleX(1) rotate(-1.5deg)}}
+@keyframes strike{from{background-size:0 1.5px}to{background-size:100% 1.5px}}
 @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .note.new{animation:pin .55s cubic-bezier(.2,.8,.3,1) both}
-.note.new .note-said s:after{animation:strike .5s ease-out .6s both}
+.note.new .note-said s{animation:strike .5s ease-out .6s both}
 .note.new .note-k2,.note.new .note-heard{animation:rise .5s ease-out .95s both}
 .pick-h{margin-top:1.25rem;font-size:0.75rem;color:var(--text-dim)}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:0.5rem;margin-top:0.6rem}
@@ -163,7 +162,7 @@ dt{color:var(--text-mid)}dd{text-align:right}
 /* Über, FAQ */
 .about{display:grid;grid-template-columns:260px 1fr;gap:4rem;align-items:center}
 .about img{width:100%;display:block}
-.about .q{font-family:'Playfair Display',serif;font-style:italic;font-size:1.3rem;line-height:1.6;color:var(--navy)}
+.about .q{font-family:'Playfair Display',serif;font-style:italic;font-size:1.1rem;line-height:1.65;color:var(--navy)}
 .faq{margin-top:2rem;max-width:760px}
 .faq details{border-top:1px solid var(--border)}
 .faq details:last-child{border-bottom:1px solid var(--border)}
@@ -195,7 +194,7 @@ footer.site{background:var(--navy);border-top:1px solid rgba(197,160,89,0.15);pa
   .wrap{padding:0 1.5rem}
   .board-grid,.sys,.offer,.about{grid-template-columns:1fr;gap:2.5rem}
   .brett-wrap{position:static;justify-self:start;order:-1}
-  .about img{max-width:220px}
+  .about img{max-width:220px;margin:0 auto}
   footer.site{flex-direction:column;text-align:center;padding:2rem 1.5rem}
   .footer-legal{justify-content:center}
 }
