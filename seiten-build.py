@@ -230,6 +230,10 @@ pages = {
   'live/index.html': page('Kostenfreie Live-Session am 7. Januar 2027 · Drei Sätze · Logic | Soul',
         'Kostenfreie Live-Session für Führungskräfte am 7. Januar 2027, 12:30 Uhr, 30 Minuten auf Teams: drei Sätze, die im Team anders ankommen, als sie gemeint sind.', '/live/', live_body, FORM_JS),
 }
+# /live geht erst online, wenn der Teams-Link in der Brevo-Bestätigungsmail (#15) steht.
+LIVE_ONLINE = False
+if not LIVE_ONLINE:
+    pages.pop('live/index.html')
 for rel, html in pages.items():
     p = OUT / rel; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(html, encoding='utf-8')
 print('ok', ', '.join(pages))
