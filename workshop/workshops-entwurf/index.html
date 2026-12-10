@@ -208,6 +208,13 @@ footer.site{background:var(--navy);border-top:1px solid rgba(197,160,89,0.15);pa
 .get p:not(.get-num):not(.get-tag){font-size:0.85rem;line-height:1.8;color:var(--text-mid);margin-top:0.35rem}
 .get.get-bonus{box-shadow:inset 0 2px 0 var(--gold)}
 .get-tag{font-size:0.75rem;color:var(--gold-dark);margin-bottom:0.6rem;line-height:1.5}
+/* Kaufweg */
+.meta{margin-top:1.5rem;font-size:0.85rem;line-height:1.8;color:var(--text-mid)}
+.cta-row{margin-top:1.25rem}
+.endcta{margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid var(--border)}
+.endcta-t{font-family:'Playfair Display',serif;font-size:1.5rem;line-height:1.3;margin-bottom:1.25rem}
+.endcta p[id]{display:flex;flex-wrap:wrap;align-items:center;gap:0.9rem 1.5rem}
+.endcta span{font-size:0.82rem;color:var(--text-mid)}
 @media (max-width:1024px){.ablauf{grid-template-columns:1fr;gap:3rem}.pages{max-width:520px;height:520px}.gets{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.pages{height:385px}.pages img{width:64%}.gets{grid-template-columns:1fr}.get{padding:1.4rem 1.25rem}}
 
@@ -270,6 +277,8 @@ footer.site{background:var(--navy);border-top:1px solid rgba(197,160,89,0.15);pa
 <div>
 <h2 class="title">Was dein Team wirklich hört</h2>
 <p class="body">Du meinst es gut. Und trotzdem kann etwas anderes ankommen. In zehn Tagen lernst du, früher zu merken, wenn ein Satz anders ankommt, als du ihn gemeint hast. Und wie du es offen ansprichst.</p>
+<p class="meta">Start am 11. Januar. Startpreis 390 € zzgl. USt., mit Geld-zurück-Zusage.</p>
+<p class="cta-row"><a class="btn-gold" href="#preis">Zum Startpreis anmelden</a></p>
 </div>
 <div class="pinwrap">
 <div class="pinboard" id="board1" aria-live="polite"></div>
@@ -280,12 +289,19 @@ footer.site{background:var(--navy);border-top:1px solid rgba(197,160,89,0.15);pa
 </section>
 <section class="sec alt">
 <div class="wrap">
+<h2 class="title">Das nimmst du mit in deinen Führungsalltag.</h2>
+<p class="body">Rund zehn Stunden über zwei Wochen, 45 bis 60 Minuten pro Kurstag.</p>
+<div class="gets"><div class="get"><p class="get-num">10</p><h3>Kurstage</h3><p>Kurze Videos und Szenen, dazu jeden Tag eine Aufgabe für deinen echten Arbeitsalltag.</p></div><div class="get"><p class="get-num">1</p><h3>Arbeitsbuch</h3><p>Zum Ausfüllen am Bildschirm, mit Selbsttest am Anfang und am Ende. Nur für dich.</p></div><div class="get"><p class="get-num">4</p><h3>Wochen danach</h3><p>Ein Impuls per Mail, mit dem du für dich prüfst, was geblieben ist und was sich in deinem Team verändert hat.</p></div><div class="get"><p class="get-num">1</p><h3>Teilnahmebescheinigung</h3><p>Zum Abschluss des Kurses, ohne Bewertung.</p></div><div class="get"><p class="get-num">0</p><h3>Feste Termine</h3><p>Du arbeitest, wann es in deinen Tag passt. Die Tage werden morgens freigeschaltet und bleiben verfügbar.</p></div><div class="get get-bonus"><p class="get-tag">Nur in der ersten Runde</p><p class="get-num">∞</p><h3>Zugang</h3><p>Dauerhafter Zugang zu diesem Workshop, inklusive späterer Überarbeitungen der Inhalte.</p></div></div>
+</div>
+</section>
+<section class="sec">
+<div class="wrap">
 <h2 class="title">Ein Satz pro Tag. In Ruhe.</h2>
 <p class="body">Jeder Tag nimmt sich einen Satz vor, den Führungskräfte oft sagen. Tipp auf einen Tag, um zu sehen, was du meinst und was dein Team hören kann.</p>
 <div class="days days-1" id="days1"></div>
 </div>
 </section>
-<section class="sec">
+<section class="sec alt">
 <div class="wrap ablauf">
 <div>
 <h2 class="title">So sieht ein Kurstag aus.</h2>
@@ -293,13 +309,6 @@ footer.site{background:var(--navy);border-top:1px solid rgba(197,160,89,0.15);pa
 <div class="zeit"><div><b>6:30 Uhr</b><p>Die Mail mit dem neuen Tag ist da.</p></div><div><b>Morgens, 10 bis 20 Minuten</b><p>Der Satz, was ankommt und warum. Mit einer Szene, in der du den Moment selbst erlebst. Das Video stoppt, und du arbeitest im Arbeitsbuch.</p></div><div><b>Im Lauf des Tages</b><p>Eine Aufgabe, die du noch am selben Tag mit deinem Team ausprobierst.</p></div><div><b>Abends, 5 Minuten</b><p>Satz-Tagebuch. Was habe ich gesagt? Was kam an? Was mache ich morgen anders?</p></div></div>
 </div>
 <figure class="pages"><img src="/img/arbeitsbuch-tag-1.jpg" alt="Seite aus dem Arbeitsbuch: Tag 1 mit dem Selbsttest" loading="lazy"><img src="/img/arbeitsbuch-tag-3.jpg" alt="Seite aus dem Arbeitsbuch: Tag 3, „Das ist kein Vorwurf, aber …“" loading="lazy"><figcaption>Zwei Seiten aus dem Arbeitsbuch, zum Ausfüllen am Bildschirm</figcaption></figure>
-</div>
-</section>
-<section class="sec alt">
-<div class="wrap">
-<h2 class="title">Das nimmst du mit in deinen Führungsalltag.</h2>
-<p class="body">Rund zehn Stunden über zwei Wochen, 45 bis 60 Minuten pro Kurstag.</p>
-<div class="gets"><div class="get"><p class="get-num">10</p><h3>Kurstage</h3><p>Kurze Videos und Szenen, dazu jeden Tag eine Aufgabe für deinen echten Arbeitsalltag.</p></div><div class="get"><p class="get-num">1</p><h3>Arbeitsbuch</h3><p>Zum Ausfüllen am Bildschirm, mit Selbsttest am Anfang und am Ende. Nur für dich.</p></div><div class="get"><p class="get-num">4</p><h3>Wochen danach</h3><p>Ein Impuls per Mail, mit dem du für dich prüfst, was geblieben ist und was sich in deinem Team verändert hat.</p></div><div class="get"><p class="get-num">1</p><h3>Teilnahmebescheinigung</h3><p>Zum Abschluss des Kurses, ohne Bewertung.</p></div><div class="get"><p class="get-num">0</p><h3>Feste Termine</h3><p>Du arbeitest, wann es in deinen Tag passt. Die Tage werden morgens freigeschaltet und bleiben verfügbar.</p></div><div class="get get-bonus"><p class="get-tag">Nur in der ersten Runde</p><p class="get-num">∞</p><h3>Zugang</h3><p>Dauerhafter Zugang zu diesem Workshop, inklusive späterer Überarbeitungen der Inhalte.</p></div></div>
 </div>
 </section>
 </div>
@@ -311,6 +320,8 @@ footer.site{background:var(--navy);border-top:1px solid rgba(197,160,89,0.15);pa
 <div>
 <h2 class="title">Bevor es knallt</h2>
 <p class="body">Konflikte klären, bevor sie Krisen werden. In zehn Tagen nimmst du dir einen echten Konflikt aus deinem Team vor und führst das Gespräch, das ihn klärt.</p>
+<p class="meta">Start am 22. Februar. 490 € zzgl. USt., 10 % Bonus für Teilnehmende von Workshop 1.</p>
+<p class="cta-row"><a class="btn-gold" href="#preis">Auf die Warteliste</a></p>
 </div>
 <div class="pinwrap">
 <div class="pinboard" id="board2" aria-live="polite"></div>
@@ -320,6 +331,13 @@ footer.site{background:var(--navy);border-top:1px solid rgba(197,160,89,0.15);pa
 </div>
 </section>
 <section class="sec alt">
+<div class="wrap">
+<h2 class="title">Das nimmst du mit in deinen Führungsalltag.</h2>
+<p class="body">Rund zehn Stunden über zwei Wochen, 45 bis 60 Minuten pro Kurstag.</p>
+<div class="gets"><div class="get"><p class="get-num">10</p><h3>Kurstage</h3><p>Kurze Videos und Szenen, dazu jeden Tag ein Schritt an deinem echten Konflikt.</p></div><div class="get"><p class="get-num">1</p><h3>Arbeitsbuch</h3><p>Zum Ausfüllen am Bildschirm, mit deiner Konflikt-Landkarte am Anfang und am Ende. Nur für dich.</p></div><div class="get"><p class="get-num">1</p><h3>Gespräch</h3><p>Das du wirklich führst. Vorbereitet Schritt für Schritt, vom ersten Satz bis zu dem Moment, in dem es kippen kann.</p></div><div class="get"><p class="get-num">3</p><h3>Modelle</h3><p>Drama-Dreieck, Werte- und Entwicklungsquadrat und zirkuläre Fragen. Erklärt an einer Geschichte, angewendet auf deinen Konflikt.</p></div><div class="get"><p class="get-num">0</p><h3>Feste Termine</h3><p>Du arbeitest, wann es in deinen Tag passt. Die Tage werden morgens freigeschaltet und bleiben verfügbar.</p></div><div class="get get-bonus"><p class="get-tag">Für Teilnehmende von Workshop 1</p><p class="get-num">10</p><h3>Prozent Bonus</h3><p>Wer „Was dein Team wirklich hört“ bis zum 31.12.2026 bucht, bekommt den Code Anfang Januar per E-Mail.</p></div></div>
+</div>
+</section>
+<section class="sec">
 <div class="wrap">
 <h2 class="title">Was sich in zehn Tagen verändert.</h2>
 <p class="body">Ein Konflikt gehört nie nur zwei Menschen. Auf dem Brett siehst du, wer wo steht und wohin er schaut. Tipp auf einen Tag, und das Brett verändert sich.</p>
@@ -332,7 +350,7 @@ footer.site{background:var(--navy);border-top:1px solid rgba(197,160,89,0.15);pa
 </div>
 </div>
 </section>
-<section class="sec">
+<section class="sec alt">
 <div class="wrap ablauf">
 <div>
 <h2 class="title">So sieht ein Kurstag aus.</h2>
@@ -342,17 +360,21 @@ footer.site{background:var(--navy);border-top:1px solid rgba(197,160,89,0.15);pa
 <figure class="pages"><img src="/img/konflikt-arbeitsbuch-tag-1.jpg" alt="Seite aus dem Arbeitsbuch: Tag 1, Der leise Anfang" loading="lazy"><img src="/img/konflikt-arbeitsbuch-tag-3.jpg" alt="Seite aus dem Arbeitsbuch: Tag 3, Du bist nie neutral" loading="lazy"><figcaption>Zwei Seiten aus dem Arbeitsbuch, zum Ausfüllen am Bildschirm</figcaption></figure>
 </div>
 </section>
-<section class="sec alt">
-<div class="wrap">
-<h2 class="title">Das nimmst du mit in deinen Führungsalltag.</h2>
-<p class="body">Rund zehn Stunden über zwei Wochen, 45 bis 60 Minuten pro Kurstag.</p>
-<div class="gets"><div class="get"><p class="get-num">10</p><h3>Kurstage</h3><p>Kurze Videos und Szenen, dazu jeden Tag ein Schritt an deinem echten Konflikt.</p></div><div class="get"><p class="get-num">1</p><h3>Arbeitsbuch</h3><p>Zum Ausfüllen am Bildschirm, mit deiner Konflikt-Landkarte am Anfang und am Ende. Nur für dich.</p></div><div class="get"><p class="get-num">1</p><h3>Gespräch</h3><p>Das du wirklich führst. Vorbereitet Schritt für Schritt, vom ersten Satz bis zu dem Moment, in dem es kippen kann.</p></div><div class="get"><p class="get-num">3</p><h3>Modelle</h3><p>Drama-Dreieck, Werte- und Entwicklungsquadrat und zirkuläre Fragen. Erklärt an einer Geschichte, angewendet auf deinen Konflikt.</p></div><div class="get"><p class="get-num">0</p><h3>Feste Termine</h3><p>Du arbeitest, wann es in deinen Tag passt. Die Tage werden morgens freigeschaltet und bleiben verfügbar.</p></div><div class="get get-bonus"><p class="get-tag">Für Teilnehmende von Workshop 1</p><p class="get-num">10</p><h3>Prozent Bonus</h3><p>Wer „Was dein Team wirklich hört“ bis zum 31.12.2026 bucht, bekommt den Code Anfang Januar per E-Mail.</p></div></div>
-</div>
-</section>
 </div>
 </div>
 
 <!-- Preis -->
+<section class="sec" id="ueber">
+<div class="wrap about">
+<img src="/img/yana-thomee.jpg" alt="Porträt von Yana Thomée" loading="lazy">
+<div>
+<p class="q">„Ich kenne Führung vor allem von der Seite, auf der sie ankommt. Genau von dort aus sind diese Workshops gebaut.“</p>
+<p class="body">Ich bin Yana Thomée. Mein Schwerpunkt liegt im Vertrieb, nebenbei arbeite ich im Service in der Gastronomie, und ich hatte eine eigene Personalberatung. An jeder dieser Stationen fällt eines auf: Wenn Führungskräfte übersehen, was ihre Worte auslösen, steht das Team schnell nicht mehr hinter ihnen.</p>
+<p class="body">Ich bin zertifizierte systemische Business Coachin. Die tragfähige Lösung liegt fast immer schon in den Menschen. Sie ist nur noch nicht sortiert.</p>
+</div>
+</div>
+</section>
+
 <section class="sec navy" id="preis">
 <div class="wrap">
 <div id="price-1">
@@ -401,16 +423,6 @@ footer.site{background:var(--navy);border-top:1px solid rgba(197,160,89,0.15);pa
 </div>
 </section>
 
-<section class="sec" id="ueber">
-<div class="wrap about">
-<img src="/img/yana-thomee.jpg" alt="Porträt von Yana Thomée" loading="lazy">
-<div>
-<p class="q">„Ich kenne Führung vor allem von der Seite, auf der sie ankommt. Genau von dort aus sind diese Workshops gebaut.“</p>
-<p class="body">Ich bin Yana Thomée. Mein Schwerpunkt liegt im Vertrieb, nebenbei arbeite ich im Service in der Gastronomie, und ich hatte eine eigene Personalberatung. An jeder dieser Stationen fällt eines auf: Wenn Führungskräfte übersehen, was ihre Worte auslösen, steht das Team schnell nicht mehr hinter ihnen.</p>
-<p class="body">Ich bin zertifizierte systemische Business Coachin. Die tragfähige Lösung liegt fast immer schon in den Menschen. Sie ist nur noch nicht sortiert.</p>
-</div>
-</div>
-</section>
 
 <section class="sec alt" id="fragen">
 <div class="wrap">
@@ -423,6 +435,11 @@ footer.site{background:var(--navy);border-top:1px solid rgba(197,160,89,0.15);pa
 <details><summary>Was, wenn ich einen Tag nicht schaffe?</summary><p>Dann holst du ihn nach. Freigeschaltete Tage bleiben verfügbar, auch nach dem Kurs.</p></details>
 <details><summary>Sieht jemand, was ich ins Arbeitsbuch schreibe?</summary><p>Nein. Das Arbeitsbuch bleibt bei dir. Was du über dein Team aufschreibst, verlässt deinen Rechner nicht.</p></details>
 <details><summary>Kann ich auf mein Unternehmen buchen?</summary><p>Ja. Die Rechnung kann auf dein Unternehmen ausgestellt werden. Für mehrere Führungskräfte <a href="https://cal.eu/logic-soul/15min" target="_blank" rel="noopener">buch dir ein kostenloses 15-Minuten-Gespräch</a> oder schreib mir an <a href="mailto:hello@logic-soul.com">hello@logic-soul.com</a>.</p></details>
+</div>
+<div class="endcta">
+<p class="endcta-t">Irgendwie logisch, oder?</p>
+<p id="endcta-1"><a class="btn-gold" href="https://myablefy.com/s/logic-soul/was-dein-team-wirklich-hoert-workshop/payment">Zum Startpreis anmelden</a><span>390 € zzgl. USt., Geld zurück bis 12. Januar</span></p>
+<p id="endcta-2" hidden><a class="btn-gold" href="#preis">Auf die Warteliste</a><span>Start am 22. Februar, 490 € zzgl. USt.</span></p>
 </div>
 <div class="nlbox">
 <h3 class="ch">Noch nicht so weit?</h3>
@@ -460,7 +477,7 @@ footer.site{background:var(--navy);border-top:1px solid rgba(197,160,89,0.15);pa
 
   // Auswahl
   var tabs=[$('tab-1'),$('tab-2')];
-  function sel(i,scroll,focus){tabs.forEach(function(t,j){var on=i===j;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$('ws-'+(j+1)).hidden=!on;$('price-'+(j+1)).hidden=!on});
+  function sel(i,scroll,focus){tabs.forEach(function(t,j){var on=i===j;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$('ws-'+(j+1)).hidden=!on;$('price-'+(j+1)).hidden=!on;$('endcta-'+(j+1)).hidden=!on});
     if(history.replaceState)history.replaceState(null,'',i?'#konflikt':location.pathname);
     if(focus)tabs[i].focus();
     if(scroll)$('ws-'+(i+1)).scrollIntoView({behavior:reduce?'auto':'smooth'})}
