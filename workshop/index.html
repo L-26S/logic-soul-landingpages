@@ -1263,7 +1263,7 @@ setup();if(mq.addEventListener)mq.addEventListener('change',setup)})();
 </script>
 <script>
 (function(){var mq=matchMedia('(min-width:1025px)');
-function align(){[].forEach.call(document.querySelectorAll('.board-grid'),function(g){var row=g.querySelector('.cta-row'),chip=g.querySelector('.chips button');if(!row||!chip)return;row.style.marginTop='';if(!mq.matches||!g.offsetParent)return;var btn=row.querySelector('a');var base=parseFloat(getComputedStyle(row).marginTop)||0;var d=chip.getBoundingClientRect().top-btn.getBoundingClientRect().top;if(d>0)row.style.marginTop=(base+d)+'px'})}
+function align(){[].forEach.call(document.querySelectorAll('.board-grid'),function(g){var row=g.querySelector('.cta-row'),chip=g.querySelector('.chips button');if(!row||!chip)return;row.style.marginTop='';if(!mq.matches||!g.offsetParent)return;var btn=row.querySelector('a');var base=parseFloat(getComputedStyle(row).marginTop)||0;var d=chip.getBoundingClientRect().bottom-btn.getBoundingClientRect().bottom;if(d>0)row.style.marginTop=(base+d)+'px'})}
 window.addEventListener('load',align);window.addEventListener('resize',align);document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.pick button,.chips button'))setTimeout(align,50)});setTimeout(align,300)})();
 </script>
 </body>
