@@ -138,7 +138,6 @@ FORM_JS = """<script>
 # ---------- /pdf ----------
 pdf_body = f"""<section class="head"><div class="wrap head-grid">
 <div>
-<p class="eyebrow">Kostenlos zum Ausprobieren</p>
 <h1>Drei Sätze, die im Team <em>anders ankommen</em>.</h1>
 <p class="lead">Gut gemeint, anders gehört. Ein kleiner Selbsttest für Führungskräfte und die, die es werden wollen. Sieben Seiten, Lesezeit etwa acht Minuten.</p>
 </div>
@@ -174,7 +173,6 @@ pdf_body = f"""<section class="head"><div class="wrap head-grid">
 
 danke_body = f"""<section class="head"><div class="wrap head-grid">
 <div>
-<p class="eyebrow">Drei Sätze, die im Team anders ankommen</p>
 <h1>Da ist <em>es</em>.</h1>
 <p class="lead">Danke, dass du deine Adresse bestätigt hast. Hier ist dein PDF. Nimm dir die acht Minuten, wenn du sie wirklich hast. Und mach den kurzen Check am Anfang ehrlich, das sieht niemand außer dir.</p>
 <p style="margin:30px 0 0"><a class="big-btn" href="/pdf/drei-saetze-logic-soul.pdf" download>PDF herunterladen</a></p>
@@ -189,7 +187,6 @@ danke_body = f"""<section class="head"><div class="wrap head-grid">
 
 live_body = f"""<section class="head"><div class="wrap head-grid">
 <div>
-<p class="eyebrow">Kostenlose Live-Session · 30 Minuten</p>
 <h1>Drei Sätze, die im Team <em>anders ankommen</em>, als sie gemeint sind.</h1>
 <p class="when"><b>Do, 7. Januar 2027</b> · 12:30 bis 13:00 Uhr · live auf Microsoft Teams</p>
 <p class="lead">Eine halbe Stunde in der Mittagspause. Ich zeige dir drei Sätze, die Führungskräfte jeden Tag mit der besten Absicht sagen und die im Team trotzdem oft anders ankommen. Und was du stattdessen ausprobieren kannst.</p>
