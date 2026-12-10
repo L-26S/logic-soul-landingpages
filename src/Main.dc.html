@@ -307,8 +307,31 @@ body{margin:0}
   .textlink:hover{border-bottom-color:currentColor}
 }
 </style>
-<script data-goatcounter="https://logicsoul.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="myablefy.com"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'klick-anmelden',title:(a.textContent||'').trim(),event:true});}});</script>
+<style>
+.firma{background:var(--sand);color:var(--navy)}
+.firma-in{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;padding-top:72px;padding-bottom:76px;align-items:start}
+.firma .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);margin:0 0 14px}
+.firma h2{font-size:42px}
+.firma .intro{color:var(--mid);margin-top:14px!important;font-size:18px}
+.firma-list{list-style:none;margin:26px 0 0;padding:0}
+.firma-list li{padding:14px 0;border-top:1px solid var(--line);color:var(--mid)}
+.firma-list li:last-child{border-bottom:1px solid var(--line)}
+.firma-list b{display:block;color:var(--navy);font-weight:500;margin-bottom:2px}
+.firma-list a{color:var(--gold-d)}
+.mailbox{background:#fff;border:1px solid var(--line);padding:28px 30px 24px;position:relative}
+.mailbox::before{content:"";position:absolute;top:-12px;left:42px;width:96px;height:24px;background:var(--gold);opacity:.55}
+.mailbox h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:24px;line-height:1.2;margin:0}
+.mb-sub{font-size:15px;color:var(--mid);margin:8px 0 16px!important}
+.mb-switch{display:inline-flex;border:1px solid var(--line);margin-bottom:16px}
+.mb-switch button{font:inherit;font-size:14px;background:transparent;border:0;padding:7px 16px;cursor:pointer;color:var(--mid)}
+.mb-switch button[aria-pressed=true]{background:var(--navy);color:var(--cream)}
+.mb-text{white-space:pre-wrap;font-family:"DM Sans",system-ui,sans-serif;font-size:15px;line-height:1.6;color:var(--navy);background:var(--cream);border:1px solid var(--line);padding:16px 18px;max-height:360px;overflow:auto;margin:0}
+.mb-act{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.mb-act .btn{border:0;cursor:pointer;font:inherit;font-weight:500}
+.mb-ok{font-size:14px;color:var(--gold-d)}
+@media (max-width: 960px){.firma-in{grid-template-columns:1fr;gap:40px;padding-top:56px;padding-bottom:60px}}
+@media (max-width: 640px){.firma h2{font-size:29px}.firma-in>div:first-child{text-align:center}.firma-list{text-align:left}.mailbox{padding:24px 18px 20px}}
+</style>
 </helmet>
 <div class="p">
 
@@ -405,6 +428,65 @@ body{margin:0}
 <sc-if value="{{ warteliste }}" hint-placeholder-val="{{ true }}"><a href="#warteliste" class="btn" style="text-align:center">Auf die Warteliste</a><p class="soon">Auf der Warteliste bekommst du sofort den Selbsttest aus Tag 1 und erfährst als Erstes, wann die Anmeldung öffnet.</p></sc-if>
 </div>
 </div>
+</section>
+
+<section id="unternehmen" class="firma" aria-labelledby="firma-titel">
+<div class="wrap firma-in">
+<div>
+<h2 id="firma-titel">Die Firma zahlt? Umso besser.</h2>
+<p class="intro">Viele Führungskräfte buchen den Workshop über ihr Unternehmen. Das ist ganz einfach.</p>
+<ul class="firma-list">
+<li><b>Rechnung an die Firma</b>Bei der Anmeldung trägst du den Firmennamen und die Rechnungsadresse ein. Die Rechnung weist die Umsatzsteuer aus.</li>
+<li><b>Mehrere Plätze</b>Jede Führungskraft meldet sich selbst an, mit ihrer eigenen E-Mail-Adresse. So bekommt jede ihren eigenen Zugang und ihr eigenes Arbeitsbuch. Die Rechnungen gebt ihr intern weiter.</li>
+<li><b>Lieber eine Sammelrechnung?</b>Schreib mir an <a href="mailto:hello@logic-soul.com?subject=Sammelrechnung%20Workshop">hello@logic-soul.com</a>, wer dabei ist. Dann bekommst du eine Rechnung für alle, und jede Person bekommt ihren Zugang.</li>
+<li><b>Frist</b>Der Startpreis von 390&nbsp;€ zzgl. USt. gilt für Anmeldungen bis Sonntag, 10. Januar 2027.</li>
+</ul>
+</div>
+<div class="mailbox">
+<h3>So fragst du deine Chefin, ob die Firma den Kurs zahlt</h3>
+<p class="mb-sub">Die Mail ist fertig. Kopieren, Namen einsetzen, abschicken.</p>
+<div class="mb-switch" role="group" aria-label="Anrede"><button type="button" data-v="du" aria-pressed="true">Du</button><button type="button" data-v="sie" aria-pressed="false">Sie</button></div>
+<pre class="mb-text" id="mb-text" tabindex="0">Betreff: Weiterbildung im Januar: Online-Workshop „Was dein Team wirklich hört“
+
+Hallo [Name],
+
+ich möchte im Januar an einem Online-Workshop für Führungskräfte teilnehmen und würde gern wissen, ob das Unternehmen die Kosten übernimmt.
+
+Worum es geht: In „Was dein Team wirklich hört“ von Logic | Soul lerne ich, früher zu merken, wenn ein Satz im Team anders ankommt, als ich ihn gemeint habe. Und wie ich das offen anspreche.
+
+Aufwand: zehn Kurstage ab dem 11. Januar 2027, jeweils etwa 45 bis 60 Minuten, ohne feste Termine. Die Aufgaben setze ich direkt im Arbeitsalltag mit meinem Team um.
+
+Kosten: 390 € zzgl. USt. (464,10 € brutto). Die Rechnung geht direkt an das Unternehmen, mit ausgewiesener Umsatzsteuer. Der Preis gilt für Anmeldungen bis zum 10. Januar 2027.
+
+Was ich mir davon verspreche: dass ich Missverständnisse im Team früher bemerke und schwierige Gespräche führe, bevor sie groß werden. Zum Abschluss gibt es eine Teilnahmebescheinigung.
+
+Alle Infos: https://workshop.logic-soul.com
+
+Wenn du einverstanden bist, melde ich mich an und reiche die Rechnung ein.
+
+Danke dir und viele Grüße
+[Dein Name]</pre>
+<div class="mb-act"><button type="button" class="btn" id="mb-copy">Text kopieren</button><span class="mb-ok" id="mb-ok" role="status" aria-live="polite"></span></div>
+</div>
+</div>
+<script>
+(function(){
+  var pre=document.getElementById('mb-text'); if(!pre) return;
+  var DU=pre.textContent;
+  var SIE=DU.replace('Hallo [Name],','Hallo Frau / Herr [Name],').replace('Wenn du einverstanden bist','Wenn Sie einverstanden sind').replace('Danke dir und viele Grüße','Vielen Dank und viele Grüße');
+  var btns=document.querySelectorAll('.mb-switch button');
+  Array.prototype.forEach.call(btns,function(b){b.addEventListener('click',function(){
+    Array.prototype.forEach.call(btns,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    pre.textContent=b.getAttribute('data-v')==='sie'?SIE:DU; document.getElementById('mb-ok').textContent='';
+  })});
+  document.getElementById('mb-copy').addEventListener('click',function(){
+    var t=pre.textContent, ok=document.getElementById('mb-ok');
+    function done(){ok.textContent='Kopiert. Jetzt nur noch Namen einsetzen.';}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fallback);}else{fallback();}
+    function fallback(){var r=document.createRange();r.selectNodeContents(pre);var s=window.getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done();}catch(e){ok.textContent='Text ist markiert. Mit Strg+C kopieren.';}}
+  });
+})();
+</script>
 </section>
 
 <section id="ablauf" class="tag-ablauf" aria-labelledby="ablauf-titel">
@@ -504,7 +586,7 @@ body{margin:0}
 <details class="faq-item"><summary>Gibt es Live-Termine oder eine persönliche Begleitung?</summary><p>Nein. Der Workshop ist bewusst als Selbstlernprogramm gebaut: Du arbeitest mit Videos und Arbeitsbuch für dich, wann es in deinen Tag passt. Bei Fragen zu Zugang, Technik oder Rechnung bin ich unter hello@logic-soul.com für dich da.</p></details>
 <details class="faq-item"><summary>Sieht jemand, was ich ins Arbeitsbuch schreibe?</summary><p>Nein. Das Arbeitsbuch bleibt bei dir. Was du über dein Team aufschreibst, verlässt deinen Rechner nicht.</p></details>
 <details class="faq-item"><summary>Bekomme ich eine Rechnung für meinen Arbeitgeber?</summary><p>Ja, mit ausgewiesener Umsatzsteuer. Du kannst sie direkt auf dein Unternehmen ausstellen lassen.</p></details>
-<details class="faq-item"><summary>Kann ich den Workshop für mehrere Führungskräfte buchen?</summary><p>Ja. Wenn du in HR arbeitest oder ein Unternehmen leitest und den Workshop für dein Führungsteam möchtest, <a href="https://cal.eu/logic-soul/15min" target="_blank" rel="noopener" class="faq-link">buch dir ein kostenloses 15-Minuten-Gespräch</a> oder schreib mir an <a href="mailto:hello@logic-soul.com" class="faq-link">hello@logic-soul.com</a>. Dann finden wir die passende Form.</p></details>
+<details class="faq-item"><summary>Kann ich den Workshop für mehrere Führungskräfte buchen?</summary><p>Ja. Jede Führungskraft meldet sich selbst an, eine Sammelrechnung gibt es auf Anfrage. Alles dazu steht <a href="#unternehmen" class="faq-link">im Abschnitt „Für Unternehmen“</a>. Wenn du in HR arbeitest oder ein Unternehmen leitest und den Workshop für dein Führungsteam möchtest, <a href="https://cal.eu/logic-soul/15min" target="_blank" rel="noopener" class="faq-link">buch dir ein kostenloses 15-Minuten-Gespräch</a> oder schreib mir an <a href="mailto:hello@logic-soul.com" class="faq-link">hello@logic-soul.com</a>. Dann finden wir die passende Form.</p></details>
 </div></div>
 </section>
 

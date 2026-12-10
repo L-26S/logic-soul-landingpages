@@ -153,6 +153,7 @@ for a, b in [('/home/claude/fontdl/dmsans.woff2', 'fonts/dm-sans.woff2'),
              ('/home/claude/assets/yana-avatar.jpg', 'img/yana-avatar.jpg'),
              ('/home/claude/assets/arbeitsbuch-tag1.jpg', 'img/arbeitsbuch-tag-1.jpg'),
              ('/home/claude/assets/arbeitsbuch-tag3.jpg', 'img/arbeitsbuch-tag-3.jpg')]:
-    shutil.copy(a, OUT / b)
+    if os.path.exists(a):
+        shutil.copy(a, OUT / b)  # Quelldateien gibt es nur in der ursprünglichen Umgebung, die Kopien liegen schon im Repo
 
 print('ok', 'offen' if OFFEN else 'warteliste', 'video' if VIDEO else 'ohne video', len(html), 'Zeichen')
