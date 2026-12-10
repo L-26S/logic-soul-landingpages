@@ -189,6 +189,27 @@ footer.site{background:var(--navy);border-top:1px solid rgba(197,160,89,0.15);pa
 .legal-box{background:#fff;max-width:600px;width:100%;padding:1.75rem;font-size:0.82rem;line-height:1.85;color:var(--text-mid)}
 .legal-box p+p{margin-top:1rem}
 
+/* Kurstag + Mitnehmen */
+.ablauf{display:grid;grid-template-columns:1.1fr 1fr;gap:4.5rem;align-items:center}
+.zeit{margin-top:2.25rem;border-left:1px solid rgba(197,160,89,0.5);padding-left:1.75rem;display:grid;gap:1.5rem}
+.zeit div{position:relative}
+.zeit div:before{content:"";position:absolute;left:calc(-1.75rem - 4px);top:0.55rem;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.zeit b{display:block;font-weight:500;font-size:0.9rem;line-height:1.6}
+.zeit p{font-size:0.88rem;line-height:1.85;color:var(--text-mid);margin-top:0.15rem}
+.pages{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+.pages img{width:100%;display:block;box-shadow:0 12px 30px rgba(13,27,42,0.12);background:#fff}
+.pages img+img{margin-top:2.5rem}
+.pages figcaption{grid-column:1/-1;font-size:0.75rem;color:var(--text-dim);margin-top:0.5rem}
+.gets{margin-top:2.75rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
+.get{background:#fff;padding:1.75rem 1.6rem}
+.get-num{font-family:'Playfair Display',serif;font-size:2.2rem;line-height:1;color:var(--navy)}
+.get h3{font-size:0.95rem;font-weight:500;margin-top:0.6rem;line-height:1.5}
+.get p:not(.get-num):not(.get-tag){font-size:0.85rem;line-height:1.8;color:var(--text-mid);margin-top:0.35rem}
+.get.get-bonus{box-shadow:inset 0 2px 0 var(--gold)}
+.get-tag{font-size:0.75rem;color:var(--gold-dark);margin-bottom:0.6rem;line-height:1.5}
+@media (max-width:1024px){.ablauf{grid-template-columns:1fr;gap:3rem}.gets{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.gets{grid-template-columns:1fr}.get{padding:1.4rem 1.25rem}}
+
 @media (max-width:1024px){
   .header-top{padding:0 1.5rem}
   .nav-btn:not(.nav-cta){display:none}
@@ -259,8 +280,25 @@ footer.site{background:var(--navy);border-top:1px solid rgba(197,160,89,0.15);pa
 <section class="sec alt">
 <div class="wrap">
 <h2 class="title">Ein Satz pro Tag. In Ruhe.</h2>
-<p class="body">Jeden Morgen um 6:30 Uhr wird ein neuer Tag freigeschaltet. Kurze Videos mit einer Szene, dazu eine Aufgabe, die du noch am selben Tag mit deinem Team ausprobierst. Tipp auf einen Tag, um zu sehen, was du meinst und was dein Team hören kann.</p>
+<p class="body">Jeder Tag nimmt sich einen Satz vor, den Führungskräfte oft sagen. Tipp auf einen Tag, um zu sehen, was du meinst und was dein Team hören kann.</p>
 <div class="days days-1" id="days1"></div>
+</div>
+</section>
+<section class="sec">
+<div class="wrap ablauf">
+<div>
+<h2 class="title">So sieht ein Kurstag aus.</h2>
+<p class="body">Die Videos sind der kleinere Teil. Der größere passiert in deinem Arbeitsalltag.</p>
+<div class="zeit"><div><b>6:30 Uhr</b><p>Die Mail mit dem neuen Tag ist da.</p></div><div><b>Morgens, 10 bis 20 Minuten</b><p>Der Satz, was ankommt und warum. Mit einer Szene, in der du den Moment selbst erlebst. Das Video stoppt, und du arbeitest im Arbeitsbuch.</p></div><div><b>Im Lauf des Tages</b><p>Eine Aufgabe, die du noch am selben Tag mit deinem Team ausprobierst.</p></div><div><b>Abends, 5 Minuten</b><p>Satz-Tagebuch. Was habe ich gesagt? Was kam an? Was mache ich morgen anders?</p></div></div>
+</div>
+<figure class="pages"><img src="/img/arbeitsbuch-tag-1.jpg" alt="Seite aus dem Arbeitsbuch: Tag 1 mit dem Selbsttest" loading="lazy"><img src="/img/arbeitsbuch-tag-3.jpg" alt="Seite aus dem Arbeitsbuch: Tag 3, „Das ist kein Vorwurf, aber …“" loading="lazy"><figcaption>Zwei Seiten aus dem Arbeitsbuch, zum Ausfüllen am Bildschirm</figcaption></figure>
+</div>
+</section>
+<section class="sec alt">
+<div class="wrap">
+<h2 class="title">Das nimmst du mit in deinen Führungsalltag.</h2>
+<p class="body">Rund zehn Stunden über zwei Wochen, 45 bis 60 Minuten pro Kurstag.</p>
+<div class="gets"><div class="get"><p class="get-num">10</p><h3>Kurstage</h3><p>Kurze Videos und Szenen, dazu jeden Tag eine Aufgabe für deinen echten Arbeitsalltag.</p></div><div class="get"><p class="get-num">1</p><h3>Arbeitsbuch</h3><p>Zum Ausfüllen am Bildschirm, mit Selbsttest am Anfang und am Ende. Nur für dich.</p></div><div class="get"><p class="get-num">4</p><h3>Wochen danach</h3><p>Ein Impuls per Mail, mit dem du für dich prüfst, was geblieben ist und was sich in deinem Team verändert hat.</p></div><div class="get"><p class="get-num">1</p><h3>Teilnahmebescheinigung</h3><p>Zum Abschluss des Kurses, ohne Bewertung.</p></div><div class="get"><p class="get-num">0</p><h3>Feste Termine</h3><p>Du arbeitest, wann es in deinen Tag passt. Die Tage werden morgens freigeschaltet und bleiben verfügbar.</p></div><div class="get get-bonus"><p class="get-tag">Nur in der ersten Runde</p><p class="get-num">∞</p><h3>Zugang</h3><p>Dauerhafter Zugang zu diesem Workshop, inklusive späterer Überarbeitungen der Inhalte.</p></div></div>
 </div>
 </section>
 </div>
@@ -293,6 +331,23 @@ footer.site{background:var(--navy);border-top:1px solid rgba(197,160,89,0.15);pa
 </div>
 </div>
 </section>
+<section class="sec">
+<div class="wrap ablauf">
+<div>
+<h2 class="title">So sieht ein Kurstag aus.</h2>
+<p class="body">Die Videos sind der kleinere Teil. Der größere passiert an deinem Konflikt.</p>
+<div class="zeit"><div><b>6:30 Uhr</b><p>Die Mail mit dem neuen Tag ist da.</p></div><div><b>Morgens, 15 bis 20 Minuten</b><p>Vier kurze Videos. Ein Team, ein Konflikt, der leise beginnt, und eine Führungskraft, die mittendrin steht. Das Video stoppt, und du arbeitest im Arbeitsbuch.</p></div><div><b>Im Lauf des Tages</b><p>Ein kleiner Schritt an deinem echten Konflikt. Hinschauen, nachfragen, vorbereiten.</p></div><div><b>Abends, 5 Minuten</b><p>Konflikt-Tagebuch. Was habe ich heute bemerkt? Was hat sich bewegt? Was ist mein nächster Schritt?</p></div></div>
+</div>
+<figure class="pages"><img src="/img/konflikt-arbeitsbuch-tag-1.jpg" alt="Seite aus dem Arbeitsbuch: Tag 1, Der leise Anfang" loading="lazy"><img src="/img/konflikt-arbeitsbuch-tag-3.jpg" alt="Seite aus dem Arbeitsbuch: Tag 3, Du bist nie neutral" loading="lazy"><figcaption>Zwei Seiten aus dem Arbeitsbuch, zum Ausfüllen am Bildschirm</figcaption></figure>
+</div>
+</section>
+<section class="sec alt">
+<div class="wrap">
+<h2 class="title">Das nimmst du mit in deinen Führungsalltag.</h2>
+<p class="body">Rund zehn Stunden über zwei Wochen, 45 bis 60 Minuten pro Kurstag.</p>
+<div class="gets"><div class="get"><p class="get-num">10</p><h3>Kurstage</h3><p>Kurze Videos und Szenen, dazu jeden Tag ein Schritt an deinem echten Konflikt.</p></div><div class="get"><p class="get-num">1</p><h3>Arbeitsbuch</h3><p>Zum Ausfüllen am Bildschirm, mit deiner Konflikt-Landkarte am Anfang und am Ende. Nur für dich.</p></div><div class="get"><p class="get-num">1</p><h3>Gespräch</h3><p>Das du wirklich führst. Vorbereitet Schritt für Schritt, vom ersten Satz bis zu dem Moment, in dem es kippen kann.</p></div><div class="get"><p class="get-num">3</p><h3>Modelle</h3><p>Drama-Dreieck, Werte- und Entwicklungsquadrat und zirkuläre Fragen. Erklärt an einer Geschichte, angewendet auf deinen Konflikt.</p></div><div class="get"><p class="get-num">0</p><h3>Feste Termine</h3><p>Du arbeitest, wann es in deinen Tag passt. Die Tage werden morgens freigeschaltet und bleiben verfügbar.</p></div><div class="get get-bonus"><p class="get-tag">Für Teilnehmende von Workshop 1</p><p class="get-num">10</p><h3>Prozent Bonus</h3><p>Wer „Was dein Team wirklich hört“ bis zum 31.12.2026 bucht, bekommt den Code Anfang Januar per E-Mail.</p></div></div>
+</div>
+</section>
 </div>
 </div>
 
@@ -313,7 +368,6 @@ footer.site{background:var(--navy);border-top:1px solid rgba(197,160,89,0.15);pa
 <p class="tx">Wenn du nach Tag 2 merkst, dass der Workshop nicht zu dir passt, schreib mir bis Dienstag, 12. Januar. Du bekommst den vollen Betrag zurück, ohne Begründung.</p>
 <p style="margin-top:1.75rem"><a class="btn-gold" href="https://myablefy.com/s/logic-soul/was-dein-team-wirklich-hoert-workshop/payment">Zum Startpreis anmelden</a></p>
 <p class="tx small">Der Startpreis gilt für Anmeldungen bis So 10.01.2027.</p>
-<p style="margin-top:1rem"><a class="internal-link" href="/">Alles zum Workshop</a></p>
 </div>
 </div>
 </div>
@@ -340,7 +394,6 @@ footer.site{background:var(--navy);border-top:1px solid rgba(197,160,89,0.15);pa
 <button type="submit" class="btn-gold">Auf die Warteliste</button>
 <p class="msg" role="status" aria-live="polite" hidden></p>
 </form>
-<p style="margin-top:1.25rem"><a class="internal-link" href="/konflikt/">Alles zum Workshop</a></p>
 </div>
 </div>
 </div>
@@ -364,7 +417,10 @@ footer.site{background:var(--navy);border-top:1px solid rgba(197,160,89,0.15);pa
 <div class="faq">
 <details><summary>Welcher Workshop passt zu mir?</summary><p>Wenn du merkst, dass deine Worte anders ankommen, als du sie meinst, fang mit „Was dein Team wirklich hört“ an. Wenn es zwischen zwei Menschen in deinem Team knirscht und du nicht weißt, ob und wie du eingreifen sollst, passt „Bevor es knallt“. Beide stehen für sich.</p></details>
 <details><summary>Gibt es Live-Termine?</summary><p>Nein. Beide Workshops sind Selbstlernprogramme. Jeden Morgen um 6:30 Uhr wird ein neuer Tag freigeschaltet, und du arbeitest, wann es in deinen Tag passt.</p></details>
+<details><summary>Wie viel Zeit brauche ich pro Tag?</summary><p>Rund 45 bis 60 Minuten. 10 bis 20 Minuten Video, dazu die Arbeit im Arbeitsbuch. Die Aufgabe für dein Team passiert in deinem normalen Arbeitstag.</p></details>
+<details><summary>Was, wenn „Was dein Team wirklich hört“ doch nicht zu mir passt?</summary><p>Dann bekommst du dein Geld zurück. Wenn du nach Tag 2 merkst, dass es nicht passt, schreib mir bis Dienstag, 12. Januar, an <a href="mailto:hello@logic-soul.com">hello@logic-soul.com</a>. Du bekommst den vollen Betrag zurück, ohne Begründung.</p></details>
 <details><summary>Was, wenn ich einen Tag nicht schaffe?</summary><p>Dann holst du ihn nach. Freigeschaltete Tage bleiben verfügbar, auch nach dem Kurs.</p></details>
+<details><summary>Sieht jemand, was ich ins Arbeitsbuch schreibe?</summary><p>Nein. Das Arbeitsbuch bleibt bei dir. Was du über dein Team aufschreibst, verlässt deinen Rechner nicht.</p></details>
 <details><summary>Kann ich auf mein Unternehmen buchen?</summary><p>Ja. Die Rechnung kann auf dein Unternehmen ausgestellt werden. Für mehrere Führungskräfte <a href="https://cal.eu/logic-soul/15min" target="_blank" rel="noopener">buch dir ein kostenloses 15-Minuten-Gespräch</a> oder schreib mir an <a href="mailto:hello@logic-soul.com">hello@logic-soul.com</a>.</p></details>
 </div>
 <div class="nlbox">
