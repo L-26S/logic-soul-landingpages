@@ -73,9 +73,10 @@ main{padding-top:var(--nav-h)}
 .board-grid{display:grid;grid-template-columns:5fr 6fr;gap:4rem;align-items:center}
 .pinwrap{text-align:center}
 .pinboard{position:relative;min-height:340px}
-.note{position:absolute;left:50%;top:50%;width:min(380px,84%);background:#fff;color:var(--navy);padding:1.75rem 1.75rem 1.4rem;text-align:left;box-shadow:0 12px 30px rgba(13,27,42,0.12);transform:translate(-50%,-50%) translate(var(--dx,0),var(--dy,0)) rotate(var(--r,0deg))}
+.note{position:absolute;left:50%;top:50%;width:min(380px,84%);min-height:250px;background:#fff;color:var(--navy);padding:1.75rem 1.75rem 1.4rem;text-align:left;box-shadow:0 12px 30px rgba(13,27,42,0.12);transform:translate(-50%,-50%) translate(var(--dx,0),var(--dy,0)) rotate(var(--r,0deg))}
 .note:before{content:"";position:absolute;top:-10px;left:50%;width:76px;height:20px;margin-left:-38px;background:rgba(197,160,89,0.5);transform:rotate(-3deg)}
 .note.old{filter:brightness(.985)}
+.note.old:before{display:none}
 .note.old>*{visibility:hidden}
 .note-k{font-size:0.72rem;color:var(--text-dim);line-height:1.6}
 .note-said{font-family:'Playfair Display',serif;font-size:1.25rem;line-height:1.35;margin:0.2rem 0 1.1rem}
@@ -419,7 +420,7 @@ footer.site{background:var(--navy);border-top:1px solid rgba(197,160,89,0.15);pa
     var bd=$(boardId),ch=$(chipsId),seed=0;
     function rnd(a,b){seed=(seed*9301+49297)%233280;return a+(b-a)*seed/233280}
     function pin(i,anim){var n=N[i],f=document.createElement('figure');f.className='note'+(anim&&!reduce?' new':'');
-      f.style.setProperty('--r',rnd(-3.2,3.2).toFixed(2)+'deg');f.style.setProperty('--dx',rnd(-28,28).toFixed(0)+'px');f.style.setProperty('--dy',rnd(-18,18).toFixed(0)+'px');
+      f.style.setProperty('--r',rnd(-3.2,3.2).toFixed(2)+'deg');f.style.setProperty('--dx',rnd(-28,28).toFixed(0)+'px');f.style.setProperty('--dy',rnd(-8,8).toFixed(0)+'px');
       f.innerHTML='<p class="note-k">Du sagst:</p><p class="note-said"><s>„'+n[1]+'“</s></p><p class="note-k note-k2">Was ankommen kann:</p><p class="note-heard">„'+n[2]+'“</p><p class="note-foot">Tag '+n[0]+' im Workshop</p>';
       [].forEach.call(bd.children,function(o){o.classList.add('old');o.classList.remove('new');o.removeAttribute('aria-current')});
       bd.appendChild(f);while(bd.children.length>3)bd.removeChild(bd.firstChild)}
