@@ -5,8 +5,8 @@ Formular-Adressen (Brevo) stehen unten in FORM_PDF, FORM_LIVE, FORM_NEWSLETTER.
 """
 import pathlib
 OUT = pathlib.Path(__file__).resolve().parent / 'workshop'
-FORM_PDF = 'BREVO_FORM_PDF'      # Brevo-Formular „PDF Drei Sätze“ (Double-Opt-In, Weiterleitung nach Bestätigung auf /pdf/danke/)
-FORM_LIVE = 'BREVO_FORM_LIVE'    # Brevo-Formular „Live-Session 07.01.2027“
+FORM_PDF = 'https://f9d582da.sibforms.com/serve/MUIFANB0Nb-5LJjvnBOLruVUmOkpGe0pqemk_l8XeC33aOCCQaPp57vFWAZEEeSJq4JlBcKigxxK_8fXqHxB3rFaDpn1K1bK7n9HDPxUYkSO5FEpEqjBsLWNIRHNOCN6fFL2ak47v3Gi_K_dgaylJbcM42FGtC0KeFJrdtyv_ebPRymbTcKxGury7wvYPFtmJbp46occQaH-6d2vZw=='      # Brevo-Formular „PDF Drei Sätze“ (Double-Opt-In, Weiterleitung nach Bestätigung auf /pdf/danke/)
+FORM_LIVE = 'https://f9d582da.sibforms.com/serve/MUIFAPb1Cv0fZW2RUpa0lwcwCBdbj-3VIBfj1Ipw-qoeMMGhLluKkUQtMuBzlhiNohCz-2RMsCk1aiNKFBT3u4B7XddVpT3GPz-TFQMqD8hfbPCW4KPCRSXzvMT2nkdEPcX4MUE_ggBjrcVpkvi1PQsBrlXwiGPvQeG2yoB3FfvwmYL2dC59a7tjSZkUNJqwfCew0BHlq8zsKlHyPQ=='    # Brevo-Formular „Live-Session 07.01.2027“
 FORM_NEWSLETTER = 'https://f9d582da.sibforms.com/serve/MUIFAGbSFzbtEEY72yLD6JElk3AlRvEr6iiFEIjyvvXNZpC0BeOFZRcXoOWfO_H-DgB2t67X6GQv1ZPYWtLRVC6rVY_CF7O-3LpV6Gg3wzXzYxZjADPHHhHVmZ6_vtXmN9cFd8_Cd5cNirt3o_Xvlsh4Ez94pl9wGl004Sjcbd_Uw7Tb_b8EDVBv6XawqR6gDgfwfqKG8D7RYf0jlA=='
 
 CSS = """
