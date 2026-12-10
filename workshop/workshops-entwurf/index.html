@@ -41,18 +41,18 @@ header.site{position:fixed;top:0;left:0;right:0;z-index:500;background:rgba(250,
 main{padding-top:var(--nav-h)}
 
 /* Hero */
-.hero{min-height:70vh;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--navy);padding:6rem 2rem 5rem;position:relative;overflow:hidden}
+.hero{min-height:58vh;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--navy);padding:6rem 2rem 5rem;position:relative;overflow:hidden}
 .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 60% 40%,rgba(197,160,89,0.08) 0%,transparent 65%);pointer-events:none}
 .hero-inner{max-width:760px;margin:0 auto;position:relative;z-index:1}
-.hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4.6vw,3.4rem);font-weight:400;line-height:1.2;color:rgba(255,255,255,0.92)}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(1.75rem,3.6vw,2.6rem);font-weight:400;line-height:1.2;color:rgba(255,255,255,0.92)}
 .hero-title em{font-style:italic;color:var(--gold)}
-.hero-sub{font-size:0.92rem;line-height:1.95;color:rgba(255,255,255,0.55);margin-top:2.5rem}
-.pick{display:flex;justify-content:center;gap:1rem;margin-top:1.25rem;flex-wrap:wrap}
-.pick button{min-width:270px;background:none;border:1.5px solid rgba(197,160,89,0.55);padding:1.1rem 1.75rem;color:rgba(255,255,255,0.88);transition:background .25s,color .25s,border-color .25s;text-align:center}
-.pick button:hover{border-color:var(--gold)}
-.pick button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#fff}
-.pick .name{display:block;font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:400;line-height:1.3}
-.pick .when{display:block;margin-top:0.35rem;font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;opacity:0.7}
+.hero-sub{font-size:0.92rem;line-height:1.95;color:rgba(255,255,255,0.55);margin-top:1.75rem}
+.pick{display:inline-grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin-top:1rem}
+.pick button{background:none;border:1px solid rgba(255,255,255,0.18);padding:0.7rem 1.1rem;color:rgba(255,255,255,0.6);transition:border-color .25s,color .25s;text-align:center}
+.pick button:hover{border-color:rgba(197,160,89,0.6);color:rgba(255,255,255,0.85)}
+.pick button[aria-selected=true]{border-color:var(--gold);color:#fff}
+.pick .name{display:block;font-size:0.82rem;font-weight:400;line-height:1.45}
+.pick .when{display:block;margin-top:0.2rem;font-size:0.56rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);opacity:0.85}
 
 /* Abschnitte */
 .sec{padding:5.5rem 0;overflow-x:clip}
@@ -200,8 +200,11 @@ footer.site{background:var(--navy);border-top:1px solid rgba(197,160,89,0.15);pa
 }
 @media (max-width:560px){
   .nav-cta{margin-left:0;padding:0.45rem 0.9rem}
-  .hero{min-height:auto;padding:5rem 1.25rem 4rem}
-  .pick button{min-width:0;width:100%}
+  .hero{min-height:auto;padding:4rem 1.25rem 3.25rem}
+  .hero-title{font-size:1.85rem}
+  .pick{display:grid;width:100%;gap:0.5rem}
+  .pick button{padding:0.65rem 0.6rem}
+  .pick .name{font-size:0.76rem}
   .sec{padding:4rem 0}
   .pinboard{min-height:300px}
   .card,.nlbox{padding:1.75rem}
