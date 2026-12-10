@@ -103,9 +103,10 @@ main{padding-top:var(--nav-h)}
 .day>button:after{content:"";width:7px;height:7px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:rotate(45deg);transition:transform .3s;justify-self:end}
 .day>button[aria-expanded=true]{font-weight:400}
 .day>button[aria-expanded=true]:after{transform:rotate(-135deg)}
-.day .dbody{padding:0 0 1.1rem 4.2rem}
-.day .k{font-family:'Playfair Display',serif;font-style:italic;font-size:1.05rem;line-height:1.6;color:var(--gold-dark)}
-.day .b{margin-top:0.4rem;font-size:0.85rem;line-height:1.9;color:var(--text-mid)}
+.day .dbody{padding:0 22px 1rem 4.2rem;margin-top:-0.3rem}
+.day .k{font-size:0.92rem;line-height:1.8;color:var(--text-mid)}
+.day .b{font-size:0.92rem;line-height:1.8;color:var(--text-mid)}
+.day .b+.k{margin-top:0.4rem}
 .days-1{max-width:760px;margin-top:2.5rem}
 
 /* Systembrett */
@@ -203,7 +204,6 @@ footer.site{background:var(--navy);border-top:1px solid rgba(197,160,89,0.15);pa
   .sec{padding:4rem 0}
   .pinboard{min-height:300px}
   .card,.nlbox{padding:1.75rem}
-  .day .dbody{padding-left:0}
   .fig .tok,.fig .ini{width:32px;height:32px;left:-16px;top:-16px}
   .fig .nm{top:20px;font-size:0.62rem}
 }
