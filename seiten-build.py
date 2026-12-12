@@ -231,7 +231,7 @@ pages = {
         'Kostenfreie Live-Session für Führungskräfte am 7. Januar 2027, 12:30 Uhr, 30 Minuten auf Teams: drei Sätze, die im Team anders ankommen, als sie gemeint sind.', '/live/', live_body, FORM_JS),
 }
 # /live geht erst online, wenn der Teams-Link in der Brevo-Bestätigungsmail (#15) steht.
-LIVE_ONLINE = False
+LIVE_ONLINE = True
 if not LIVE_ONLINE:
     pages.pop('live/index.html')
 for rel, html in pages.items():
