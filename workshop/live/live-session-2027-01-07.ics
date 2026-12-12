@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Logic Soul//Live-Session//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:live-session-2027-01-07@logic-soul.com
+DTSTAMP:20261212T120000Z
+DTSTART:20270107T113000Z
+DTEND:20270107T120000Z
+SUMMARY:Live-Session: Drei Sätze (Yana Thomée)
+DESCRIPTION:Kostenfreie Live-Session mit Yana Thomée: Drei Sätze, die i
+ m Team anders ankommen, als sie gemeint sind.\n\nTeams-Link: https://team
+ s.microsoft.com/meet/3122893872215374?p=bQZxzNwWsbPTTZmhNx\nBesprechungs-
+ ID: 312 289 387 221 537 4\nPasscode: AT9Vf6w4
+LOCATION:Microsoft Teams
+URL:https://teams.microsoft.com/meet/3122893872215374?p=bQZxzNwWsbPTTZmhN
+ x
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Live-Session in 15 Minuten
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
