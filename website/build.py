@@ -181,14 +181,14 @@ workshops = f"""
 <li><b>Jeden Tag ein Video</b><span>10 bis 20 Minuten, mit Szenen aus dem Führungsalltag.</span></li>
 <li><b>Arbeitsbuch</b><span>Du schreibst für dich. Was du über dein Team notierst, bleibt bei dir.</span></li>
 <li><b>Teamaufgabe</b><span>Eine kleine Aufgabe, die in deinem normalen Arbeitstag passiert.</span></li>
-<li><b>Danach</b><span>30 Tage ALMA kostenlos, damit du das Gelernte vor echten Gesprächen anwendest.</span></li>
+<li><b>Danach</b><span>Einen Monat ALMA Business kostenlos, damit du das Gelernte vor echten Gesprächen anwendest. Ab „Bevor es knallt“.</span></li>
 </ol>
 </div></section>
 
 <section class="band navy"><div class="wrap split">
 <div>
 <h2>Für mehrere Führungskräfte</h2>
-<p>Bis zu vier Plätze buchst du einfach einzeln, mit Rechnung auf dein Unternehmen. Ab fünf Führungskräften lohnt sich ALMA Business Plus: alle drei Workshops sind dort enthalten, dazu ALMA für das ganze Jahr.</p>
+<p>Nach dem Workshop nutzt du einen Monat ALMA Business kostenlos. Wenn du willst, dass deine Kolleginnen und Kollegen das auch bekommen, leite die <a href="../empfehlung/index.html" style="color:var(--gold)">Empfehlung an HR</a> weiter.</p><p>Bis zu vier Plätze buchst du einfach einzeln, mit Rechnung auf dein Unternehmen. Ab fünf Führungskräften lohnt sich ALMA Business Plus: alle drei Workshops sind dort enthalten, dazu ALMA für das ganze Jahr.</p>
 </div>
 <div class="btns"><a class="btn" href="../business/index.html#preise" data-ev="ws-zu-business">ALMA Business Plus ansehen</a><a class="btn ghost" href="{CAL}" data-ev="gespraech-workshops">Gespräch buchen</a></div>
 </div></section>
@@ -256,7 +256,7 @@ app = f"""
 <h2>Fragen</h2>
 <details><summary>Ersetzt ALMA ein Coaching?</summary><p>Nein. ALMA ist dein Ort zum Vorbereiten und Nachdenken zwischen zwei Gesprächen, jederzeit und so oft du willst.</p></details>
 <details><summary>Sieht mein Arbeitgeber, was ich eingebe?</summary><p>Nein. Die App gehört dir allein. Auch in ALMA Business sieht HR nur einen anonymen Bericht ab fünf Personen, nie einzelne Eingaben.</p></details>
-<details><summary>Ich habe einen Workshop gebucht. Bekomme ich ALMA dazu?</summary><p>Ja. Nach jedem Workshop kannst du ALMA 30 Tage kostenlos nutzen. Den Zugang bekommst du am letzten Kurstag.</p></details>
+<details><summary>Ich habe einen Workshop gebucht. Bekomme ich ALMA dazu?</summary><p>Ja. Ab „Bevor es knallt“ bekommst du nach Tag 10 einen Monat ALMA Business kostenlos, mit allen Räumen und Werkzeugen. Wenn du ALMA danach in deinem Unternehmen zeigen willst, hilft dir die <a href="../empfehlung/index.html">Empfehlung an HR</a>.</p></details>
 <details><summary>Ich möchte ALMA für mein Führungsteam.</summary><p>Dafür gibt es <a href="../business/index.html">ALMA Business</a>, mit Lizenzverwaltung, mehr Werkzeugen und einem anonymen Quartalsbericht.</p></details>
 </div></section>
 """
@@ -297,8 +297,8 @@ business = f"""
 <ol class="steps">
 <li><b>Erstgespräch, 20 Minuten</b><span>Was ist bei euch gerade los, und passt ALMA dazu?</span></li>
 <li><b>Vorführung, 45 Minuten</b><span>Eine echte Situation aus eurem Alltag, mit Übung, Systembrett und Beispielbericht.</span></li>
-<li><b>Pilot, 3 Monate</b><span>Fünf Führungskräfte testen. Startgespräch, Zwischenstand in Woche 4, Ergebnis in Woche 10.</span></li>
-<li><b>Jahresvertrag</b><span>Wenn es passt, rechnen wir den Pilot an.</span></li>
+<li><b>Pilot oder Firmentest</b><span>Mindestens fünf Führungskräfte testen zwei bis drei Monate. Wir besprechen Start, Zwischenstand und Ergebnis.</span></li>
+<li><b>Jahresvertrag</b><span>Wenn es passt, rechnen wir den Test voll an.</span></li>
 </ol>
 <div class="btns" style="margin-top:2.5rem"><a class="btn" href="{CAL}" data-ev="business-gespraech-ablauf">Erstgespräch buchen</a></div>
 </div></section>
@@ -306,6 +306,7 @@ business = f"""
 <section class="band sand" id="preise"><div class="wrap">
 <h2>Preise</h2>
 <div class="cards">
+<div class="card"><h3>Firmentest</h3><div class="price">99 € <small>pro Lizenz und Monat</small></div><ul class="check"><li>ab 5 Lizenzen, 2 bis 3 Monate</li><li>alle Räume und Werkzeuge</li><li>wird voll auf die Jahreslizenz angerechnet</li></ul><a class="btn ghost" href="{CAL}" data-ev="preis-firmentest">Firmentest anfragen</a></div>
 <div class="card"><h3>Pilot</h3><div class="price">1.490 € <small>einmalig</small></div><ul class="check"><li>5 Lizenzen für 3 Monate</li><li>Start- und Ergebnisgespräch</li><li>wird auf den Jahresvertrag angerechnet</li></ul><a class="btn ghost" href="{CAL}" data-ev="preis-pilot">Pilot anfragen</a></div>
 <div class="card hl"><h3>ALMA Business</h3><div class="price">1.190 € <small>pro Lizenz und Jahr</small></div><ul class="check"><li>alle Räume und Werkzeuge</li><li>anonymer Quartalsbericht für HR</li><li>Video-Schulung im ersten Jahr</li><li>ab 20 Lizenzen 990 €</li></ul><p class="meta">Gründungspreis bis 31.03.2027: 990 € pro Lizenz</p><a class="btn" href="{CAL}" data-ev="preis-business">Gespräch buchen</a></div>
 <div class="card"><h3>ALMA Business Plus</h3><div class="price">1.890 € <small>pro Lizenz und Jahr</small></div><ul class="check"><li>alles aus ALMA Business</li><li>alle drei Workshops inklusive</li><li>ab dem zweiten Quartal 2027</li></ul><a class="btn ghost" href="{CAL}" data-ev="preis-plus">Vormerken</a></div>
@@ -427,6 +428,28 @@ fcheck = f"""
 </div></section>
 """
 
+
+# ---------------------------------------------------------------- Empfehlung an HR
+EMPF_TEXT = ("Hallo,\n\nich habe gerade den Workshop von Logic | Soul gemacht und danach einen Monat mit ALMA Business gearbeitet. "
+  "Das ist ein geschützter Ort, an dem sich Führungskräfte vor schwierigen Gesprächen vorbereiten, üben und nachdenken können. "
+  "HR sieht nur einen anonymen Bericht ab fünf Personen, keine einzelnen Eingaben. Die KI läuft in der EU.\n\n"
+  "Mir hat besonders geholfen: [hier ein Satz von dir]\n\n"
+  "Ich glaube, das wäre auch für unsere anderen Führungskräfte hilfreich. Es gibt einen Firmentest ab fünf Lizenzen für zwei bis drei Monate, "
+  "der voll auf eine Jahreslizenz angerechnet wird. Alle Infos: https://logic-soul.com/business/\n\nViele Grüße")
+empfehlung = f"""
+<section class="hero"><div class="wrap narrow">
+<h1>Du willst ALMA in deinem Unternehmen zeigen?</h1>
+<p>Hier ist eine Vorlage für deine Mail an HR oder deine Geschäftsführung. Kopier sie, ergänz einen Satz aus deiner Erfahrung und schick sie ab.</p>
+</div></section>
+<section class="band sand"><div class="wrap narrow">
+<label for="empf" class="small">Vorlage „Empfehlung an HR“</label>
+<textarea id="empf" rows="14" style="width:100%;font:inherit;font-size:16px;padding:1rem;border:1px solid rgba(13,27,42,.25);margin-top:.5rem">{EMPF_TEXT}</textarea>
+<div class="btns" style="margin-top:1rem"><button class="btn" type="button" id="copy" data-ev="empfehlung-kopiert">Text kopieren</button><a class="btn ghost" href="../business/index.html" data-ev="empfehlung-business">Mehr zu ALMA Business</a></div>
+<p class="small" id="copied" hidden style="margin-top:.75rem">Kopiert. Jetzt nur noch in deine Mail einfügen.</p>
+<p class="small" style="margin-top:2rem">Lieber direkt verbinden? Gib HR den Link zum <a href="{CAL}">Gesprächstermin</a> weiter.</p>
+</div></section>
+"""
+
 impressum = """
 <section class="band"><div class="wrap narrow">
 <h1>Impressum</h1>
@@ -444,4 +467,5 @@ write("business", frame("business", "ALMA Business für Unternehmen · Logic | S
 write("kostenlos", frame("kostenlos", "Kostenlos starten · Logic | Soul", "Meeting-Druck-Check, Live-Session, PDF, Führungs-Check für HR und Newsletter.", kostenlos))
 write("check", frame("check", "Meeting-Druck-Check · Logic | Soul", "Acht Fragen zu deinem nächsten schwierigen Termin.", check))
 write("fuehrungs-check", frame("fuehrungs-check", "Führungs-Check für HR · Logic | Soul", "Kostenlose anonyme Umfrage unter euren Führungskräften mit Auswertung.", fcheck))
+write("empfehlung", frame("empfehlung", "Empfehlung an HR · Logic | Soul", "Vorlage, um ALMA Business im eigenen Unternehmen vorzuschlagen.", empfehlung))
 write("impressum", frame("impressum", "Impressum · Logic | Soul", "Impressum Logic | Soul", impressum))

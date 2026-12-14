@@ -75,3 +75,10 @@
     next();
   }
 }
+{
+  const c = document.getElementById('copy'), t = document.getElementById('empf');
+  if (c && t) c.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(t.value); } catch (e) { t.select(); }
+    document.getElementById('copied').hidden = false;
+  });
+}
