@@ -19,8 +19,7 @@ NEWSLETTER = "https://www.linkedin.com/newsletters/7533975919598964737/"
 NAV = [
     ("index", "Start"),
     ("workshops", "Workshops"),
-    ("alma", "ALMA App"),
-    ("business", "Für Unternehmen"),
+    ("business", "ALMA Business"),
     ("kostenlos", "Kostenlos"),
 ]
 
@@ -42,7 +41,7 @@ def frame(page, title, desc, body, depth=1):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
-<meta name="claude:search" content="Entwurf der Website von Logic | Soul mit Seiten für Online-Workshops, die ALMA App und ALMA Business für Unternehmen. Dunkelblau, Gold und Sand, Serifen-Überschriften. Jede Seite führt zu einem kostenlosen Einstieg oder einem buchbaren Gespräch.">
+<meta name="claude:search" content="Entwurf der Website von Logic | Soul mit Seiten für Online-Workshops und ALMA Business für Unternehmen. Dunkelblau, Gold und Sand, Serifen-Überschriften. Jede Seite führt zu einem kostenlosen Einstieg oder einem buchbaren Gespräch.">
 <meta name="description" content="{desc}">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/svg+xml" href="{up}favicon.svg">
@@ -61,8 +60,8 @@ def frame(page, title, desc, body, depth=1):
 <footer><div class="wrap">
 <div class="cols">
 <div><a class="logo" href="{href('index', depth)}"><b>Logic</b><i>|</i><span>Soul</span></a><p style="margin-top:.75rem">Führung, irgendwie logisch, oder?</p></div>
-<div><h4>Für dich</h4><ul><li><a href="{href('workshops', depth)}">Workshops</a></li><li><a href="{href('alma', depth)}">ALMA App</a></li><li><a href="{href('check', depth)}">Meeting-Druck-Check</a></li></ul></div>
-<div><h4>Für Unternehmen</h4><ul><li><a href="{href('business', depth)}">ALMA Business</a></li><li><a href="{href('fuehrungs-check', depth)}">Führungs-Check für HR</a></li><li><a href="{CAL}" data-ev="gespraech-fuss">Gespräch buchen</a></li></ul></div>
+<div><h4>Für dich</h4><ul><li><a href="{href('workshops', depth)}">Workshops</a></li><li><a href="{href('check', depth)}">Meeting-Druck-Check</a></li></ul></div>
+<div><h4>Für Unternehmen</h4><ul><li><a href="{href('business', depth)}">ALMA Business und Business+</a></li><li><a href="{href('fuehrungs-check', depth)}">Führungs-Check für HR</a></li><li><a href="{CAL}" data-ev="gespraech-fuss">Gespräch buchen</a></li></ul></div>
 <div><h4>Kostenlos</h4><ul><li><a href="{LIVE}">Live-Session</a></li><li><a href="{PDF}">PDF „Drei Sätze“</a></li><li><a href="{NEWSLETTER}">Newsletter</a></li></ul></div>
 </div>
 <div class="legal"><span>© 2026 Logic | Soul · Yana Thomée</span><span><a href="{href('impressum', depth)}">Impressum</a> · <a href="https://workshop.logic-soul.com/datenschutz/">Datenschutz</a> · <a href="https://logic-soul.com/widerruf/">Vertrag widerrufen</a></span></div>
@@ -93,12 +92,20 @@ HERO_SVG = """<svg viewBox="0 0 420 340" role="img" aria-label="Eine Führungskr
 <g stroke-width="2" opacity=".75"><circle cx="262" cy="86" r="10"/><text x="258" y="91" fill="#F3F0E8" stroke="none" font-size="14" font-family="serif">?</text><circle cx="316" cy="132" r="10"/><path d="M311 132h10"/><circle cx="386" cy="78" r="10"/><path d="M381 76q5 6 10 0"/></g>
 </svg>"""
 
+# Die App nur klein, als Zusatz für Einzelne
+APP_HINT = """
+<section class="band" style="padding-top:0"><div class="wrap"><div class="card" style="display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between;background:var(--cream)">
+<p style="max-width:44em;color:var(--mid)"><b style="font-weight:500;color:var(--navy)">Du bist Führungskraft und willst ALMA erst für dich privat testen?</b> Für deinen täglichen Führungsalltag gibt es ALMA auch als App, mit Systembrett und Reflexionscheck. 14 Tage kostenlos, danach 39,90 € im Monat.</p>
+<a class="btn ghost" href="#app-store-link-folgt" data-ev="app-hinweis">ALMA App ansehen</a>
+</div></div></section>
+"""
+
 # ---------------------------------------------------------------- Start
 start = f"""
 <section class="hero"><div class="wrap grid">
 <div>
-<h1>Führung entscheidet sich da, <em>wo sie ankommt.</em></h1>
-<p>Du meinst es gut, und im Team kommt trotzdem etwas anderes an. Logic | Soul hilft dir, das früher zu merken: mit Online-Workshops, mit ALMA vor schwierigen Gesprächen und mit ALMA Business für ganze Führungsteams.</p>
+<h1 style="font-size:clamp(1.8rem,3.6vw,2.7rem)">Alle erwarten Klarheit von dir. Aber je höher deine Position, desto weniger darfst du selbst zweifeln. <em>Bis jetzt.</em></h1>
+<p>Für die einzelne Führungskraft im Druckmoment: mit Online-Workshops. Für die Geschäftsführung, die sehen will, wo Unterstützung wirklich ankommt: mit ALMA Business.</p>
 <div class="btns"><a class="btn" href="check/index.html" data-ev="start-check">Meeting-Druck-Check starten</a><a class="btn ghost" href="#wege">Was passt zu mir?</a></div>
 </div>
 {HERO_SVG}
@@ -106,11 +113,11 @@ start = f"""
 
 <section class="band sand" id="wege"><div class="wrap">
 <h2>Wo stehst du gerade?</h2>
-<p class="lead narrow">Drei Wege, je nachdem, was du gerade brauchst. Du kannst auch mit einem kostenlosen Einstieg anfangen.</p>
+<p class="lead narrow">Je nachdem, ob du für dich lernen willst oder ein ganzes Führungsteam begleitest. Du kannst auch mit einem kostenlosen Einstieg anfangen.</p>
 <div class="paths">
 <a class="path" href="workshops/index.html" data-ev="weg-workshops"><span class="who">Du führst ein Team und willst etwas verändern</span><h3>Workshops</h3><p>Zehn Tage online, mit kurzen Videos, Arbeitsbuch und einer kleinen Aufgabe für deinen Alltag. Drei Themen, ab 490 €.</p><span class="go">Workshops ansehen →</span></a>
-<a class="path" href="alma/index.html" data-ev="weg-app"><span class="who">Du hast bald ein schwieriges Gespräch</span><h3>ALMA App</h3><p>Sortier dich vorher: Wer sitzt mit am Tisch, was steht zwischen euch, und wie klar bist du selbst? 14 Tage kostenlos.</p><span class="go">ALMA kennenlernen →</span></a>
-<a class="path" href="business/index.html" data-ev="weg-business"><span class="who">Du verantwortest mehrere Führungskräfte</span><h3>ALMA Business</h3><p>Ein geschützter Ort für deine Führungskräfte, mit Workshops und einem anonymen Quartalsbericht für HR. Mit Pilot zum Start.</p><span class="go">Für Unternehmen →</span></a>
+<a class="path" href="business/index.html" data-ev="weg-business"><span class="who">Du verantwortest mehrere Führungskräfte</span><h3>ALMA Business</h3><p>Ein geschützter Ort, an dem sich deine Führungskräfte vor schwierigen Gesprächen vorbereiten, üben und nachdenken. Mit anonymem Quartalsbericht für HR.</p><span class="go">ALMA Business ansehen →</span></a>
+<a class="path" href="business/index.html#pakete" data-ev="weg-plus"><span class="who">Du willst Begleitung und Workshops in einem</span><h3>ALMA Business+</h3><p>Alles aus ALMA Business, dazu alle drei Workshops für jede Führungskraft. Ab dem zweiten Quartal 2027.</p><span class="go">Business+ ansehen →</span></a>
 </div>
 </div></section>
 
@@ -129,8 +136,8 @@ start = f"""
 <h2>Wie alles zusammenhängt</h2>
 <ol class="steps">
 <li><b>Verstehen</b><span>Im Workshop lernst du, wie deine Sätze im Team ankommen und wie du Spannungen früh erkennst.</span></li>
-<li><b>Vorbereiten</b><span>Mit ALMA sortierst du dich vor dem nächsten schwierigen Gespräch, so oft du willst.</span></li>
-<li><b>Im Team verankern</b><span>Mit ALMA Business bekommt dein ganzes Führungsteam diesen Ort, und HR sieht anonym, wo Unterstützung fehlt.</span></li>
+<li><b>Begleiten</b><span>Mit ALMA Business bereitet sich jede Führungskraft vor dem nächsten schwierigen Gespräch vor, so oft sie will.</span></li>
+<li><b>Verankern</b><span>Mit ALMA Business+ gehören die Workshops dazu, und HR sieht anonym, welcher gerade gebraucht wird.</span></li>
 </ol>
 </div></section>
 
@@ -144,6 +151,7 @@ start = f"""
 </div>
 </div></section>
 
+{APP_HINT}
 <section class="band sand"><div class="wrap narrow">
 <h2>Irgendwie logisch, oder?</h2>
 <p class="lead">Mein Newsletter kommt einmal im Monat: über Führungsmythen und darüber, was zwischen Führung und Team wirklich passiert.</p>
@@ -209,65 +217,13 @@ workshops = f"""
 </div></section>
 """
 
-# ---------------------------------------------------------------- ALMA App
-app = f"""
-<section class="hero"><div class="wrap grid">
-<div>
-<h1>Der Ort, an dem du unsicher sein darfst, <em>bevor du vor deinem Team stehst.</em></h1>
-<p>ALMA hilft dir, dich vor einem schwierigen Gespräch zu sortieren. Du stellst die Situation auf, siehst, was zwischen euch steht, und gehst klarer hinein.</p>
-<div class="btns"><a class="btn" href="{APPSTORE}" data-ev="app-store">14 Tage kostenlos testen</a><a class="btn ghost" href="../check/index.html" data-ev="app-check">Erst den Check machen</a></div>
-<p class="small" style="color:#9aa5b1;margin-top:1rem">Danach 39,90 € im Monat, monatlich kündbar.</p>
-</div>
-{HERO_SVG}
-</div></section>
-
-<section class="band sand"><div class="wrap">
-<h2>Wofür du ALMA nutzt</h2>
-<div class="cards">
-<div class="card"><h3>Vor dem Gespräch</h3><p>Morgen musst du eine Entscheidung erklären, hinter der du selbst nicht ganz stehst. Du stellst auf, wer betroffen ist und was jede Person gerade braucht.</p></div>
-<div class="card"><h3>Wenn es hakt</h3><p>Zwei im Team reden nicht mehr miteinander. Auf dem Systembrett siehst du, wo du selbst stehst und wer eigentlich noch dazugehört.</p></div>
-<div class="card"><h3>Für dich selbst</h3><p>Der Reflexionscheck zeigt dir, wie klar, souverän und handlungsfähig du dich gerade fühlst, und wie sich das über die Wochen verändert.</p></div>
-</div>
-</div></section>
-
-<section class="band"><div class="wrap">
-<h2>Was in der App steckt</h2>
-<div class="cards">
-<div class="card"><h3>Systembrett</h3><p>Stell Menschen und Themen auf und sieh die Situation von außen. Das, was beim Grübeln nicht gelingt.</p></div>
-<div class="card"><h3>Reflexionscheck</h3><p>Vier Bereiche: Klarheit, Souveränität, Konfliktfähigkeit und Handlungsfähigkeit. In wenigen Minuten.</p></div>
-<div class="card"><h3>Nur für dich</h3><p>Was du eingibst, siehst nur du. Kein Arbeitgeber, kein Team, niemand sonst.</p></div>
-</div>
-</div></section>
-
-<section class="band navy"><div class="wrap split">
-<div>
-<h2>Testen, ohne Risiko</h2>
-<p>14 Tage kostenlos. Am ersten Tag bekommst du eine Aufgabe: Bereite dein nächstes schwieriges Gespräch mit ALMA vor. Danach weißt du, ob es dir hilft.</p>
-</div>
-<div class="card hl" style="background:var(--navy2)">
-<h3>ALMA App</h3>
-<div class="price">39,90 € <small>im Monat</small></div>
-<ul class="check"><li>Systembrett</li><li>Reflexionscheck mit Verlauf</li><li>monatlich kündbar</li></ul>
-<a class="btn" href="{APPSTORE}" data-ev="app-store-preis">14 Tage kostenlos testen</a>
-</div>
-</div></section>
-
-<section class="band"><div class="wrap narrow">
-<h2>Fragen</h2>
-<details><summary>Ersetzt ALMA ein Coaching?</summary><p>Nein. ALMA ist dein Ort zum Vorbereiten und Nachdenken zwischen zwei Gesprächen, jederzeit und so oft du willst.</p></details>
-<details><summary>Sieht mein Arbeitgeber, was ich eingebe?</summary><p>Nein. Die App gehört dir allein. Auch in ALMA Business sieht HR nur einen anonymen Bericht ab fünf Personen, nie einzelne Eingaben.</p></details>
-<details><summary>Ich habe einen Workshop gebucht. Bekomme ich ALMA dazu?</summary><p>Ja. Ab „Bevor es knallt“ bekommst du nach Tag 10 einen Monat ALMA Business kostenlos, mit allen Räumen und Werkzeugen. Wenn du ALMA danach in deinem Unternehmen zeigen willst, hilft dir die <a href="../empfehlung/index.html">Empfehlung an HR</a>.</p></details>
-<details><summary>Ich möchte ALMA für mein Führungsteam.</summary><p>Dafür gibt es <a href="../business/index.html">ALMA Business</a>, mit Lizenzverwaltung, mehr Werkzeugen und einem anonymen Quartalsbericht.</p></details>
-</div></section>
-"""
-
 # ---------------------------------------------------------------- Business
 business = f"""
 <section class="hero"><div class="wrap grid">
 <div>
 <h1>Deine Führungskräfte stehen nicht mehr <em>allein vor ihrem Team.</em></h1>
-<p>ALMA Business ist der geschützte Ort, an dem sich Führungskräfte vorbereiten, üben und nachdenken, bevor es im Team zählt. HR sieht anonym, wo Unterstützung fehlt, und bekommt passende Workshops vorgeschlagen.</p>
-<div class="btns"><a class="btn" href="{CAL}" data-ev="business-gespraech">Erstgespräch buchen</a><a class="btn ghost" href="#pilot">Mit Pilot starten</a></div>
+<p>ALMA Business ist der geschützte Ort, an dem sich Führungskräfte vorbereiten, üben und nachdenken, bevor es im Team zählt. HR sieht anonym, wo Unterstützung fehlt, nie wer. Mit ALMA Business+ sind alle drei Workshops dabei.</p>
+<div class="btns"><a class="btn" href="{CAL}" data-ev="business-gespraech">Erstgespräch buchen</a><a class="btn ghost" href="#pakete">Pakete ansehen</a></div>
 </div>
 {HERO_SVG}
 </div></section>
@@ -282,49 +238,66 @@ business = f"""
 </div>
 </div></section>
 
+<section class="band navy"><div class="wrap">
+<p class="quote">„Coaching braucht einen Termin. Der Druckmoment nicht.“</p>
+<p style="margin-top:1.5rem;max-width:40em">ALMA ist kein Ersatz für Coaching oder Workshops, und kein Vergleich mit ChatGPT oder Copilot. ALMA gibt keine fertigen Antworten. ALMA ist die Begleitung dazwischen, für jede Führungskraft, nicht nur für die oberste Ebene.</p>
+</div></section>
+
 <section class="band"><div class="wrap">
-<h2>Was ALMA Business enthält</h2>
+<h2>Sechs Räume, je nachdem, <em>was gerade gebraucht wird</em></h2>
 <div class="cards">
-<div class="card"><h3>Sechs Räume</h3><p>Vorbereiten, Nachbereiten, Üben mit Nachbesprechung, Sparring, Teamdynamik und Entwicklung.</p></div>
-<div class="card"><h3>Drei Werkzeuge</h3><p>Meeting-Druck-Check, Konfliktkompass und Systembrett, dazu Reflexionscheck und ein Impuls pro Quartal.</p></div>
-<div class="card"><h3>Für HR</h3><p>Lizenzverwaltung und ein anonymer Quartalsbericht ab fünf Personen, mit Empfehlungen, welcher Workshop gerade hilft.</p></div>
-<div class="card"><h3>Datenschutz</h3><p>KI in der EU (Frankfurt), Vertrag zur Auftragsverarbeitung, Löschfristen fest im System. Mit einer Seite für Betriebsrat und Datenschutz.</p></div>
+<div class="card"><h3>Vorbereiten</h3><p>ALMA denkt mit und fragt nach, bis klar ist, was das Gespräch eigentlich erreichen soll.</p></div>
+<div class="card"><h3>Üben</h3><p>ALMA spielt das Gegenüber. Danach gibt es eine Nachbesprechung: Was kam wie an?</p></div>
+<div class="card"><h3>Sparring</h3><p>Gedanken ordnen und sich herausfordern lassen, wenn man jemanden zum Denken braucht.</p></div>
+<div class="card"><h3>Nachbereiten</h3><p>Ein ehrlicher Blick zurück, damit das nächste Gespräch leichter wird.</p></div>
+<div class="card"><h3>Teamdynamik</h3><p>Erkennen, was zwischen Menschen im Team passiert, und wo die Führungskraft selbst steht.</p></div>
+<div class="card"><h3>Entwicklung</h3><p>Der eigene Weg als Führungskraft, mit Reflexionscheck und einem Impuls pro Quartal.</p></div>
+</div>
+<p class="lead" style="margin-top:2rem">Dazu drei Werkzeuge: Meeting-Druck-Check, Konfliktkompass und Systembrett. Und für HR die Lizenzverwaltung und einen anonymen Quartalsbericht ab fünf Personen, mit Empfehlungen, welcher Workshop gerade hilft.</p>
+</div></section>
+
+<section class="band sand" id="pakete"><div class="wrap">
+<h2>ALMA Business oder ALMA Business+</h2>
+<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
+<div class="card"><h3>ALMA Business</h3><div class="price">1.190 € <small>pro Lizenz und Jahr</small></div><ul class="check"><li>alle sechs Räume und drei Werkzeuge</li><li>Reflexionscheck und Quartalsimpuls</li><li>anonymer Quartalsbericht für HR ab 5 Personen</li><li>Video-Schulung im ersten Jahr</li><li>ab 20 Lizenzen 990 €</li></ul><p class="meta">Gründungspreis bis 31.03.2027: 990 € pro Lizenz</p><a class="btn ghost" href="{CAL}" data-ev="preis-business">Gespräch buchen</a></div>
+<div class="card hl"><h3>ALMA Business+</h3><div class="price">1.890 € <small>pro Lizenz und Jahr</small></div><ul class="check"><li>alles aus ALMA Business</li><li>alle drei Workshops für jede Führungskraft: „Was dein Team wirklich hört“, „Bevor es knallt“ und „Zwischen den Stühlen“</li><li>der Quartalsbericht schlägt vor, welcher Workshop gerade dran ist</li><li>ab dem zweiten Quartal 2027</li></ul><p class="meta">Die Workshops allein kosten zusammen 1.870 €.</p><a class="btn" href="{CAL}" data-ev="preis-plus">Gespräch buchen</a></div>
+</div>
+<p class="small" style="margin-top:1.25rem">Alle Preise zzgl. USt. Einrichtung einmalig 990 € pro Unternehmen. Alle Lizenzen laufen zum gleichen Datum, auch später hinzugekommene: eine Rechnung, ein Datum. Live-Schulung für euer Führungsteam auf Anfrage.</p>
+<h3 style="margin-top:3rem">Erst testen</h3>
+<div class="cards">
+<div class="card"><h3>Firmentest</h3><div class="price">99 € <small>pro Lizenz und Monat</small></div><p>Ab 5 Lizenzen für 2 bis 3 Monate, mit allen Räumen und Werkzeugen. Wird voll auf die Jahreslizenz angerechnet.</p><a class="btn ghost" href="{CAL}" data-ev="preis-firmentest">Firmentest anfragen</a></div>
+<div class="card"><h3>Pilot mit Begleitung</h3><div class="price">1.490 € <small>einmalig</small></div><p>5 Lizenzen für 3 Monate, mit Start-, Zwischen- und Ergebnisgespräch. Wird auf den Jahresvertrag angerechnet.</p><a class="btn ghost" href="{CAL}" data-ev="preis-pilot">Pilot anfragen</a></div>
 </div>
 </div></section>
 
-<section class="band navy" id="pilot"><div class="wrap">
-<h2>So startet ihr</h2>
+<section class="band navy" id="ablauf"><div class="wrap">
+<h2>Kein Tool-Rollout. <em>Eine echte Einführung.</em></h2>
 <ol class="steps">
-<li><b>Erstgespräch, 20 Minuten</b><span>Was ist bei euch gerade los, und passt ALMA dazu?</span></li>
+<li><b>Erstgespräch, 15 Minuten</b><span>Was ist bei euch gerade los, und passt ALMA dazu?</span></li>
 <li><b>Vorführung, 45 Minuten</b><span>Eine echte Situation aus eurem Alltag, mit Übung, Systembrett und Beispielbericht.</span></li>
-<li><b>Pilot oder Firmentest</b><span>Mindestens fünf Führungskräfte testen zwei bis drei Monate. Wir besprechen Start, Zwischenstand und Ergebnis.</span></li>
-<li><b>Jahresvertrag</b><span>Wenn es passt, rechnen wir den Test voll an.</span></li>
+<li><b>Firmentest oder Pilot</b><span>Mindestens fünf Führungskräfte testen zwei bis drei Monate.</span></li>
+<li><b>Jahresvertrag</b><span>Business oder Business+. Der Test wird angerechnet.</span></li>
 </ol>
-<div class="btns" style="margin-top:2.5rem"><a class="btn" href="{CAL}" data-ev="business-gespraech-ablauf">Erstgespräch buchen</a></div>
+<p style="margin-top:2.5rem">In 15 Minuten zeigen wir dir den Unterschied. Kein Pitch, ein echtes Gespräch darüber, was zu euch passt.</p>
+<div class="btns" style="margin-top:1.25rem"><a class="btn" href="{CAL}" data-ev="business-gespraech-ablauf">Erstgespräch buchen</a></div>
 </div></section>
 
-<section class="band sand" id="preise"><div class="wrap">
-<h2>Preise</h2>
+<section class="band" id="datenschutz"><div class="wrap">
+<h2>Datenschutz, an dem der Betriebsrat nichts aussetzen muss</h2>
 <div class="cards">
-<div class="card"><h3>Firmentest</h3><div class="price">99 € <small>pro Lizenz und Monat</small></div><ul class="check"><li>ab 5 Lizenzen, 2 bis 3 Monate</li><li>alle Räume und Werkzeuge</li><li>wird voll auf die Jahreslizenz angerechnet</li></ul><a class="btn ghost" href="{CAL}" data-ev="preis-firmentest">Firmentest anfragen</a></div>
-<div class="card"><h3>Pilot</h3><div class="price">1.490 € <small>einmalig</small></div><ul class="check"><li>5 Lizenzen für 3 Monate</li><li>Start- und Ergebnisgespräch</li><li>wird auf den Jahresvertrag angerechnet</li></ul><a class="btn ghost" href="{CAL}" data-ev="preis-pilot">Pilot anfragen</a></div>
-<div class="card hl"><h3>ALMA Business</h3><div class="price">1.190 € <small>pro Lizenz und Jahr</small></div><ul class="check"><li>alle Räume und Werkzeuge</li><li>anonymer Quartalsbericht für HR</li><li>Video-Schulung im ersten Jahr</li><li>ab 20 Lizenzen 990 €</li></ul><p class="meta">Gründungspreis bis 31.03.2027: 990 € pro Lizenz</p><a class="btn" href="{CAL}" data-ev="preis-business">Gespräch buchen</a></div>
-<div class="card"><h3>ALMA Business Plus</h3><div class="price">1.890 € <small>pro Lizenz und Jahr</small></div><ul class="check"><li>alles aus ALMA Business</li><li>alle drei Workshops inklusive</li><li>ab dem zweiten Quartal 2027</li></ul><a class="btn ghost" href="{CAL}" data-ev="preis-plus">Vormerken</a></div>
+<div class="card"><h3>Daten in Frankfurt</h3><p>Verschlüsselt gespeichert, die KI läuft in der EU.</p></div>
+<div class="card"><h3>HR sieht keine Inhalte</h3><p>Nur anonyme Werte ab fünf Personen. Was eine Führungskraft bespricht, gehört ihr.</p></div>
+<div class="card"><h3>AVV inklusive</h3><p>Ein Vertrag zur Auftragsverarbeitung mit jedem Unternehmen.</p></div>
+<div class="card"><h3>Löschfristen im System</h3><p>Daten lassen sich exportieren und vollständig löschen.</p></div>
 </div>
-<p class="small" style="margin-top:1.25rem">Alle Preise zzgl. USt. Einrichtung einmalig 990 € pro Unternehmen. Live-Schulung für euer Führungsteam auf Anfrage.</p>
 </div></section>
 
-<section class="band"><div class="wrap split">
+<section class="band sand" id="datenschutz-paket"><div class="wrap split">
 <div>
-<h2>Erst sehen, wo euer Führungsteam steht?</h2>
-<p class="lead">Mit dem kostenlosen Führungs-Check beantworten eure Führungskräfte anonym zehn kurze Fragen. Du bekommst eine Auswertung und wir sprechen 30 Minuten darüber.</p>
+<h2>Datenschutz-Paket zum Weitergeben</h2>
+<p class="lead">AVV, Hosting, Löschfristen und eine Seite für den Betriebsrat, als PDF.</p>
+<p class="small" style="margin-top:1rem">Oder erst sehen, wo euer Führungsteam steht: mit dem kostenlosen <a href="../fuehrungs-check/index.html">Führungs-Check</a>.</p>
 </div>
-<div class="btns"><a class="btn" href="../fuehrungs-check/index.html" data-ev="business-fuehrungscheck">Führungs-Check anfragen</a><a class="btn ghost" href="#datenschutz-paket">Datenschutz-Paket anfordern</a></div>
-</div></section>
-
-<section class="band sand" id="datenschutz-paket"><div class="wrap narrow">
-<h2>Datenschutz-Paket für Betriebsrat und Datenschutz</h2>
-<p class="lead">AVV, Hosting in der EU, Löschfristen und eine Seite für den Betriebsrat. Als PDF zum Weitergeben.</p>
 <form class="f" data-form="datenschutz-paket" data-ev="form-datenschutz">
 <div class="row"><label>Name<input name="name" autocomplete="name" required></label><label>Unternehmen<input name="firma" autocomplete="organization" required></label></div>
 <label>E-Mail<input type="email" name="email" autocomplete="email" required></label>
@@ -336,10 +309,12 @@ business = f"""
 <section class="band"><div class="wrap narrow">
 <h2>Fragen</h2>
 <details><summary>Sieht HR, was einzelne Führungskräfte eingeben?</summary><p>Nein. HR sieht nur einen anonymen Bericht, und nur, wenn mindestens fünf Personen ALMA nutzen.</p></details>
-<details><summary>Wie lange dauert die Einführung?</summary><p>Nach dem Startgespräch richten wir die Lizenzen ein. Die Führungskräfte können am selben Tag loslegen, die Video-Schulung schauen sie in ihrem Tempo.</p></details>
+<details><summary>Braucht ihr für den Bericht die Zustimmung des Betriebsrats?</summary><p>Nicht pauschal. Je nach Betriebsvereinbarung kann es sinnvoll oder nötig sein, ihn zu informieren. Klärt das am besten früh, das Datenschutz-Paket hilft dabei.</p></details>
+<details><summary>Eignet sich ALMA auch für neue Führungskräfte?</summary><p>Gerade für sie. ALMA ist da, wenn die ersten schwierigen Gespräche anstehen und noch niemand da ist, mit dem man vorher reden kann.</p></details>
 <details><summary>Für welche Unternehmen passt ALMA Business?</summary><p>Für Unternehmen mit etwa 50 bis 500 Mitarbeitenden und mindestens fünf Führungskräften, besonders bei neuen Führungskräften, Wachstum oder Umstrukturierung.</p></details>
-<details><summary>Was ist der Unterschied zur ALMA App?</summary><p>Die App ist für Einzelne und enthält Systembrett und Reflexionscheck. Business hat alle Räume und Werkzeuge, Lizenzverwaltung und den Bericht für HR.</p></details>
+<details><summary>Was ist der Unterschied zwischen Business und Business+?</summary><p>Business+ enthält zusätzlich alle drei Workshops für jede Führungskraft. Ab fünf Führungskräften lohnt sich das mehr, als die Workshops einzeln zu buchen.</p></details>
 </div></section>
+{APP_HINT}
 """
 
 # ---------------------------------------------------------------- Kostenlos
@@ -372,7 +347,7 @@ check = f"""
 </div></section>
 <script>
 window.CHECK={{
- cal:"{CAL}", app:"../alma/index.html", ws:"../workshops/index.html", biz:"../business/index.html",
+ cal:"{CAL}", app:"#app-store-link-folgt", ws:"../workshops/index.html", biz:"../business/index.html",
  role:{{q:"Wer bist du gerade?",o:["Ich führe ein Team","Ich führe Führungskräfte oder arbeite in HR","Ich will bald führen"]}},
  qs:[
   ["Weißt du, was nach dem Termin anders sein soll?",["Ja, ganz klar","Ungefähr","Ehrlich gesagt nicht"]],
@@ -460,9 +435,8 @@ impressum = """
 </div></section>
 """
 
-write("index", frame("index", "Logic | Soul · Führung, irgendwie logisch", "Online-Workshops, die ALMA App und ALMA Business für Führungskräfte und Unternehmen.", start, 0))
+write("index", frame("index", "Logic | Soul · Führung, irgendwie logisch", "Online-Workshops und ALMA Business für Führungskräfte und Unternehmen.", start, 0))
 write("workshops", frame("workshops", "Workshops für Führungskräfte · Logic | Soul", "Drei Online-Workshops für Führungskräfte: Was dein Team wirklich hört, Bevor es knallt, Zwischen den Stühlen.", workshops))
-write("alma", frame("alma", "ALMA App · Logic | Soul", "ALMA hilft Führungskräften, sich vor schwierigen Gesprächen zu sortieren. 14 Tage kostenlos.", app))
 write("business", frame("business", "ALMA Business für Unternehmen · Logic | Soul", "Ein geschützter Ort für Führungskräfte, mit anonymem Quartalsbericht für HR. Mit Pilot zum Start.", business))
 write("kostenlos", frame("kostenlos", "Kostenlos starten · Logic | Soul", "Meeting-Druck-Check, Live-Session, PDF, Führungs-Check für HR und Newsletter.", kostenlos))
 write("check", frame("check", "Meeting-Druck-Check · Logic | Soul", "Acht Fragen zu deinem nächsten schwierigen Termin.", check))
