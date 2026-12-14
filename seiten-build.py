@@ -103,6 +103,7 @@ def page(title, desc, canonical, body, script=''):
 <header class="top"><div class="wrap"><a href="/" class="logo" aria-label="Logic | Soul, zur Workshop-Seite"><span class="logo-logik">Logic</span><span class="logo-pipe"> | </span><span class="logo-soul">Soul</span></a></div></header>
 {body}
 <footer class="foot"><div class="wrap"><span>© 2026 Logic | Soul · Yana Thomée</span><div class="foot-links"><a href="/#impressum-fenster">Impressum</a><a href="/datenschutz/">Datenschutz</a></div></div></footer>
+<script data-goatcounter="https://logicsoul.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 {script}
 </body>
 </html>
