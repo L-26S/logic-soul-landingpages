@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bevor es knallt · Online-Workshop für Führungskräfte · Logic | Soul</title>
+<meta name="description" content="Online-Workshop für Führungskräfte mit Yana Thomée: In zwei Wochen nimmst du dir einen echten Konflikt aus deinem Team vor und führst das Gespräch, das ihn klärt. Start 22. Februar 2027.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://workshop.logic-soul.com/konflikt/">
+<meta name="theme-color" content="#F1EEE6">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/dm-sans.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/playfair-display.woff2) format('woff2')}
+:root{--navy:#0D1B2A;--ink:#2B3A4A;--soft:#5E6B78;--gold:#C5A059;--gold-d:#8A6A2F;--gold-l:#EADFC6;--paper:#FFFDF8;--sand:#F1EEE6;--sand2:#E8E3D6;--rule:#D9D2C1}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--sand)}
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;font-weight:400;color:var(--navy);background:var(--sand);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:400;line-height:1.1;letter-spacing:-.01em}
+h2{font-size:clamp(32px,4vw,48px);max-width:18ch}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold-d);outline-offset:3px;border-radius:4px}
+.w{max-width:1180px;margin:0 auto;padding:0 40px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:26px 0}
+.logo{text-decoration:none;font-weight:500;font-size:17px}.logo span{color:var(--gold)}
+nav{display:flex;gap:28px;align-items:center;font-size:15px}
+nav a{text-decoration:none;color:var(--ink)}nav a:hover{color:var(--navy)}
+.btn{display:inline-block;background:var(--navy);color:var(--sand);border:0;border-radius:6px;padding:13px 22px;font-size:15px;font-weight:500;text-decoration:none;cursor:pointer;transition:background .2s}
+.btn:hover{background:#1E3550}
+.btn.line{background:none;color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.btn.line:hover{background:var(--navy);color:var(--sand)}
+nav .btn{color:var(--sand)}
+
+/* Hero mit Landkarte */
+.hero{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center;padding:40px 0 90px}
+.kicker{font-size:15px;color:var(--soft)}
+.hero h1{font-size:clamp(52px,7vw,92px);margin-top:16px}
+.hero .sub{margin-top:24px;font-size:20px;color:var(--ink);max-width:30ch}
+.hero .cta{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
+.map{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:22px 26px 26px;position:relative;
+  background-image:radial-gradient(circle,#E2DBCB 1px,transparent 1.2px);background-size:22px 22px;background-position:11px 11px}
+.map-head{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--soft)}
+.map-head b{font-weight:500;color:var(--navy)}
+.map svg{display:block;width:100%;height:auto;margin-top:6px}
+.map .lbl{font:500 13px 'DM Sans',sans-serif;fill:var(--ink)}
+.map .lbl.me{fill:var(--gold-d)}
+.cap{margin-top:8px;min-height:116px;background:var(--paper)}
+.cap .t{font-size:15px;color:var(--soft)}
+.cap .t b{color:var(--navy);font-weight:500}
+.cap .k{font-family:'Playfair Display',Georgia,serif;font-size:23px;line-height:1.3;margin-top:6px}
+.cap .i{font-size:15px;color:var(--ink);margin-top:6px}
+.ctrl{display:flex;align-items:center;gap:16px;margin-top:18px;background:var(--paper)}
+.play{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--navy);background:none;cursor:pointer;display:grid;place-items:center}
+.play:hover{background:var(--navy)}.play:hover svg{stroke:var(--sand);fill:var(--sand)}
+.play svg{width:14px;height:14px;stroke:var(--navy);fill:var(--navy)}
+.range{flex:1}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;background:none;height:28px;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--gold) var(--p,0%),var(--rule) var(--p,0%))}
+input[type=range]::-moz-range-track{height:2px;background:var(--rule)}
+input[type=range]::-moz-range-progress{height:2px;background:var(--gold)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--gold);border:3px solid var(--paper);box-shadow:0 0 0 1px var(--gold-d);margin-top:-10px}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--gold);border:3px solid var(--paper);box-shadow:0 0 0 1px var(--gold-d)}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);padding:0 4px}
+
+/* Abschnitte */
+.sec{padding:110px 0;border-top:1px solid var(--rule)}
+.sec.paper{background:var(--paper)}
+.lead{margin-top:22px;font-size:20px;color:var(--ink);max-width:56ch}
+
+/* Legende */
+.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;border-top:1px solid var(--navy)}
+.legend div{padding:26px 26px 0 0}
+.legend div+div{padding-left:26px;border-left:1px solid var(--rule)}
+.legend svg{width:100%;max-width:150px;height:36px;display:block}
+.legend h3{font-size:19px;font-weight:500;margin-top:16px}
+.legend p{font-size:16px;color:var(--ink);margin-top:8px}
+
+/* Route */
+.route{margin-top:60px;display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.route:before{content:"";position:absolute;left:0;right:0;top:9px;border-top:2px dashed var(--rule)}
+.stop{position:relative;padding-right:22px}
+.stop .pin{width:20px;height:20px;border-radius:50%;background:var(--sand);border:2px solid var(--navy);position:relative}
+.stop:last-child .pin{background:var(--gold);border-color:var(--gold-d)}
+.stop h3{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:26px;margin-top:20px}
+.stop .days{font-size:14px;color:var(--soft);margin-top:2px}
+.stop ul{list-style:none;padding:0;margin:14px 0 0}
+.stop li{margin-top:8px}
+.stop li button{background:none;border:0;padding:0;text-align:left;cursor:pointer;font-size:16px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
+.stop li button:hover{color:var(--navy);text-decoration-color:var(--gold)}
+.rhythm{margin-top:80px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:30px}
+.rhythm b{display:block;font-weight:500}
+.rhythm p{font-size:16px;color:var(--ink);margin-top:6px}
+
+/* Über */
+.about{display:grid;grid-template-columns:300px 1fr;gap:64px;align-items:start}
+.about img{width:100%;border-radius:10px;display:block;filter:saturate(.92)}
+.about .q{font-family:'Playfair Display',Georgia,serif;font-size:30px;line-height:1.3}
+.about p+p{margin-top:16px;color:var(--ink)}
+
+/* Angebot */
+.offer{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:50px;align-items:start}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:40px}
+.card .lbl{font-size:15px;color:var(--soft)}
+.price{font-family:'Playfair Display',Georgia,serif;font-size:76px;line-height:1;margin-top:12px}
+.price small{font-family:'DM Sans',sans-serif;font-size:17px;color:var(--soft)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;margin:30px 0 0;font-size:16px;border-top:1px solid var(--rule);padding-top:24px}
+dt{color:var(--soft)}dd{margin:0;text-align:right}
+.bonus{margin-top:28px;border-left:3px solid var(--gold);padding:4px 0 4px 18px;font-size:16px;color:var(--ink)}
+.bonus b{font-weight:500;color:var(--navy)}
+.wl{margin-top:24px;display:grid;gap:16px}
+.f{display:grid;gap:6px;font-size:15px;color:var(--soft)}
+.f input{border:1px solid var(--rule);background:var(--sand);border-radius:6px;padding:13px 14px;font-size:17px;color:var(--navy)}
+.f input:focus{border-color:var(--gold-d);outline:none;box-shadow:0 0 0 3px var(--gold-l)}
+.ck{display:grid;grid-template-columns:20px 1fr;gap:12px;font-size:14px;color:var(--ink);line-height:1.5}
+.ck input{width:18px;height:18px;margin-top:2px;accent-color:var(--navy)}
+.wl .btn{justify-self:start}
+.hp{position:absolute;left:-9999px}
+.msg{font-size:16px;background:var(--gold-l);padding:14px 16px;border-radius:6px}
+.msg.err{background:#F6E1DC}
+.wl.sent .f,.wl.sent .ck,.wl.sent .btn,.wl.sent .note{display:none}
+.note{font-size:14px;color:var(--soft)}
+.nl{margin-top:28px;border-top:1px solid var(--rule);padding-top:24px}
+.nl summary{list-style:none;cursor:pointer}.nl summary::-webkit-details-marker{display:none}
+
+/* Fragen */
+.faq{margin-top:44px;border-top:1px solid var(--navy);max-width:860px}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;font-size:19px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";position:absolute;right:4px;top:16px;font-family:'Playfair Display',serif;font-size:28px;color:var(--gold-d);transition:transform .25s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq details p{padding:0 40px 24px 0;color:var(--ink);font-size:17px}
+
+footer{padding:40px 0 50px;font-size:14px;color:var(--soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;border-top:1px solid var(--rule)}
+footer>span:last-child{display:flex;flex-wrap:wrap;gap:8px 18px}
+footer a{text-decoration:none;white-space:nowrap}footer a:hover{color:var(--navy)}
+.legal{display:none;position:fixed;inset:0;background:rgba(13,27,42,.45);z-index:50;align-items:center;justify-content:center;padding:20px}
+.legal:target{display:flex}
+.legal-box{background:var(--paper);border-radius:10px;padding:32px;max-width:440px;font-size:16px;display:grid;gap:14px}
+.legal-box a[aria-label]{text-decoration:none;font-size:18px}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;gap:40px;padding-top:20px}
+  .legend{grid-template-columns:1fr 1fr}
+  .legend div:nth-child(3){padding-left:0;border-left:0}
+  .route{grid-template-columns:1fr;gap:34px}
+  .route:before{left:9px;right:auto;top:0;bottom:0;border-top:0;border-left:2px dashed var(--rule)}
+  .stop{padding-left:40px}.stop .pin{position:absolute;left:0;top:4px}
+  .stop h3{margin-top:0}
+  .rhythm{grid-template-columns:1fr 1fr}
+  .about{grid-template-columns:1fr;gap:36px}.about img{max-width:260px}
+  .offer{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .w{padding:0 20px}
+  nav a:not(.btn){display:none}
+  .map{padding:16px 16px 20px}
+  .sec{padding:80px 0}
+  .legend{grid-template-columns:1fr}
+  .legend div,.legend div+div{padding:24px 0 0;border-left:0}
+  .rhythm{grid-template-columns:1fr;padding:24px}
+  .card{padding:26px}
+  .price{font-size:60px}
+  .cap{min-height:150px}
+  .map .lbl{font-size:20px}
+  .map-head{flex-direction:column;gap:2px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="w">
+<header class="top">
+<a href="/" class="logo">Logic <span>|</span> Soul</a>
+<nav><a href="#legende">Worum es geht</a><a href="#route">Die zehn Tage</a><a href="#fragen">Fragen</a><a href="#warteliste" class="btn">Auf die Warteliste</a></nav>
+</header>
+
+<section class="hero">
+<div>
+<p class="kicker">Online-Workshop für Führungskräfte, Start am 22. Februar 2027</p>
+<h1>Bevor es knallt.</h1>
+<p class="sub">Konflikte klären, bevor sie Krisen werden. In zehn Tagen nimmst du dir einen echten Konflikt aus deinem Team vor und führst das Gespräch, das ihn klärt.</p>
+<div class="cta"><a href="#warteliste" class="btn">Auf die Warteliste</a><a href="#route" class="btn line">Die zehn Tage ansehen</a></div>
+</div>
+
+<figure class="map" style="margin:0" aria-labelledby="mapcap">
+<div class="map-head"><span><b>Deine Konflikt-Landkarte</b></span><span id="daylbl">Tag 1 von 10</span></div>
+<svg viewBox="0 10 560 290" role="img" aria-label="Landkarte eines Teams: Tom, Miriam, Aylin, du und die Kundin Frau Hartmann, verbunden durch Linien, die sich von Tag zu Tag beruhigen.">
+<g id="edges" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
+<g id="nodes"></g>
+</svg>
+<figcaption class="cap" id="mapcap" aria-live="polite"><p class="t"><b id="ct">Der leise Anfang</b></p><p class="k" id="ck">„Konflikte beginnen nicht mit Streit. Sie beginnen leise.“</p><p class="i" id="ci"></p></figcaption>
+<div class="ctrl">
+<button class="play" id="play" aria-label="Zehn Tage abspielen"><svg viewBox="0 0 14 14"><path d="M3 1.5l9 5.5-9 5.5z"/></svg></button>
+<div class="range"><input type="range" id="day" min="1" max="10" step="1" value="1" aria-label="Kurstag wählen" aria-valuetext="Tag 1, Der leise Anfang"><div class="ticks" aria-hidden="true"><span>Tag 1</span><span>Tag 5</span><span>Tag 10</span></div></div>
+</div>
+</figure>
+</section>
+</div>
+
+<section class="sec paper" id="legende">
+<div class="w">
+<h2>So liest du die Karte deines Teams.</h2>
+<p class="lead">Am ersten Tag zeichnest du sie selbst. Nicht als Organigramm, sondern so, wie es sich zwischen den Menschen gerade anfühlt. Danach siehst du, wo du anfängst.</p>
+<div class="legend">
+<div><svg viewBox="0 0 150 36"><path d="M4 18 L16 10 L28 26 L40 10 L52 26 L64 10 L76 26 L88 10 L100 26 L112 10 L124 26 L136 10 L146 18" fill="none" stroke="#8A6A2F" stroke-width="2" stroke-linejoin="round"/></svg><h3>Spannung</h3><p>Gestritten wird über die Sache. Gemeint ist fast immer die Beziehung oder ein Wert, der verletzt wurde.</p></div>
+<div><svg viewBox="0 0 150 36"><path d="M4 18 H146" stroke="#0D1B2A" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/></svg><h3>Funkstille</h3><p>Jemand hat aufgehört, etwas zu sagen. Das ist die Linie, die am leichtesten übersehen wird.</p></div>
+<div><svg viewBox="0 0 150 36"><circle cx="20" cy="18" r="12" fill="#C5A059"/><path d="M38 18 H146" stroke="#C5A059" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/></svg><h3>Du</h3><p>Wer führt, steht nie daneben. Auch Wegschauen ist ein Platz auf der Karte, und das Team sieht ihn.</p></div>
+<div><svg viewBox="0 0 150 36"><path d="M4 18 C40 8 110 28 146 18" fill="none" stroke="#0D1B2A" stroke-width="2"/></svg><h3>Geklärt</h3><p>Nicht harmonisch. Aber ansprechbar. Zwei Menschen können wieder miteinander reden, auch wenn sie verschieden bleiben.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="route">
+<div class="w">
+<h2>Fünf Etappen in zehn Tagen.</h2>
+<p class="lead">Mo 22.02. bis Fr 05.03.2027. Jeden Morgen um 6:30 Uhr wird ein neuer Tag freigeschaltet. Tipp auf einen Tag, und die Karte oben zeigt dir, was sich an diesem Tag verändert.</p>
+<div class="route" id="stops"></div>
+<div class="rhythm">
+<div><b>6:30 Uhr</b><p>Die Mail mit dem neuen Tag ist da.</p></div>
+<div><b>15 bis 20 Minuten</b><p>Vier kurze Videos mit einem Team, das du schnell wiedererkennst.</p></div>
+<div><b>Im Lauf des Tages</b><p>Ein kleiner Schritt an deinem echten Konflikt.</p></div>
+<div><b>Abends</b><p>Fünf Minuten Konflikt-Tagebuch im Arbeitsbuch.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec paper">
+<div class="w about">
+<img src="/img/yana-thomee.jpg" alt="Porträt von Yana Thomée" loading="lazy">
+<div>
+<p class="q">„Ich kenne Führung vor allem von der Seite, auf der sie ankommt. Genau von dort aus ist dieser Workshop gebaut.“</p>
+<p style="margin-top:24px">Ich bin Yana Thomée. Im Vertrieb, im Service in der Gastronomie und in meiner eigenen Personalberatung habe ich erlebt, wie aus einer kleinen Spannung ein Lagerkampf wird, weil niemand rechtzeitig hingeschaut hat.</p>
+<p>Ich bin zertifizierte systemische Business Coachin. Die tragfähige Lösung liegt fast immer schon in den Beteiligten. Sie ist nur noch nicht sortiert.</p>
+</div>
+</div>
+</section>
+
+<section class="sec" id="warteliste">
+<div class="w">
+<h2>Die erste Runde startet am 22. Februar.</h2>
+<div class="offer">
+<div class="card">
+<p class="lbl">Bevor es knallt, Online-Workshop</p>
+<p class="price">490 € <small>zzgl. USt.</small></p>
+<p class="lbl" style="margin-top:8px">583,10 € inkl. 19 % USt., Rechnung auf dein Unternehmen möglich</p>
+<dl><dt>Kurstage</dt><dd>Mo 22.02. bis Fr 05.03.</dd><dt>Aufwand</dt><dd>45 bis 60 Minuten pro Tag</dd><dt>Format</dt><dd>Videos und Arbeitsbuch, ohne feste Termine</dd><dt>Zugang</dt><dd>dauerhaft</dd></dl>
+<p class="bonus"><b>10 % für Teilnehmende von Workshop 1.</b> Wer „Was dein Team wirklich hört“ bis zum 31.12.2026 bucht, bekommt Anfang Januar einen Code per E-Mail.</p>
+</div>
+<div class="card">
+<h3 style="font-family:Playfair Display,Georgia,serif;font-size:30px;font-weight:400">Auf die Warteliste</h3>
+<p style="margin-top:10px;color:var(--ink);font-size:17px">Die Anmeldung öffnet bald. Wer auf der Warteliste steht, erfährt es zuerst.</p>
+<form class="wl" method="POST" action="https://f9d582da.sibforms.com/serve/MUIFAHQZZtoSDcdOH_atILwbTmR-3-2OdwykW7abZNHS4C4AKTwF_wf6EE3ailllBnjEWZCX1vGDITQY670J4E6UPyJyTCOS71vxhcUHQvKd0zjFXaxocCHn1HaVDycSRvZ_Fwil0mmZbKgQvnOhnF53QijZ42VBJJfnWrLFjbsKoyVX6vFGWqxpwp8pWcxxGtRKwPfPVh-rSY3fXw==" data-ok="Fast geschafft. Bitte bestätige deine Adresse über den Link in der Mail, die du gerade bekommen hast. Dann sag ich dir Bescheid, sobald die Anmeldung öffnet.">
+<label class="f">Vorname<input type="text" name="VORNAME" autocomplete="given-name"></label>
+<label class="f">E-Mail-Adresse<input type="email" name="EMAIL" autocomplete="email" required></label>
+<label class="ck"><input type="checkbox" name="OPT_IN" value="1" required><span>Sag mir per E-Mail Bescheid, wann die Anmeldung für „Bevor es knallt“ öffnet. Abmelden kann ich mich jederzeit über den Link in jeder Mail. Mehr dazu in der <a href="/datenschutz/">Datenschutzerklärung</a>.</span></label>
+<input type="hidden" name="locale" value="de"><input type="hidden" name="html_type" value="simple">
+<input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+<button type="submit" class="btn">Auf die Warteliste</button>
+<p class="msg" role="status" aria-live="polite" hidden></p>
+<p class="note">Du bekommst gleich eine Mail, in der du deine Adresse bestätigst.</p>
+</form>
+<details class="nl"><summary class="btn line">Für den Newsletter anmelden</summary>
+<p style="margin-top:16px;font-size:16px;color:var(--ink)">„Irgendwie logisch, oder?“ kommt einmal im Monat. Über Führungsmythen und darüber, was zwischen Führung und Team wirklich passiert.</p>
+<form class="wl" method="POST" action="https://f9d582da.sibforms.com/serve/MUIFAGbSFzbtEEY72yLD6JElk3AlRvEr6iiFEIjyvvXNZpC0BeOFZRcXoOWfO_H-DgB2t67X6GQv1ZPYWtLRVC6rVY_CF7O-3LpV6Gg3wzXzYxZjADPHHhHVmZ6_vtXmN9cFd8_Cd5cNirt3o_Xvlsh4Ez94pl9wGl004Sjcbd_Uw7Tb_b8EDVBv6XawqR6gDgfwfqKG8D7RYf0jlA==" data-ok="Fast geschafft. Bitte bestätige deine Adresse über den Link in der Mail, die du gerade bekommen hast.">
+<label class="f">Vorname<input type="text" name="VORNAME" autocomplete="given-name"></label>
+<label class="f">E-Mail-Adresse<input type="email" name="EMAIL" autocomplete="email" required></label>
+<label class="ck"><input type="checkbox" name="OPT_IN" value="1" required><span>Schick mir einmal im Monat den Newsletter „Irgendwie logisch, oder?“ und alle News rund um Logic | Soul per E-Mail. Abmelden kann ich mich jederzeit über den Link in jeder Mail. Mehr dazu in der <a href="/datenschutz/">Datenschutzerklärung</a>.</span></label>
+<input type="hidden" name="locale" value="de"><input type="hidden" name="html_type" value="simple">
+<input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+<button type="submit" class="btn">Newsletter abonnieren</button>
+<p class="msg" role="status" aria-live="polite" hidden></p>
+</form>
+</details>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec paper" id="fragen">
+<div class="w">
+<h2>Was du mich vielleicht noch fragen willst.</h2>
+<div class="faq">
+<details><summary>Muss ich vorher „Was dein Team wirklich hört“ gemacht haben?</summary><p>Nein. Beide Workshops stehen für sich.</p></details>
+<details><summary>Was, wenn ich gerade keinen großen Konflikt im Team habe?</summary><p>Dann nimm einen kleinen. Eine Spannung zwischen zwei Menschen, ein Thema, das immer wieder hochkommt, ein Gespräch, das du aufschiebst. Gerade die kleinen lassen sich noch gut klären.</p></details>
+<details><summary>Was, wenn ich einen Tag nicht schaffe?</summary><p>Dann holst du ihn nach. Freigeschaltete Tage bleiben verfügbar, auch nach dem Kurs.</p></details>
+<details><summary>Gibt es Live-Termine oder eine persönliche Begleitung?</summary><p>Nein. Der Workshop ist ein Selbstlernprogramm. Bei Fragen zu Zugang, Technik oder Rechnung erreichst du mich unter hello@logic-soul.com.</p></details>
+<details><summary>Sieht jemand, was ich ins Arbeitsbuch schreibe?</summary><p>Nein. Das Arbeitsbuch bleibt bei dir, und du arbeitest mit Kürzeln statt Namen.</p></details>
+<details><summary>Wo sind die Grenzen des Workshops?</summary><p>Bei Mobbing, Belästigung, Gewalt, Sucht oder arbeitsrechtlichen Fragen hilft kein Kurs. Dann gehören HR, Betriebsrat oder Fachleute dazu.</p></details>
+<details><summary>Kann ich den Workshop für mehrere Führungskräfte buchen?</summary><p>Ja. <a href="https://cal.eu/logic-soul/15min" target="_blank" rel="noopener">Buch dir ein kostenloses 15-Minuten-Gespräch</a> oder schreib mir an <a href="mailto:hello@logic-soul.com">hello@logic-soul.com</a>.</p></details>
+</div>
+</div>
+</section>
+
+<div class="w">
+<footer><span>© 2026 Logic | Soul, Yana Thomée</span><span><a href="#impressum">Impressum</a><a href="/datenschutz/">Datenschutz</a><a href="https://logic-soul.com/widerruf/">Vertrag widerrufen</a><a href="/">Workshop 1</a></span></footer>
+</div>
+<div id="impressum" class="legal" role="dialog" aria-modal="true" aria-label="Impressum"><div class="legal-box">
+<p style="display:flex;justify-content:space-between"><b style="font-weight:500">Impressum</b><a href="#" aria-label="Schließen">✕</a></p>
+<p>Yana Thomée<br>Hölzleswiesen 13<br>70619 Stuttgart<br>Deutschland</p>
+<p>Tel.: +4917620495934<br>E-Mail: <a href="mailto:hello@logic-soul.com">hello@logic-soul.com</a></p>
+<p>Umsatzsteuer-Identifikationsnummer: DE368068146</p>
+<p>Wir sind zur Teilnahme an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle weder verpflichtet noch bereit.</p>
+</div></div>
+
+
+<script>
+(function(){
+  var D=[['Erkennen','Der leise Anfang','Konflikte beginnen nicht mit Streit. Sie beginnen leise.','Du wählst den Konflikt, mit dem du zwei Wochen arbeitest, und zeichnest deine Landkarte.'],
+   ['Erkennen','Worum es wirklich geht','Wenn sich ein Streit über die Sache lösen ließe, wäre er längst gelöst.','Du sortierst deinen Konflikt nach Sache, Beziehung und Werten.'],
+   ['Dein Platz','Du bist nie neutral','Wer führt, ist nie neutral. Das Team sieht dich immer als Teil der Geschichte.','Mit dem Drama-Dreieck schaust du, wo du selbst schon stehst.'],
+   ['Dein Platz','Warum wir zu spät eingreifen','Warten ist keine Neutralität. Warten ist auch eine Entscheidung.','Du schaust, was das Warten in deinem Team kostet.'],
+   ['Dein Platz','Ansprechen, aber wie?','Erst einzeln, dann gemeinsam.','Wann, wo, mit wem zuerst. Du entscheidest für deinen Konflikt.'],
+   ['Vorbereiten','Haltung vor Formulierung','Dein Gegenüber hört deine Haltung, bevor es deine Worte hört.','Mit dem Werte- und Entwicklungsquadrat nach Schulz von Thun findest du deine Haltung.'],
+   ['Vorbereiten','Der erste Satz','Das Gespräch beginnt nicht, wenn sich die Tür schließt. Es beginnt mit der Einladung.','Du schreibst die Einladung zu deinem Gespräch.'],
+   ['Klären','Wenn es kippt','Wenn ein Gespräch kippt, geht es oft endlich um das Echte.','Du führst dein Gespräch und bist auf den schwierigen Moment vorbereitet.'],
+   ['Klären','Moderieren statt urteilen','Wer zusammenfassen muss, muss zuhören.','Mit zirkulären Fragen gibst du zwei Menschen die Lösung zurück.'],
+   ['Danach','Nach dem Gespräch','Was nicht im Kalender steht, passiert nicht.','Du sorgst dafür, dass der Konflikt nicht wiederkommt.']];
+
+  // Karte: Knoten mit Start- und Zielposition
+  var N={tom:{a:[120,70],b:[195,85],n:'Tom',up:1},mir:{a:[440,70],b:[365,85],n:'Miriam',up:1},ayl:{a:[85,250],b:[120,235],n:'Aylin'},
+         me:{a:[280,235],b:[280,215],n:'Du',me:1},har:{a:[480,255],b:[465,245],n:'Frau Hartmann',sq:1}};
+  // Kanten: von, nach, Spannung, Beruhigung von Tag bis Tag, Funkstille
+  var E=[['tom','mir',1,6,9],['me','tom',.6,3,6],['me','mir',.6,3,6],['ayl','me',0,4,6,1],['ayl','tom',.45,5,8],['mir','har',.5,8,10]];
+  var svgNS='http://www.w3.org/2000/svg',eg=document.getElementById('edges'),ng=document.getElementById('nodes');
+  function el(t,a){var e=document.createElementNS(svgNS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
+  var paths=E.map(function(){var p=el('path',{'stroke-width':2});eg.appendChild(p);return p});
+  var nodes={};
+  Object.keys(N).forEach(function(k){var n=N[k],g=el('g',{});
+    var s=n.sq?el('rect',{x:-11,y:-11,width:22,height:22,rx:3,fill:'#FFFDF8',stroke:'#0D1B2A','stroke-width':1.6}):el('circle',{r:n.me?16:13,fill:n.me?'#C5A059':'#FFFDF8',stroke:n.me?'#8A6A2F':'#0D1B2A','stroke-width':1.6});
+    var t=el('text',{'class':'lbl'+(n.me?' me':''),'text-anchor':'middle',y:n.up?-22:(n.me?38:34)});t.textContent=n.n;
+    g.appendChild(s);g.appendChild(t);ng.appendChild(g);nodes[k]=g});
+  function ss(a,b,x){var t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)}
+  function lerp(a,b,t){return a+(b-a)*t}
+  var cur=1;
+  function draw(day){
+    var pos={},pg=ss(1,10,day);
+    Object.keys(N).forEach(function(k){var n=N[k];pos[k]=[lerp(n.a[0],n.b[0],pg),lerp(n.a[1],n.b[1],pg)];nodes[k].setAttribute('transform','translate('+pos[k][0].toFixed(1)+','+pos[k][1].toFixed(1)+')')});
+    E.forEach(function(e,i){var A=pos[e[0]],B=pos[e[1]],calm=ss(e[3],e[4],day),amp=e[2]*(1-calm)*9,
+      dx=B[0]-A[0],dy=B[1]-A[1],L=Math.sqrt(dx*dx+dy*dy),ux=dx/L,uy=dy/L,px=-uy,py=ux,r=e[0]==='me'||e[1]==='me'?20:16,
+      sx=A[0]+ux*r,sy=A[1]+uy*r,L2=L-2*r,steps=Math.max(4,Math.round(L2/13)),d='M'+sx.toFixed(1)+' '+sy.toFixed(1);
+      for(var j=1;j<=steps;j++){var f=j/steps,o=(j<steps?(j%2?1:-1):0)*amp;d+=' L'+(sx+ux*L2*f+px*o).toFixed(1)+' '+(sy+uy*L2*f+py*o).toFixed(1)}
+      var p=paths[i];p.setAttribute('d',d);
+      var tense=amp>1;p.setAttribute('stroke',tense?'#8A6A2F':'#0D1B2A');p.setAttribute('stroke-opacity',tense?1:.75);
+      if(e[5]){var gap=lerp(9,0,calm);p.setAttribute('stroke-dasharray',gap>.5?'3 '+gap.toFixed(1):'none')}else p.removeAttribute('stroke-dasharray')});
+  }
+  var r=document.getElementById('day'),play=document.getElementById('play'),timer=null;
+  function setDay(d,fromUser){cur=d;r.value=d;r.style.setProperty('--p',((d-1)/9*100)+'%');
+    var x=D[d-1];document.getElementById('daylbl').textContent='Tag '+d+' von 10, '+x[0];
+    document.getElementById('ct').textContent='Tag '+d+'. '+x[1];document.getElementById('ck').textContent='„'+x[2]+'“';document.getElementById('ci').textContent=x[3];
+    r.setAttribute('aria-valuetext','Tag '+d+', '+x[1]);
+    if(fromUser&&anim){animTo(d)}else{shown=d;draw(d)}}
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,anim=!reduce,shown=1,raf=null;
+  function animTo(t){cancelAnimationFrame(raf);var s=shown,t0=null;function f(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/600),e=1-Math.pow(1-p,3);shown=s+(t-s)*e;draw(shown);if(p<1)raf=requestAnimationFrame(f)}raf=requestAnimationFrame(f)}
+  r.addEventListener('input',function(){stop();setDay(+r.value,true)});
+  function stop(){if(timer){clearInterval(timer);timer=null;play.setAttribute('aria-label','Zehn Tage abspielen')}}
+  play.addEventListener('click',function(){if(timer){stop();return}if(cur>=10)setDay(1,true);play.setAttribute('aria-label','Anhalten');
+    timer=setInterval(function(){if(cur>=10){stop();return}setDay(cur+1,true)},reduce?1600:1300)});
+  setDay(1,false);
+
+  // Etappen
+  var phases=[['Erkennen','Tag 1 und 2'],['Dein Platz','Tag 3 bis 5'],['Vorbereiten','Tag 6 und 7'],['Klären','Tag 8 und 9'],['Danach','Tag 10']],st=document.getElementById('stops');
+  phases.forEach(function(ph){var s=document.createElement('div');s.className='stop';s.innerHTML='<div class="pin"></div><h3>'+ph[0]+'</h3><p class="days">'+ph[1]+'</p><ul></ul>';
+    var ul=s.querySelector('ul');D.forEach(function(d,i){if(d[0]!==ph[0])return;var li=document.createElement('li'),b=document.createElement('button');b.textContent=d[1];
+      b.addEventListener('click',function(){stop();setDay(i+1,true);document.querySelector('.map').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})});li.appendChild(b);ul.appendChild(li)});
+    st.appendChild(s)});
+
+  // Formulare
+  if(!window.fetch)return;
+  [].forEach.call(document.querySelectorAll('form.wl'),function(f){var msg=f.querySelector('.msg'),btn=f.querySelector('button');
+    function show(t,err){msg.textContent=t;msg.hidden=false;msg.classList.toggle('err',!!err);if(!err)f.classList.add('sent')}
+    f.addEventListener('submit',function(e){e.preventDefault();if(btn.disabled)return;btn.disabled=true;msg.hidden=true;var d=new FormData(f);d.append('isAjax','1');
+      fetch(f.action,{method:'POST',body:d}).then(function(r){return r.json()}).then(function(j){if(j&&j.success)show(f.dataset.ok);else{btn.disabled=false;show('Das hat leider nicht geklappt. Bitte prüf deine E-Mail-Adresse und versuch es noch einmal.',true)}})
+      .catch(function(){btn.disabled=false;if(navigator.onLine===false)show('Gerade scheint keine Internetverbindung zu bestehen. Bitte versuch es gleich noch einmal.',true);else show(f.dataset.ok)})})});
+})();
+</script>
+</body>
+</html>
