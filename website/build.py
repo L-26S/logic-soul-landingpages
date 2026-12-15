@@ -153,6 +153,26 @@ def board(key):
             f'<p class="pick-h">{BOARDS[key]["pick"]}</p><div class="chips" id="chips-{key}"></div></div>'
             f'<script>window.BOARDS=window.BOARDS||{{}};BOARDS["{key}"]={data};</script>')
 
+
+def yes(key, title, hint, items, results, cta, depth=0):
+    """Ja-Straße: Aussagen antippen, die man kennt. Zähler zeigt die Antwort, darunter der nächste Schritt."""
+    btns = "".join(f'<button type="button" class="yes-i" aria-pressed="false"><span class="yes-box" aria-hidden="true"></span>{t}</button>' for t in items)
+    data = json.dumps(results, ensure_ascii=False)
+    return (f'<section class="band sand"><div class="wrap"><h2>{title}</h2>'
+            f'<div class="yes" id="yes-{key}" data-r=\'{data}\'>{btns}</div>'
+            f'<p class="yes-out" id="yes-out-{key}" aria-live="polite">{hint}</p>'
+            f'<div class="btns yes-cta" id="yes-cta-{key}" hidden>{cta}</div></div></section>')
+
+
+def final(title, text, key, extra="", href=CAL, label="Erstgespräch buchen"):
+    """Abschluss-Band: noch einmal der eine nächste Schritt."""
+    return (f'<section class="band navy final"><div class="wrap narrow" style="text-align:center">'
+            f'<h2>{title}</h2><p class="lead">{text}</p>'
+            f'<div class="btns" style="justify-content:center;margin-top:1.75rem"><a class="btn" href="{href}" data-ev="final-{key}">{label}</a>{extra}</div>'
+            f'</div></section>')
+
+STICKY = f'<div class="sticky" aria-hidden="false"><span>15 Minuten, kein Pitch.</span><a class="btn" href="{CAL}" data-ev="sticky">Erstgespräch buchen</a></div>'
+
 # Die App nur klein, als Zusatz für Einzelne
 APP_HINT = """
 <section class="band" style="padding-top:0"><div class="wrap"><div class="card hint">
@@ -166,16 +186,37 @@ start = f"""
 <section class="hero"><div class="wrap grid">
 <div>
 <h1>Alle erwarten Klarheit von dir. <em>Hier darfst du vorher zweifeln.</em></h1>
-<p>Für die einzelne Führungskraft im Druckmoment: mit Online-Workshops. Für die Geschäftsführung, die sehen will, wo Unterstützung wirklich ankommt: mit ALMA Business.</p>
-<div class="btns"><a class="btn" href="check/index.html" data-ev="start-check">Meeting-Druck-Check starten</a></div>
+<p>Für Führungskräfte, die vor schwierigen Gesprächen nicht allein sein wollen. Und für Unternehmen, die ihren Führungskräften genau diesen Ort geben.</p>
 </div>
-<h2 style="margin:3.5rem 0 0;color:#fff">Wo stehst du gerade?</h2>
+<h2 style="margin:3rem 0 0;color:#fff">Wo stehst du gerade?</h2>
 {board("start")}
+<p class="small" style="margin-top:1.5rem;color:#9aa5b1">Oder erst mal schauen, wie viel Druck in deinem nächsten Termin steckt: <a href="check/index.html" data-ev="start-check" style="color:var(--gold)">Meeting-Druck-Check, 3 Minuten</a></p>
+</div></section>
+
+{yes("start", "Wie oft nickst du hier?", "Tipp an, was du kennst.", [
+ "Du gehst ein Gespräch im Kopf dreimal durch, bevor es überhaupt stattfindet.",
+ "Du hast etwas gut gemeint, und im Team kam etwas ganz anderes an.",
+ "Du musst eine Entscheidung vertreten, hinter der du selbst nicht ganz stehst.",
+ "Du hast niemanden, mit dem du vorher in Ruhe denken kannst.",
+], ["Tipp an, was du kennst.", "Einmal genickt. Das kennen die meisten Führungskräfte.", "Zweimal. Dann bist du hier richtig.", "Dreimal. Dann ist das kein Zufall mehr, sondern dein Alltag.", "Viermal. Dann wird es Zeit für einen Ort davor."],
+ '<a class="btn" href="business/index.html" data-ev="ja-start-business">So hilft ALMA Business</a><a class="btn ghost" href="workshops/index.html" data-ev="ja-start-ws">Zu den Workshops</a>')}
+
+<section class="band navy"><div class="wrap split" style="align-items:start">
+<div>
+<h2>Es liegt nicht an dir. <em>Es fehlt der Ort davor.</em></h2>
+<p>Coaching braucht einen Termin. Der Druckmoment nicht. Und eine fertige Antwort aus dem Internet geht genau dann verloren, wenn es zählt.</p>
+<p>Deshalb arbeitet hier alles systemisch: Du kommst selbst auf deinen Weg, und was du selbst herausfindest, wendest du auch an.</p>
+</div>
+<ol class="steps" style="margin-top:0">
+<li><b>Verstehen</b><span>In den Workshops lernst du, wie das, was du sagst, im Team ankommt, und wie du Spannungen früh erkennst.</span></li>
+<li><b>Vorbereiten</b><span>Mit ALMA Business bereitest du dich vor jedem schwierigen Gespräch vor, so oft du willst.</span></li>
+<li><b>Verankern</b><span>Mit ALMA Business+ bekommt dein ganzes Führungsteam beides, und HR sieht anonym, was gerade gebraucht wird.</span></li>
+</ol>
 </div></section>
 
 <section class="band"><div class="wrap">
-<h2>Kostenfrei anfangen</h2>
-<p class="lead narrow">Du musst nichts kaufen, um zu sehen, ob dir die Art zu denken liegt.</p>
+<h2>Probier es aus, <em>bevor du dich entscheidest</em></h2>
+<p class="lead narrow">Du musst nichts kaufen, um zu merken, ob dir diese Art zu denken liegt.</p>
 <div class="cards">
 <div class="card hl"><h3>Meeting-Druck-Check</h3><p>Acht Fragen zu deinem nächsten schwierigen Termin. Du siehst, wo der Druck sitzt und was du vorher klären kannst.</p><p class="meta">3 Minuten, ohne Anmeldung</p><a class="btn" href="check/index.html" data-ev="gratis-check">Check starten</a></div>
 <div class="card"><h3>Live-Session</h3><p>Einmal im Monat 30 Minuten zu einer Situation aus dem Führungsalltag, mit Raum für deine Fragen.</p><p class="meta">Nächster Termin: 07.01.2027, 12:30 Uhr</p><a class="btn ghost" href="{LIVE}" data-ev="gratis-live">Platz sichern</a></div>
@@ -184,16 +225,7 @@ start = f"""
 <p class="small" style="margin-top:1.5rem">Du arbeitest in HR? Für dich gibt es den <a href="fuehrungs-check/index.html">kostenfreien Führungs-Check</a> für dein Führungsteam.</p>
 </div></section>
 
-<section class="band navy"><div class="wrap">
-<h2>Wie alles zusammenhängt</h2>
-<ol class="steps">
-<li><b>Verstehen</b><span>Im Workshop lernst du, wie deine Sätze im Team ankommen und wie du Spannungen früh erkennst.</span></li>
-<li><b>Begleiten</b><span>Mit ALMA Business bereitet sich jede Führungskraft vor dem nächsten schwierigen Gespräch vor, so oft sie will.</span></li>
-<li><b>Verankern</b><span>Mit ALMA Business+ gehören die Workshops dazu, und HR sieht anonym, welcher gerade gebraucht wird.</span></li>
-</ol>
-</div></section>
-
-<section class="band"><div class="wrap split">
+<section class="band sand"><div class="wrap split">
 <div><img class="photo" src="img/yana-thomee.jpg" alt="Yana Thomée" loading="lazy"></div>
 <div>
 <h2>Der Blick von da, wo Führung ankommt.</h2>
@@ -203,21 +235,23 @@ start = f"""
 </div>
 </div></section>
 
+{final("Dein nächstes schwieriges Gespräch kommt bestimmt.", "Geh vorbereitet hinein. In 15 Minuten schauen wir, was zu dir oder zu euch passt. Kein Pitch, ein echtes Gespräch.", "start")}
+
 {APP_HINT}
-<section class="band sand"><div class="wrap narrow">
-<h2>Irgendwie logisch, oder?</h2>
-<p class="lead">Mein Newsletter kommt einmal im Monat: über Führungsmythen und darüber, was zwischen Führung und Team wirklich passiert.</p>
-<div class="btns" style="margin-top:1.5rem"><a class="btn" href="{NEWSLETTER}" data-ev="newsletter">Newsletter abonnieren</a></div>
+<section class="band"><div class="wrap narrow" style="text-align:center">
+<h3>Irgendwie logisch, oder?</h3>
+<p style="color:var(--mid)">Mein Newsletter kommt einmal im Monat: über Führungsmythen und darüber, was zwischen Führung und Team wirklich passiert.</p>
+<div class="btns" style="margin-top:1rem;justify-content:center"><a class="btn ghost" href="{NEWSLETTER}" data-ev="newsletter">Newsletter abonnieren</a></div>
 </div></section>
 """
 
 # ---------------------------------------------------------------- Workshops
 WSLIST = [
-    ("Was dein Team wirklich hört", "Du meinst es gut, und trotzdem kommt etwas anderes an. In zehn Tagen lernst du, früher zu merken, wenn ein Satz anders ankommt, und wie du es offen ansprichst.",
+    ("Was dein Team wirklich hört", "<b>Für dich, wenn</b> du schon mal gedacht hast: Das habe ich doch gar nicht so gemeint. Du meinst es gut, und trotzdem kommt etwas anderes an. In zehn Tagen lernst du, früher zu merken, wenn ein Satz anders ankommt, und wie du es offen ansprichst.",
      "490 €", "10 Tage · Start 11.01.2027", "Bis 10.01. gilt der Startpreis von 390 €.", WS, "Zur Anmeldung", "ws-team-hoert"),
-    ("Bevor es knallt", "Spannungen im Team erkennen, bevor sie eskalieren. Mit Systembrett, klaren Gesprächsschritten und einer Aufgabe pro Tag für deinen Alltag.",
+    ("Bevor es knallt", "<b>Für dich, wenn</b> es in deinem Team gerade knistert und du nicht weißt, wann du eingreifen sollst. Spannungen im Team erkennen, bevor sie eskalieren. Mit Systembrett, klaren Gesprächsschritten und einer Aufgabe pro Tag für deinen Alltag.",
      "490 €", "10 Tage · Start 22.02.2027", "Warteliste offen, Anmeldung folgt.", WS + "#konflikt", "Auf die Warteliste", "ws-knallt"),
-    ("Zwischen den Stühlen", "Druck von oben, Erwartungen von unten, und du in der Mitte. Wie du Entscheidungen vertrittst, ohne dich selbst zu verlieren, und welche Führungsmythen dir dabei im Weg stehen.",
+    ("Zwischen den Stühlen", "<b>Für dich, wenn</b> du oben etwas vertreten musst, das unten keiner hören will. Druck von oben, Erwartungen von unten, und du in der Mitte. Wie du Entscheidungen vertrittst, ohne dich selbst zu verlieren, und welche Führungsmythen dir dabei im Weg stehen.",
      "890 €", "20 Tage · Start im Frühjahr 2027", "Termin folgt. Trag dich ein, dann erfährst du ihn zuerst.", "#warteliste-stuehle", "Interesse melden", "ws-stuehle"),
 ]
 ws_cards = "".join(
@@ -232,8 +266,13 @@ workshops = f"""
 </div></section>
 
 <section class="band sand"><div class="wrap">
+<h2>Welcher passt gerade zu dir?</h2>
 <div class="cards">{ws_cards}</div>
-<p class="small" style="margin-top:1.25rem">Mit Geld-zurück-Zusage: Wenn du nach Tag 2 merkst, dass es nicht passt, bekommst du den vollen Betrag zurück.</p>
+</div></section>
+
+<section class="band navy"><div class="wrap narrow" style="text-align:center">
+<h2>Du gehst kein Risiko ein.</h2>
+<p class="lead">Wenn du nach Tag 2 merkst, dass der Workshop nicht zu dir passt, bekommst du den vollen Betrag zurück. Ohne Begründung.</p>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -263,11 +302,7 @@ workshops = f"""
 </form>
 </div></section>
 
-<section class="band sand"><div class="wrap narrow">
-<h2>Noch unsicher, ob ein Workshop passt?</h2>
-<p class="lead">Komm zur kostenfreien Live-Session. 30 Minuten, eine Situation aus dem Alltag, und du merkst, ob dir die Art zu arbeiten liegt.</p>
-<div class="btns" style="margin-top:1.5rem"><a class="btn" href="{LIVE}" data-ev="ws-live">Zur Live-Session</a></div>
-</div></section>
+{final("Noch unsicher, ob ein Workshop passt?", "Komm zur kostenfreien Live-Session. 30 Minuten, eine Situation aus dem Alltag, und du merkst, ob dir die Art zu arbeiten liegt.", "ws", f'<a class="btn ghost" href="{WS}" data-ev="final-ws-anmelden">Direkt anmelden</a>', LIVE, "Zur Live-Session")}
 """
 
 # ---------------------------------------------------------------- Business
@@ -281,15 +316,13 @@ business = f"""
 {board("biz")}
 </div></section>
 
-<section class="band sand"><div class="wrap">
-<h2>Kennst du das?</h2>
-<div class="cards">
-<div class="card"><h3>Neue Führungskräfte</h3><p>Gestern Kollegin, heute Chefin. Und niemand, mit dem sie vor dem ersten schwierigen Gespräch reden kann.</p></div>
-<div class="card"><h3>Eine Veränderung steht an</h3><p>Eine Umstrukturierung muss erklärt werden, und jede Führungskraft erklärt sie anders.</p></div>
-<div class="card"><h3>Gute Leute gehen</h3><p>Nicht wegen des Gehalts, sondern wegen der Art, wie mit ihnen gesprochen wird.</p></div>
-<div class="card"><h3>Coaching für alle ist zu teuer</h3><p>Ein paar bekommen es, die meisten nicht. Dabei brauchen gerade die Neuen Begleitung.</p></div>
-</div>
-</div></section>
+{yes("biz", "Was davon kennt ihr?", "Tippt an, was bei euch gerade zutrifft.", [
+ "Neue Führungskräfte stehen vor ihrem ersten schwierigen Gespräch allein da.",
+ "Eine Veränderung muss erklärt werden, und jede Führungskraft erklärt sie anders.",
+ "Gute Leute gehen, und im Austrittsgespräch geht es um die Führung, nicht ums Gehalt.",
+ "Coaching bekommen ein paar wenige. Die meisten bekommen nichts.",
+], ["Tippt an, was bei euch gerade zutrifft.", "Ein Punkt. Damit seid ihr in guter Gesellschaft.", "Zwei Punkte. Dann lohnt sich ein Blick auf ALMA Business.", "Drei Punkte. Genau dafür ist ALMA Business gebaut.", "Alle vier. Dann sollten wir reden, am besten bald."],
+ f'<a class="btn" href="{CAL}" data-ev="ja-biz-gespraech">Erstgespräch buchen</a><a class="btn ghost" href="#werkzeuge" data-ev="ja-biz-werkzeuge">Erst die Werkzeuge ansehen</a>')}
 
 <section class="band navy"><div class="wrap">
 <p class="quote">„Coaching braucht einen Termin. Der Druckmoment nicht.“</p>
@@ -374,6 +407,16 @@ business = f"""
 </div>
 </div></section>
 
+<section class="band" id="datenschutz"><div class="wrap">
+<h2>Datenschutz, an dem der Betriebsrat nichts aussetzen muss</h2>
+<div class="cards">
+<div class="card"><h3>Daten in Frankfurt</h3><p>Verschlüsselt gespeichert, die KI läuft in der EU.</p></div>
+<div class="card"><h3>HR sieht keine Inhalte</h3><p>Nur anonyme Werte ab fünf Personen. Was eine Führungskraft bespricht, gehört ihr.</p></div>
+<div class="card"><h3>AVV inklusive</h3><p>Ein Vertrag zur Auftragsverarbeitung mit jedem Unternehmen.</p></div>
+<div class="card"><h3>Löschfristen im System</h3><p>Daten lassen sich exportieren und vollständig löschen.</p></div>
+</div>
+</div></section>
+
 <section class="band sand" id="pakete"><div class="wrap">
 <h2>ALMA Business oder ALMA Business+</h2>
 <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
@@ -381,7 +424,8 @@ business = f"""
 <div class="card hl"><h3>ALMA Business+</h3><div class="price">1.890 € <small>pro Lizenz und Jahr</small></div><ul class="check"><li>alles aus ALMA Business</li><li>alle drei Workshops für jede Führungskraft: „Was dein Team wirklich hört“, „Bevor es knallt“ und „Zwischen den Stühlen“</li><li>der Quartalsbericht schlägt vor, welcher Workshop gerade dran ist</li><li>ab dem zweiten Quartal 2027</li></ul><p class="meta">Die Workshops allein kosten zusammen 1.870 €.</p><a class="btn" href="{CAL}" data-ev="preis-plus">Gespräch buchen</a></div>
 </div>
 <p class="small" style="margin-top:1.25rem">Alle Preise zzgl. USt. Einrichtung einmalig 990 € pro Unternehmen. Alle Lizenzen laufen zum gleichen Datum, auch später hinzugekommene: eine Rechnung, ein Datum. Live-Schulung für euer Führungsteam auf Anfrage.</p>
-<h3 style="margin-top:3rem">Erst testen</h3>
+<h3 style="margin-top:3rem">Erst testen, ohne Risiko</h3>
+<p style="color:var(--mid)">Was ihr im Test bezahlt, wird voll auf die Jahreslizenz angerechnet. Wenn es nicht passt, endet er einfach.</p>
 <div class="cards">
 <div class="card"><h3>Firmentest</h3><div class="price">99 € <small>pro Lizenz und Monat</small></div><p>Ab 5 Lizenzen für 2 bis 3 Monate, mit allen Räumen und Werkzeugen. Wird voll auf die Jahreslizenz angerechnet.</p><a class="btn ghost" href="{CAL}" data-ev="preis-firmentest">Firmentest anfragen</a></div>
 <div class="card"><h3>Pilot mit Begleitung</h3><div class="price">1.490 € <small>einmalig</small></div><p>5 Lizenzen für 3 Monate, mit Start-, Zwischen- und Ergebnisgespräch. Wird auf den Jahresvertrag angerechnet.</p><a class="btn ghost" href="{CAL}" data-ev="preis-pilot">Pilot anfragen</a></div>
@@ -398,16 +442,6 @@ business = f"""
 </ol>
 <p style="margin-top:2.5rem">In 15 Minuten zeigen wir dir den Unterschied. Kein Pitch, ein echtes Gespräch darüber, was zu euch passt.</p>
 <div class="btns" style="margin-top:1.25rem"><a class="btn" href="{CAL}" data-ev="business-gespraech-ablauf">Erstgespräch buchen</a></div>
-</div></section>
-
-<section class="band" id="datenschutz"><div class="wrap">
-<h2>Datenschutz, an dem der Betriebsrat nichts aussetzen muss</h2>
-<div class="cards">
-<div class="card"><h3>Daten in Frankfurt</h3><p>Verschlüsselt gespeichert, die KI läuft in der EU.</p></div>
-<div class="card"><h3>HR sieht keine Inhalte</h3><p>Nur anonyme Werte ab fünf Personen. Was eine Führungskraft bespricht, gehört ihr.</p></div>
-<div class="card"><h3>AVV inklusive</h3><p>Ein Vertrag zur Auftragsverarbeitung mit jedem Unternehmen.</p></div>
-<div class="card"><h3>Löschfristen im System</h3><p>Daten lassen sich exportieren und vollständig löschen.</p></div>
-</div>
 </div></section>
 
 <section class="band sand" id="datenschutz-paket"><div class="wrap split">
@@ -432,7 +466,9 @@ business = f"""
 <details><summary>Für welche Unternehmen passt ALMA Business?</summary><p>Für Unternehmen mit etwa 50 bis 500 Mitarbeitenden und mindestens fünf Führungskräften, besonders bei neuen Führungskräften, Wachstum oder Umstrukturierung.</p></details>
 <details><summary>Was ist der Unterschied zwischen Business und Business+?</summary><p>Business+ enthält zusätzlich alle drei Workshops für jede Führungskraft. Ab fünf Führungskräften lohnt sich das mehr, als die Workshops einzeln zu buchen.</p></details>
 </div></section>
+{final("Eure Führungskräfte müssen da nicht allein durch.", "In 15 Minuten zeigen wir dir den Unterschied. Kein Pitch, ein echtes Gespräch darüber, was zu euch passt.", "biz")}
 {APP_HINT}
+{STICKY}
 """
 
 # ---------------------------------------------------------------- Kostenfrei

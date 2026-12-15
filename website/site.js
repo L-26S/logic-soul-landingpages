@@ -166,3 +166,25 @@
     }));
   }
 }
+{
+  // Ja-Straße: antippen, zählen, nächsten Schritt zeigen
+  document.querySelectorAll('.yes').forEach(y => {
+    const key = y.id.slice(4), out = document.getElementById('yes-out-' + key), cta = document.getElementById('yes-cta-' + key);
+    let r; try { r = JSON.parse(y.dataset.r); } catch (e) { r = []; }
+    y.addEventListener('click', e => {
+      const b = e.target.closest('.yes-i'); if (!b) return;
+      b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+      const n = y.querySelectorAll('[aria-pressed=true]').length;
+      out.textContent = r[Math.min(n, r.length - 1)] || '';
+      cta.hidden = n === 0;
+    });
+  });
+  // Fester Knopf unten
+  const st = document.querySelector('.sticky'), hero = document.querySelector('.hero'), fin = document.querySelector('.final');
+  if (st && hero && 'IntersectionObserver' in window) {
+    let past = false, atEnd = false;
+    const upd = () => st.classList.toggle('on', past && !atEnd);
+    new IntersectionObserver(([e]) => { past = !e.isIntersecting; upd(); }).observe(hero);
+    if (fin) new IntersectionObserver(([e]) => { atEnd = e.isIntersecting; upd(); }).observe(fin);
+  }
+}
