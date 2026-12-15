@@ -242,3 +242,40 @@ footer .logo{color:#fff}
 .sticky.on{transform:none}
 .sticky .btn{min-height:44px;padding:.5rem 1.1rem}
 @media(max-width:520px){.sticky span{display:none}}
+
+/* Ansicht umschalten (nur Entwurf) */
+.look{display:inline-flex;gap:.25rem;align-items:center;margin-left:.75rem;white-space:nowrap}
+.look button{font:inherit;font-size:.8rem;background:#fff;border:1px solid #ecd9a3;color:#5b4512;padding:.15rem .6rem;cursor:pointer;border-radius:999px;min-height:28px}
+.look button[aria-pressed=true]{background:#5b4512;color:#fff;border-color:#5b4512}
+
+/* Variante: abgerundete Kacheln und Abteile */
+html.rund{--r:20px;--rs:12px;--gap:clamp(.5rem,1.4vw,1rem)}
+html.rund body{background:var(--cream)}
+html.rund .band{background:#fff;margin:var(--gap);border-radius:calc(var(--r) + 8px)}
+html.rund .band.sand{background:var(--sand)}
+html.rund .band.navy{background:var(--navy)}
+html.rund .band.navy:has(+.band.navy){border-bottom-left-radius:0;border-bottom-right-radius:0;margin-bottom:0}
+html.rund .band.navy+.band.navy{margin-top:0;border-top-left-radius:0;border-top-right-radius:0}
+html.rund .hero{margin:var(--gap);border-radius:calc(var(--r) + 8px)}
+html.rund footer{margin:var(--gap);border-radius:calc(var(--r) + 8px)}
+html.rund .card,html.rund .path,html.rund .tool,html.rund .quiz,html.rund .yes-i{border-radius:var(--r)}
+html.rund .card,html.rund .path,html.rund .yes-i{box-shadow:0 1px 2px rgba(13,27,42,.04),0 8px 24px rgba(13,27,42,.05)}
+html.rund .navy .card{box-shadow:none}
+html.rund .card.hint{border-radius:var(--r)}
+html.rund .brett{border-radius:var(--rs)}
+html.rund .yes-box{border-radius:6px}
+html.rund .btn,html.rund .menu .cta,html.rund .chips button,html.rund .tabs button{border-radius:999px}
+html.rund .burger{border-radius:var(--rs)}
+html.rund .note{border-radius:6px}
+html.rund form.f input,html.rund form.f select,html.rund form.f textarea{border-radius:var(--rs)}
+html.rund form.f .ok{border-radius:var(--rs)}
+html.rund .quiz .opts button{border-radius:var(--rs)}
+html.rund .quiz .bar,html.rund .quiz .bar i,html.rund .meter i{border-radius:999px}
+html.rund .photo{border-radius:var(--r)}
+html.rund .fig.thema{border-radius:10px}
+html.rund .vs{border-top:0}
+html.rund .vs-h,html.rund .vs-r{padding:.8rem 1rem}
+html.rund .vs-h{background:rgba(255,255,255,.05);border-radius:var(--rs) var(--rs) 0 0;border-bottom:0}
+html.rund details{background:#fff;border:1px solid var(--line);border-radius:var(--rs);padding:1rem 1.25rem;margin-top:.6rem}
+html.rund .sticky{left:var(--gap);right:var(--gap);bottom:var(--gap);border-radius:999px}
+html.rund header{background:rgba(250,250,248,.92)}

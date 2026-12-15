@@ -188,3 +188,12 @@
     if (fin) new IntersectionObserver(([e]) => { atEnd = e.isIntersecting; upd(); }).observe(fin);
   }
 }
+
+/* Ansicht umschalten: abgerundet oder eckig (nur Entwurf) */
+(function(){
+  var h=document.documentElement,bs=document.querySelectorAll('.look button');
+  function set(v){h.classList.toggle('rund',v==='rund');bs.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.look===v))});try{localStorage.setItem('ls-look',v)}catch(e){}}
+  var saved;try{saved=localStorage.getItem('ls-look')}catch(e){}
+  if(saved)set(saved);
+  bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.look)})});
+})();

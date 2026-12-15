@@ -37,7 +37,7 @@ def frame(page, title, desc, body, depth=1):
         for p, t in NAV if p != "index"
     )
     return f"""<!doctype html>
-<html lang="de">
+<html lang="de" class="rund">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -49,7 +49,7 @@ def frame(page, title, desc, body, depth=1):
 <link rel="stylesheet" href="{up}style.css">
 </head>
 <body>
-<div class="draft">Entwurf, noch nicht live. Preise und Texte warten auf Freigabe.</div>
+<div class="draft">Entwurf, noch nicht live. Preise und Texte warten auf Freigabe. <span class="look">Ansicht: <button type="button" data-look="rund" aria-pressed="true">Abgerundet</button><button type="button" data-look="eckig" aria-pressed="false">Eckig</button></span></div>
 <header><div class="wrap nav">
 <a class="logo" href="{href('index', depth)}"><b>Logic</b><i>|</i><span>Soul</span></a>
 <button class="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu">☰</button>
