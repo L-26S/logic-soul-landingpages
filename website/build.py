@@ -193,12 +193,12 @@ start = f"""
 <p class="small" style="margin-top:1.5rem;color:#9aa5b1">Oder erst mal schauen, wie viel Druck in deinem nächsten Termin steckt: <a href="check/index.html" data-ev="start-check" style="color:var(--gold)">Meeting-Druck-Check, 3 Minuten</a></p>
 </div></section>
 
-{yes("start", "Wie oft nickst du hier?", "Tipp an, was du kennst.", [
+{yes("start", "Was davon kennst du aus deinem Alltag?", "Wähl aus, was auf dich zutrifft.", [
  "Du gehst ein Gespräch im Kopf dreimal durch, bevor es überhaupt stattfindet.",
  "Du hast etwas gut gemeint, und im Team kam etwas ganz anderes an.",
  "Du musst eine Entscheidung vertreten, hinter der du selbst nicht ganz stehst.",
  "Du hast niemanden, mit dem du vorher in Ruhe denken kannst.",
-], ["Tipp an, was du kennst.", "Einmal genickt. Das kennen die meisten Führungskräfte.", "Zweimal. Dann bist du hier richtig.", "Dreimal. Dann ist das kein Zufall mehr, sondern dein Alltag.", "Viermal. Dann wird es Zeit für einen Ort davor."],
+], ["Wähl aus, was auf dich zutrifft.", "Das kennen viele Führungskräfte. Gesprochen wird darüber selten.", "Damit geht es dir wie den meisten, die Verantwortung für ein Team tragen.", "Das ist kein Einzelfall, sondern Teil deiner Rolle.", "Dann lohnt es sich, dafür einen festen Ort zu haben."],
  '<a class="btn" href="business/index.html" data-ev="ja-start-business">So hilft ALMA Business</a><a class="btn ghost" href="workshops/index.html" data-ev="ja-start-ws">Zu den Workshops</a>')}
 
 <section class="band navy"><div class="wrap split" style="align-items:start">
@@ -316,12 +316,12 @@ business = f"""
 {board("biz")}
 </div></section>
 
-{yes("biz", "Was davon kennt ihr?", "Tippt an, was bei euch gerade zutrifft.", [
+{yes("biz", "Was davon kennt ihr?", "Wählt aus, was bei euch gerade zutrifft.", [
  "Neue Führungskräfte stehen vor ihrem ersten schwierigen Gespräch allein da.",
  "Eine Veränderung muss erklärt werden, und jede Führungskraft erklärt sie anders.",
  "Gute Leute gehen, und im Austrittsgespräch geht es um die Führung, nicht ums Gehalt.",
  "Coaching bekommen ein paar wenige. Die meisten bekommen nichts.",
-], ["Tippt an, was bei euch gerade zutrifft.", "Ein Punkt. Damit seid ihr in guter Gesellschaft.", "Zwei Punkte. Dann lohnt sich ein Blick auf ALMA Business.", "Drei Punkte. Genau dafür ist ALMA Business gebaut.", "Alle vier. Dann sollten wir reden, am besten bald."],
+], ["Wählt aus, was bei euch gerade zutrifft.", "Damit seid ihr nicht allein. Das beschäftigt viele Unternehmen.", "Dann lohnt sich ein Blick darauf, was eure Führungskräfte vor solchen Momenten brauchen.", "Genau für diese Situationen ist ALMA Business gebaut.", "Dann lohnt sich ein kurzes Gespräch darüber, was euch entlasten würde."],
  f'<a class="btn" href="{CAL}" data-ev="ja-biz-gespraech">Erstgespräch buchen</a><a class="btn ghost" href="#werkzeuge" data-ev="ja-biz-werkzeuge">Erst die Werkzeuge ansehen</a>')}
 
 <section class="band navy"><div class="wrap">
