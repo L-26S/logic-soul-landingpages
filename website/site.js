@@ -82,3 +82,39 @@
     document.getElementById('copied').hidden = false;
   });
 }
+{
+  // Pinnwand: Klick auf einen Satz pinnt einen neuen Notizzettel obenauf
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  Object.entries(window.BOARDS || {}).forEach(([key, B]) => {
+    const bd = document.getElementById('board-' + key), ch = document.getElementById('chips-' + key);
+    if (!bd || !ch) return;
+    let seed = 7;
+    const rnd = (a, b) => { seed = (seed * 9301 + 49297) % 233280; return a + (b - a) * seed / 233280; };
+    const pin = (i, anim) => {
+      const n = B.notes[i], f = document.createElement('figure');
+      f.className = 'note' + (anim && !reduce ? ' new' : '');
+      f.style.setProperty('--r', rnd(-3, 3).toFixed(2) + 'deg');
+      f.style.setProperty('--dx', rnd(-24, 24).toFixed(0) + 'px');
+      f.style.setProperty('--dy', rnd(-8, 8).toFixed(0) + 'px');
+      const said = B.strike ? `<s>„${esc(n[0])}“</s>` : esc(n[0]);
+      f.innerHTML = `<p class="k">${esc(B.k1)}</p><p class="said">${said}</p><p class="k k2">${esc(B.k2)}</p><p class="heard">${B.strike ? '„' + esc(n[1]) + '“' : esc(n[1])}</p><p class="foot">${esc(n[2])}</p>`;
+      [...bd.children].forEach(o => { o.classList.add('old'); o.classList.remove('new'); });
+      bd.appendChild(f);
+      while (bd.children.length > 3) bd.firstChild.remove();
+    };
+    B.notes.forEach((n, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = n[3] || '„' + n[0] + '“';
+      b.setAttribute('aria-pressed', i === 0);
+      b.addEventListener('click', () => {
+        if (b.getAttribute('aria-pressed') === 'true') return;
+        [...ch.children].forEach(o => o.setAttribute('aria-pressed', o === b));
+        pin(i, true);
+      });
+      ch.appendChild(b);
+    });
+    pin(2, false); pin(1, false); pin(0, false);
+  });
+}

@@ -5,6 +5,7 @@ Aufruf: python3 website/build.py
 Erzeugt index.html und je Seite <ordner>/index.html. Links sind relativ, damit die
 Vorschau auch ohne Server funktioniert.
 """
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -80,17 +81,104 @@ def write(page, html):
 
 
 # Strichfiguren im Workshop-Stil: Creme-Linien auf Navy, Führungskraft mit goldenem Halstuch
-HERO_SVG = """<svg viewBox="0 0 420 340" role="img" aria-label="Eine Führungskraft spricht, drei Menschen aus dem Team hören jeweils etwas anderes." fill="none" stroke="#F3F0E8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-<g><circle cx="90" cy="150" r="22"/><path d="M80 146h0M100 146h0" stroke-width="4"/><path d="M82 138l8-2M98 136l8 2" stroke-width="2"/><path d="M84 160q6 4 12 0" stroke-width="2"/>
-<path d="M90 172v70M90 242l-18 50M90 242l18 50M90 190l-26 32M90 190l30 22"/><circle cx="62" cy="224" r="5"/><circle cx="122" cy="214" r="5"/>
-<path d="M76 176q14 10 28 0l-6 14q-8 4-16 0z" fill="#C5A059" stroke="#C5A059"/></g>
-<g stroke-width="2"><rect x="118" y="62" width="120" height="50" rx="10"/><path d="M140 112l-14 18 26-18"/><path d="M136 82h84M136 94h56" stroke="#C5A059"/></g>
-<g><circle cx="270" cy="128" r="16"/><path d="M256 118l4-10 4 8 4-10 4 8 4-9 4 9 4-6" stroke-width="2"/><circle cx="264" cy="130" r="4" stroke-width="1.5"/><circle cx="277" cy="130" r="4" stroke-width="1.5"/><path d="M268 130h5" stroke-width="1.5"/>
-<path d="M270 144v52M270 196l-12 36M270 196l12 36M270 160l-16 20M270 160l16 20"/><circle cx="254" cy="182" r="4"/><circle cx="286" cy="182" r="4"/></g>
-<g><circle cx="330" cy="168" r="16"/><path d="M342 158q14 2 12 22" stroke-width="2.5"/><path d="M330 184v50M330 234l-12 36M330 234l12 36M330 198l-16 20M330 198l16 20"/><circle cx="314" cy="220" r="4"/><circle cx="346" cy="220" r="4"/></g>
-<g><circle cx="380" cy="120" r="16"/><path d="M366 114q2-14 14-14q12 0 14 14M366 114q-4 6 0 10M394 114q4 6 0 10" stroke-width="2"/><path d="M380 136v50M380 186l-12 36M380 186l12 36M380 150l-16 20M380 150l16 20"/><circle cx="364" cy="172" r="4"/><circle cx="396" cy="172" r="4"/></g>
-<g stroke-width="2" opacity=".75"><circle cx="262" cy="86" r="10"/><text x="258" y="91" fill="#F3F0E8" stroke="none" font-size="14" font-family="serif">?</text><circle cx="316" cy="132" r="10"/><path d="M311 132h10"/><circle cx="386" cy="78" r="10"/><path d="M381 76q5 6 10 0"/></g>
-</svg>"""
+BOARDS = {
+ "start": {
+  "k1": "Du sagst:",
+  "k2": "Was ankommen kann:",
+  "strike": True,
+  "pick": "Wähl einen Satz:",
+  "notes": [
+   [
+    "Meine Tür steht immer offen.",
+    "Wenn du was willst, musst du kommen. Und wenn du kommst, störst du.",
+    "aus „Was dein Team wirklich hört“"
+   ],
+   [
+    "Gut gemacht.",
+    "Du hast nicht gesehen, was ich eigentlich gemacht habe.",
+    "aus „Was dein Team wirklich hört“"
+   ],
+   [
+    "Ist doch nichts passiert.",
+    "Der Ärger geht nicht weg. Er wird nur leiser.",
+    "aus „Bevor es knallt“"
+   ],
+   [
+    "Das kommt von oben, da kann ich nichts machen.",
+    "Für uns setzt sich hier keiner ein.",
+    "aus „Zwischen den Stühlen“"
+   ]
+  ]
+ },
+ "ws": {
+  "k1": "Du sagst:",
+  "k2": "Was daraus werden kann:",
+  "strike": True,
+  "pick": "Wähl einen Satz:",
+  "notes": [
+   [
+    "Macht euch keine Sorgen.",
+    "Es gibt einen Grund zur Sorge. Und keiner spricht ihn aus.",
+    "Tag 8 in „Was dein Team wirklich hört“"
+   ],
+   [
+    "Ich halte mich da raus.",
+    "Am Ende setzt sich durch, wer lauter ist.",
+    "Tag 3 in „Bevor es knallt“"
+   ],
+   [
+    "Jetzt vertragt euch mal wieder.",
+    "Es wird ruhig. Gelöst ist nichts.",
+    "Tag 9 in „Bevor es knallt“"
+   ],
+   [
+    "Ich sehe das genauso wie ihr.",
+    "Oben sagst du dann wieder etwas anderes.",
+    "aus „Zwischen den Stühlen“"
+   ]
+  ]
+ },
+ "biz": {
+  "k1": "Im Kopf, kurz vorher:",
+  "k2": "Mit ALMA vorher:",
+  "strike": False,
+  "pick": "Wähl eine Situation:",
+  "notes": [
+   [
+    "Das Kündigungsgespräch ist in zwei Stunden. Die Fakten habe ich. Die Ruhe nicht.",
+    "ALMA spielt das Gegenüber. Du hörst, wie dein erster Satz ankommt, bevor es zählt.",
+    "Raum: Üben",
+    "Kündigungsgespräch"
+   ],
+   [
+    "Ich soll die Umstrukturierung erklären und stehe selbst nicht ganz dahinter.",
+    "Im Sparring trennst du, was entschieden ist und wo du selbst stehst. Beides darf vorkommen.",
+    "Raum: Sparring",
+    "Umstrukturierung"
+   ],
+   [
+    "Zwei im Team reden nicht mehr miteinander. Das klären die schon.",
+    "Auf dem Systembrett siehst du, wer noch dazugehört und wo du selbst stehst.",
+    "Werkzeug: Systembrett",
+    "Streit im Team"
+   ],
+   [
+    "Gestern Kollegin, heute Chefin. Und morgen das erste Feedbackgespräch.",
+    "In der Vorbereitung klärst du, was nach dem Gespräch anders sein soll.",
+    "Raum: Vorbereiten",
+    "Neu in der Rolle"
+   ]
+  ]
+ }
+}
+
+
+def board(key):
+    """Pinnwand mit Notizzetteln wie auf der Workshop-Seite; Daten für site.js."""
+    data = json.dumps(BOARDS[key], ensure_ascii=False)
+    return (f'<div class="pinwrap"><div class="pinboard" id="board-{key}" aria-live="polite"></div>'
+            f'<p class="pick-h">{BOARDS[key]["pick"]}</p><div class="chips" id="chips-{key}"></div></div>'
+            f'<script>window.BOARDS=window.BOARDS||{{}};BOARDS["{key}"]={data};</script>')
 
 # Die App nur klein, als Zusatz für Einzelne
 APP_HINT = """
@@ -104,11 +192,11 @@ APP_HINT = """
 start = f"""
 <section class="hero"><div class="wrap grid">
 <div>
-<h1 style="font-size:clamp(1.8rem,3.6vw,2.7rem)">Alle erwarten Klarheit von dir. Aber je höher deine Position, desto weniger darfst du selbst zweifeln. <em>Bis jetzt.</em></h1>
+<h1>Alle erwarten Klarheit von dir. Aber je höher deine Position, desto weniger darfst du selbst zweifeln. <em>Bis jetzt.</em></h1>
 <p>Für die einzelne Führungskraft im Druckmoment: mit Online-Workshops. Für die Geschäftsführung, die sehen will, wo Unterstützung wirklich ankommt: mit ALMA Business.</p>
 <div class="btns"><a class="btn" href="check/index.html" data-ev="start-check">Meeting-Druck-Check starten</a><a class="btn ghost" href="#wege">Was passt zu mir?</a></div>
 </div>
-{HERO_SVG}
+{board("start")}
 </div></section>
 
 <section class="band sand" id="wege"><div class="wrap">
@@ -176,6 +264,7 @@ workshops = f"""
 <section class="hero"><div class="wrap narrow">
 <h1>Drei Workshops für die Momente, <em>in denen Führung schwer wird.</em></h1>
 <p>Online und im eigenen Tempo: jeden Tag ein kurzes Video, eine Seite im Arbeitsbuch und eine kleine Aufgabe für deinen Alltag. Für Führungskräfte und die, die es werden wollen.</p>
+{board("ws")}
 </div></section>
 
 <section class="band sand"><div class="wrap">
@@ -225,7 +314,7 @@ business = f"""
 <p>ALMA Business ist der geschützte Ort, an dem sich Führungskräfte vorbereiten, üben und nachdenken, bevor es im Team zählt. HR sieht anonym, wo Unterstützung fehlt, nie wer. Mit ALMA Business+ sind alle drei Workshops dabei.</p>
 <div class="btns"><a class="btn" href="{CAL}" data-ev="business-gespraech">Erstgespräch buchen</a><a class="btn ghost" href="#pakete">Pakete ansehen</a></div>
 </div>
-{HERO_SVG}
+{board("biz")}
 </div></section>
 
 <section class="band sand"><div class="wrap">
