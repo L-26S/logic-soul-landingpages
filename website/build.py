@@ -165,7 +165,7 @@ APP_HINT = """
 start = f"""
 <section class="hero"><div class="wrap grid">
 <div>
-<h1>Alle erwarten Klarheit von dir. Aber je höher deine Position, desto weniger darfst du selbst zweifeln. <em>Bis jetzt.</em></h1>
+<h1>Alle erwarten Klarheit von dir. <em>Hier darfst du vorher zweifeln.</em></h1>
 <p>Für die einzelne Führungskraft im Druckmoment: mit Online-Workshops. Für die Geschäftsführung, die sehen will, wo Unterstützung wirklich ankommt: mit ALMA Business.</p>
 <div class="btns"><a class="btn" href="check/index.html" data-ev="start-check">Meeting-Druck-Check starten</a></div>
 </div>
