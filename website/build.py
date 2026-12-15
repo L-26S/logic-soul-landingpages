@@ -19,9 +19,9 @@ NEWSLETTER = "https://www.linkedin.com/newsletters/7533975919598964737/"
 
 NAV = [
     ("index", "Start"),
-    ("workshops", "Workshops"),
     ("business", "ALMA Business"),
-    ("kostenlos", "Kostenlos"),
+    ("workshops", "Workshops"),
+    ("einblicke", "Einblicke"),
 ]
 
 
@@ -42,7 +42,7 @@ def frame(page, title, desc, body, depth=1):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
-<meta name="claude:search" content="Entwurf der Website von Logic | Soul mit Seiten für Online-Workshops und ALMA Business für Unternehmen. Dunkelblau, Gold und Sand, Serifen-Überschriften. Jede Seite führt zu einem kostenlosen Einstieg oder einem buchbaren Gespräch.">
+<meta name="claude:search" content="Entwurf der Website von Logic | Soul mit Seiten für Online-Workshops und ALMA Business für Unternehmen. Dunkelblau, Gold und Sand, Serifen-Überschriften. Jede Seite führt zu einem kostenfreien Einstieg oder einem buchbaren Gespräch.">
 <meta name="description" content="{desc}">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/svg+xml" href="{up}favicon.svg">
@@ -61,9 +61,9 @@ def frame(page, title, desc, body, depth=1):
 <footer><div class="wrap">
 <div class="cols">
 <div><a class="logo" href="{href('index', depth)}"><b>Logic</b><i>|</i><span>Soul</span></a><p style="margin-top:.75rem">Führung, irgendwie logisch, oder?</p></div>
-<div><h4>Für dich</h4><ul><li><a href="{href('workshops', depth)}">Workshops</a></li><li><a href="{href('check', depth)}">Meeting-Druck-Check</a></li></ul></div>
 <div><h4>Für Unternehmen</h4><ul><li><a href="{href('business', depth)}">ALMA Business und Business+</a></li><li><a href="{href('fuehrungs-check', depth)}">Führungs-Check für HR</a></li><li><a href="{CAL}" data-ev="gespraech-fuss">Gespräch buchen</a></li></ul></div>
-<div><h4>Kostenlos</h4><ul><li><a href="{LIVE}">Live-Session</a></li><li><a href="{PDF}">PDF „Drei Sätze“</a></li><li><a href="{NEWSLETTER}">Newsletter</a></li></ul></div>
+<div><h4>Für dich</h4><ul><li><a href="{href('workshops', depth)}">Workshops</a></li><li><a href="{href('check', depth)}">Meeting-Druck-Check</a></li></ul></div>
+<div><h4>Einblicke</h4><ul><li><a href="{LIVE}">Live-Session</a></li><li><a href="{PDF}">PDF „Drei Sätze“</a></li><li><a href="{NEWSLETTER}">Newsletter</a></li></ul></div>
 </div>
 <div class="legal"><span>© 2026 Logic | Soul · Yana Thomée</span><span><a href="{href('impressum', depth)}">Impressum</a> · <a href="https://workshop.logic-soul.com/datenschutz/">Datenschutz</a> · <a href="https://logic-soul.com/widerruf/">Vertrag widerrufen</a></span></div>
 </div></footer>
@@ -82,7 +82,7 @@ def write(page, html):
 
 # Strichfiguren im Workshop-Stil: Creme-Linien auf Navy, Führungskraft mit goldenem Halstuch
 BOARDS = {
- "start": {"k1": "Du stehst gerade da:", "k2": "Was zu dir passt:", "strike": False, "pick": "Wähl aus, was auf dich zutrifft:", "notes": [["Ich führe ein Team und will merken, wie das, was ich sage, wirklich ankommt.", "Die Workshops. Zehn Tage online, mit kurzen Videos, Arbeitsbuch und einer kleinen Aufgabe für deinen Alltag.", "workshops/index.html", "Ich führe ein Team", "Workshops ansehen →"], ["Ich verantworte mehrere Führungskräfte und will, dass sie vor schwierigen Gesprächen nicht allein sind.", "ALMA Business. Ein geschützter Ort zum Vorbereiten, Üben und Nachdenken, mit anonymem Quartalsbericht für HR.", "business/index.html", "Ich verantworte Führungskräfte", "ALMA Business ansehen →"], ["Ich will Begleitung im Alltag und Workshops für mein ganzes Führungsteam, in einem.", "ALMA Business+. Alles aus ALMA Business, dazu alle drei Workshops für jede Führungskraft.", "business/index.html#pakete", "Ich will beides in einem", "ALMA Business+ ansehen →"]]},
+ "start": {"k1": "Du stehst gerade da:", "k2": "Was zu dir passt:", "strike": False, "pick": "Wähl aus, was auf dich zutrifft:", "notes": [["Ich verantworte mehrere Führungskräfte und will, dass sie vor schwierigen Gesprächen nicht allein sind.", "ALMA Business. Ein geschützter Ort zum Vorbereiten, Üben und Nachdenken, mit anonymem Quartalsbericht für HR.", "business/index.html", "Ich verantworte Führungskräfte", "ALMA Business ansehen →"], ["Ich will Begleitung im Alltag und Workshops für mein ganzes Führungsteam, in einem.", "ALMA Business+. Alles aus ALMA Business, dazu alle drei Workshops für jede Führungskraft.", "business/index.html#pakete", "Ich will beides in einem", "ALMA Business+ ansehen →"], ["Ich führe ein Team und will merken, wie das, was ich sage, wirklich ankommt.", "Die Workshops. Zehn Tage online, mit kurzen Videos, Arbeitsbuch und einer kleinen Aufgabe für deinen Alltag.", "workshops/index.html", "Ich führe ein Team", "Workshops ansehen →"]]},
  "ws": {
   "k1": "Du sagst:",
   "k2": "Was daraus werden kann:",
@@ -156,7 +156,7 @@ def board(key):
 # Die App nur klein, als Zusatz für Einzelne
 APP_HINT = """
 <section class="band" style="padding-top:0"><div class="wrap"><div class="card hint">
-<p style="max-width:44em;color:var(--mid)"><b style="font-weight:500;color:var(--navy)">Du bist Führungskraft und willst ALMA erst für dich privat testen?</b> Für deinen täglichen Führungsalltag gibt es ALMA auch als App, mit Systembrett und Reflexionscheck. 14 Tage kostenlos, danach 39,90 € im Monat.</p>
+<p style="max-width:44em;color:var(--mid)"><b style="font-weight:500;color:var(--navy)">Du bist Führungskraft und willst ALMA erst für dich privat testen?</b> Für deinen täglichen Führungsalltag gibt es ALMA auch als App, mit Systembrett und Reflexionscheck. 14 Tage kostenfrei, danach 39,90 € im Monat.</p>
 <a class="btn ghost" href="#app-store-link-folgt" data-ev="app-hinweis">ALMA App ansehen</a>
 </div></div></section>
 """
@@ -174,14 +174,14 @@ start = f"""
 </div></section>
 
 <section class="band"><div class="wrap">
-<h2>Kostenlos anfangen</h2>
+<h2>Kostenfrei anfangen</h2>
 <p class="lead narrow">Du musst nichts kaufen, um zu sehen, ob dir die Art zu denken liegt.</p>
 <div class="cards">
 <div class="card hl"><h3>Meeting-Druck-Check</h3><p>Acht Fragen zu deinem nächsten schwierigen Termin. Du siehst, wo der Druck sitzt und was du vorher klären kannst.</p><p class="meta">3 Minuten, ohne Anmeldung</p><a class="btn" href="check/index.html" data-ev="gratis-check">Check starten</a></div>
 <div class="card"><h3>Live-Session</h3><p>Einmal im Monat 30 Minuten zu einer Situation aus dem Führungsalltag, mit Raum für deine Fragen.</p><p class="meta">Nächster Termin: 07.01.2027, 12:30 Uhr</p><a class="btn ghost" href="{LIVE}" data-ev="gratis-live">Platz sichern</a></div>
 <div class="card"><h3>PDF „Drei Sätze“</h3><p>Drei Sätze, die im Team anders ankommen, als sie gemeint sind, und was du stattdessen sagen kannst.</p><p class="meta">Kommt per Mail</p><a class="btn ghost" href="{PDF}" data-ev="gratis-pdf">PDF holen</a></div>
 </div>
-<p class="small" style="margin-top:1.5rem">Du arbeitest in HR? Für dich gibt es den <a href="fuehrungs-check/index.html">kostenlosen Führungs-Check</a> für dein Führungsteam.</p>
+<p class="small" style="margin-top:1.5rem">Du arbeitest in HR? Für dich gibt es den <a href="fuehrungs-check/index.html">kostenfreien Führungs-Check</a> für dein Führungsteam.</p>
 </div></section>
 
 <section class="band navy"><div class="wrap">
@@ -242,14 +242,14 @@ workshops = f"""
 <li><b>Jeden Tag ein Video</b><span>10 bis 20 Minuten, mit Szenen aus dem Führungsalltag.</span></li>
 <li><b>Arbeitsbuch</b><span>Du schreibst für dich. Was du über dein Team notierst, bleibt bei dir.</span></li>
 <li><b>Teamaufgabe</b><span>Eine kleine Aufgabe, die in deinem normalen Arbeitstag passiert.</span></li>
-<li><b>Danach</b><span>Einen Monat ALMA Business kostenlos, damit du das Gelernte vor echten Gesprächen anwendest. Ab „Bevor es knallt“.</span></li>
+<li><b>Danach</b><span>Einen Monat ALMA Business kostenfrei, damit du das Gelernte vor echten Gesprächen anwendest. Ab „Bevor es knallt“.</span></li>
 </ol>
 </div></section>
 
 <section class="band navy"><div class="wrap split">
 <div>
 <h2>Für mehrere Führungskräfte</h2>
-<p>Nach dem Workshop nutzt du einen Monat ALMA Business kostenlos. Wenn du willst, dass deine Kolleginnen und Kollegen das auch bekommen, leite die <a href="../empfehlung/index.html" style="color:var(--gold)">Empfehlung an HR</a> weiter.</p><p>Bis zu vier Plätze buchst du einfach einzeln, mit Rechnung auf dein Unternehmen. Ab fünf Führungskräften lohnt sich ALMA Business Plus: alle drei Workshops sind dort enthalten, dazu ALMA für das ganze Jahr.</p>
+<p>Nach dem Workshop nutzt du einen Monat ALMA Business kostenfrei. Wenn du willst, dass deine Kolleginnen und Kollegen das auch bekommen, leite die <a href="../empfehlung/index.html" style="color:var(--gold)">Empfehlung an HR</a> weiter.</p><p>Bis zu vier Plätze buchst du einfach einzeln, mit Rechnung auf dein Unternehmen. Ab fünf Führungskräften lohnt sich ALMA Business Plus: alle drei Workshops sind dort enthalten, dazu ALMA für das ganze Jahr.</p>
 </div>
 <div class="btns"><a class="btn" href="../business/index.html#preise" data-ev="ws-zu-business">ALMA Business Plus ansehen</a><a class="btn ghost" href="{CAL}" data-ev="gespraech-workshops">Gespräch buchen</a></div>
 </div></section>
@@ -265,7 +265,7 @@ workshops = f"""
 
 <section class="band sand"><div class="wrap narrow">
 <h2>Noch unsicher, ob ein Workshop passt?</h2>
-<p class="lead">Komm zur kostenlosen Live-Session. 30 Minuten, eine Situation aus dem Alltag, und du merkst, ob dir die Art zu arbeiten liegt.</p>
+<p class="lead">Komm zur kostenfreien Live-Session. 30 Minuten, eine Situation aus dem Alltag, und du merkst, ob dir die Art zu arbeiten liegt.</p>
 <div class="btns" style="margin-top:1.5rem"><a class="btn" href="{LIVE}" data-ev="ws-live">Zur Live-Session</a></div>
 </div></section>
 """
@@ -361,7 +361,7 @@ business = f"""
 <div class="tool-txt">
 <h3>Meeting-Druck-Check</h3>
 <p>Vor einem schwierigen Termin zeigt der Check in wenigen Minuten, wo der Druck sitzt: beim Ziel, bei der Botschaft, beim Gegenüber oder bei dem, was man selbst vertreten muss. Danach weiß man, was man vorher noch klären sollte.</p>
-<a class="btn" href="../check/index.html" data-ev="business-check">Kurze Version kostenlos testen</a>
+<a class="btn" href="../check/index.html" data-ev="business-check">Kurze Version kostenfrei testen</a>
 </div>
 <div class="druck">
 <p class="small">Beispiel einer Auswertung</p>
@@ -414,7 +414,7 @@ business = f"""
 <div>
 <h2>Datenschutz-Paket zum Weitergeben</h2>
 <p class="lead">AVV, Hosting, Löschfristen und eine Seite für den Betriebsrat, als PDF.</p>
-<p class="small" style="margin-top:1rem">Oder erst sehen, wo euer Führungsteam steht: mit dem kostenlosen <a href="../fuehrungs-check/index.html">Führungs-Check</a>.</p>
+<p class="small" style="margin-top:1rem">Oder erst sehen, wo euer Führungsteam steht: mit dem kostenfreien <a href="../fuehrungs-check/index.html">Führungs-Check</a>.</p>
 </div>
 <form class="f" data-form="datenschutz-paket" data-ev="form-datenschutz">
 <div class="row"><label>Name<input name="name" autocomplete="name" required></label><label>Unternehmen<input name="firma" autocomplete="organization" required></label></div>
@@ -435,10 +435,10 @@ business = f"""
 {APP_HINT}
 """
 
-# ---------------------------------------------------------------- Kostenlos
-kostenlos = f"""
+# ---------------------------------------------------------------- Kostenfrei
+kostenfrei = f"""
 <section class="hero"><div class="wrap narrow">
-<h1>Kostenlos, <em>und trotzdem nützlich.</em></h1>
+<h1>Einblicke, <em>die im Alltag wirken.</em></h1>
 <p>Hier findest du alles, was du ohne Kauf nutzen kannst. Such dir aus, was zu deiner Situation passt.</p>
 </div></section>
 <section class="band sand"><div class="wrap">
@@ -495,7 +495,7 @@ window.CHECK={{
 fcheck = f"""
 <section class="hero"><div class="wrap narrow">
 <h1>Wo steht euer Führungsteam <em>gerade wirklich?</em></h1>
-<p>Der Führungs-Check ist eine kurze anonyme Umfrage unter euren Führungskräften. Zehn Fragen, fünf Minuten pro Person. Du bekommst eine Auswertung, und wir sprechen 30 Minuten darüber. Kostenlos.</p>
+<p>Der Führungs-Check ist eine kurze anonyme Umfrage unter euren Führungskräften. Zehn Fragen, fünf Minuten pro Person. Du bekommst eine Auswertung, und wir sprechen 30 Minuten darüber. Kostenfrei.</p>
 </div></section>
 <section class="band sand"><div class="wrap">
 <ol class="steps">
@@ -556,8 +556,8 @@ impressum = """
 write("index", frame("index", "Logic | Soul · Führung, irgendwie logisch", "Online-Workshops und ALMA Business für Führungskräfte und Unternehmen.", start, 0))
 write("workshops", frame("workshops", "Workshops für Führungskräfte · Logic | Soul", "Drei Online-Workshops für Führungskräfte: Was dein Team wirklich hört, Bevor es knallt, Zwischen den Stühlen.", workshops))
 write("business", frame("business", "ALMA Business für Unternehmen · Logic | Soul", "Ein geschützter Ort für Führungskräfte, mit anonymem Quartalsbericht für HR. Mit Pilot zum Start.", business))
-write("kostenlos", frame("kostenlos", "Kostenlos starten · Logic | Soul", "Meeting-Druck-Check, Live-Session, PDF, Führungs-Check für HR und Newsletter.", kostenlos))
+write("einblicke", frame("einblicke", "Einblicke · Logic | Soul", "Meeting-Druck-Check, Live-Session, PDF, Führungs-Check für HR und Newsletter.", kostenfrei))
 write("check", frame("check", "Meeting-Druck-Check · Logic | Soul", "Acht Fragen zu deinem nächsten schwierigen Termin.", check))
-write("fuehrungs-check", frame("fuehrungs-check", "Führungs-Check für HR · Logic | Soul", "Kostenlose anonyme Umfrage unter euren Führungskräften mit Auswertung.", fcheck))
+write("fuehrungs-check", frame("fuehrungs-check", "Führungs-Check für HR · Logic | Soul", "Kostenfreie anonyme Umfrage unter euren Führungskräften mit Auswertung.", fcheck))
 write("empfehlung", frame("empfehlung", "Empfehlung an HR · Logic | Soul", "Vorlage, um ALMA Business im eigenen Unternehmen vorzuschlagen.", empfehlung))
 write("impressum", frame("impressum", "Impressum · Logic | Soul", "Impressum Logic | Soul", impressum))
