@@ -177,3 +177,7 @@ footer .logo{color:#fff}
 .meter i{flex:1;height:10px;background:var(--sand)}
 .meter i.on{background:var(--gold)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.note .foot a.go{color:var(--goldd);font-weight:500;font-size:.95rem;text-decoration:none}
+.note .foot a.go:hover{text-decoration:underline}
+.hero h2+.pinwrap{margin-top:1.5rem}
+#board-start{min-height:400px}@media(max-width:520px){#board-start{min-height:460px}}

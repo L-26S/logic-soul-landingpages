@@ -98,7 +98,7 @@
       f.style.setProperty('--dx', rnd(-24, 24).toFixed(0) + 'px');
       f.style.setProperty('--dy', rnd(-8, 8).toFixed(0) + 'px');
       const said = B.strike ? `<s>„${esc(n[0])}“</s>` : esc(n[0]);
-      f.innerHTML = `<p class="k">${esc(B.k1)}</p><p class="said">${said}</p><p class="k k2">${esc(B.k2)}</p><p class="heard">${B.strike ? '„' + esc(n[1]) + '“' : esc(n[1])}</p><p class="foot">${esc(n[2])}</p>`;
+      f.innerHTML = `<p class="k">${esc(B.k1)}</p><p class="said">${said}</p><p class="k k2">${esc(B.k2)}</p><p class="heard">${B.strike ? '„' + esc(n[1]) + '“' : esc(n[1])}</p>${n[4] ? `<p class="foot"><a class="go" href="${esc(n[2])}" data-ev="zettel-${key}-${i}">${esc(n[4])}</a></p>` : `<p class="foot">${esc(n[2])}</p>`}`;
       [...bd.children].forEach(o => { o.classList.add('old'); o.classList.remove('new'); });
       bd.appendChild(f);
       while (bd.children.length > 3) bd.firstChild.remove();

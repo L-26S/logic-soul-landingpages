@@ -82,34 +82,7 @@ def write(page, html):
 
 # Strichfiguren im Workshop-Stil: Creme-Linien auf Navy, Führungskraft mit goldenem Halstuch
 BOARDS = {
- "start": {
-  "k1": "Du sagst:",
-  "k2": "Was ankommen kann:",
-  "strike": True,
-  "pick": "Wähl einen Satz:",
-  "notes": [
-   [
-    "Meine Tür steht immer offen.",
-    "Wenn du was willst, musst du kommen. Und wenn du kommst, störst du.",
-    "aus „Was dein Team wirklich hört“"
-   ],
-   [
-    "Gut gemacht.",
-    "Du hast nicht gesehen, was ich eigentlich gemacht habe.",
-    "aus „Was dein Team wirklich hört“"
-   ],
-   [
-    "Ist doch nichts passiert.",
-    "Der Ärger geht nicht weg. Er wird nur leiser.",
-    "aus „Bevor es knallt“"
-   ],
-   [
-    "Das kommt von oben, da kann ich nichts machen.",
-    "Für uns setzt sich hier keiner ein.",
-    "aus „Zwischen den Stühlen“"
-   ]
-  ]
- },
+ "start": {"k1": "Du stehst gerade da:", "k2": "Was zu dir passt:", "strike": False, "pick": "Wähl aus, was auf dich zutrifft:", "notes": [["Ich führe ein Team und will merken, wie das, was ich sage, wirklich ankommt.", "Die Workshops. Zehn Tage online, mit kurzen Videos, Arbeitsbuch und einer kleinen Aufgabe für deinen Alltag.", "workshops/index.html", "Ich führe ein Team", "Workshops ansehen →"], ["Ich verantworte mehrere Führungskräfte und will, dass sie vor schwierigen Gesprächen nicht allein sind.", "ALMA Business. Ein geschützter Ort zum Vorbereiten, Üben und Nachdenken, mit anonymem Quartalsbericht für HR.", "business/index.html", "Ich verantworte Führungskräfte", "ALMA Business ansehen →"], ["Ich will Begleitung im Alltag und Workshops für mein ganzes Führungsteam, in einem.", "ALMA Business+. Alles aus ALMA Business, dazu alle drei Workshops für jede Führungskraft.", "business/index.html#pakete", "Ich will beides in einem", "ALMA Business+ ansehen →"]]},
  "ws": {
   "k1": "Du sagst:",
   "k2": "Was daraus werden kann:",
@@ -194,19 +167,10 @@ start = f"""
 <div>
 <h1>Alle erwarten Klarheit von dir. Aber je höher deine Position, desto weniger darfst du selbst zweifeln. <em>Bis jetzt.</em></h1>
 <p>Für die einzelne Führungskraft im Druckmoment: mit Online-Workshops. Für die Geschäftsführung, die sehen will, wo Unterstützung wirklich ankommt: mit ALMA Business.</p>
-<div class="btns"><a class="btn" href="check/index.html" data-ev="start-check">Meeting-Druck-Check starten</a><a class="btn ghost" href="#wege">Was passt zu mir?</a></div>
+<div class="btns"><a class="btn" href="check/index.html" data-ev="start-check">Meeting-Druck-Check starten</a></div>
 </div>
+<h2 style="margin:3.5rem 0 0;color:#fff">Wo stehst du gerade?</h2>
 {board("start")}
-</div></section>
-
-<section class="band sand" id="wege"><div class="wrap">
-<h2>Wo stehst du gerade?</h2>
-<p class="lead narrow">Je nachdem, ob du für dich lernen willst oder ein ganzes Führungsteam begleitest. Du kannst auch mit einem kostenlosen Einstieg anfangen.</p>
-<div class="paths">
-<a class="path" href="workshops/index.html" data-ev="weg-workshops"><span class="who">Du führst ein Team und willst etwas verändern</span><h3>Workshops</h3><p>Zehn Tage online, mit kurzen Videos, Arbeitsbuch und einer kleinen Aufgabe für deinen Alltag. Drei Themen, ab 490 €.</p><span class="go">Workshops ansehen →</span></a>
-<a class="path" href="business/index.html" data-ev="weg-business"><span class="who">Du verantwortest mehrere Führungskräfte</span><h3>ALMA Business</h3><p>Ein geschützter Ort, an dem sich deine Führungskräfte vor schwierigen Gesprächen vorbereiten, üben und nachdenken. Mit anonymem Quartalsbericht für HR.</p><span class="go">ALMA Business ansehen →</span></a>
-<a class="path" href="business/index.html#pakete" data-ev="weg-plus"><span class="who">Du willst Begleitung und Workshops in einem</span><h3>ALMA Business+</h3><p>Alles aus ALMA Business, dazu alle drei Workshops für jede Führungskraft. Ab dem zweiten Quartal 2027.</p><span class="go">Business+ ansehen →</span></a>
-</div>
 </div></section>
 
 <section class="band"><div class="wrap">
