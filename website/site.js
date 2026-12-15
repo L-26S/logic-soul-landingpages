@@ -118,3 +118,51 @@
     pin(2, false); pin(1, false); pin(0, false);
   });
 }
+{
+  // Werkzeug-Reiter
+  const tabs = [...document.querySelectorAll('.tabs [role=tab]')];
+  const sel = (t, focus) => { tabs.forEach(o => { const on = o === t; o.setAttribute('aria-selected', on); o.tabIndex = on ? 0 : -1; document.getElementById(o.getAttribute('aria-controls')).hidden = !on; }); if (focus) t.focus(); };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => sel(t));
+    t.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); sel(tabs[(i + d + tabs.length) % tabs.length], true); } });
+  });
+
+  // Systembrett: Figuren ziehen
+  const brett = document.getElementById('brett');
+  if (brett) {
+    const start = [['Du', 50, 62, 'du', 0], ['Tom', 22, 30, '', 140], ['Aylin', 78, 28, '', 220], ['Miriam', 80, 74, '', 300], ['Chefin', 20, 78, '', 60], ['Thema', 50, 22, 'thema', 0]];
+    const place = () => {
+      brett.innerHTML = '';
+      start.forEach(([n, x, y, c, r]) => {
+        const f = document.createElement('div');
+        f.className = 'fig ' + c; f.textContent = n; f.style.left = x + '%'; f.style.top = y + '%';
+        const d = document.createElement('i'); d.className = 'dir'; d.style.transform = `rotate(${r}deg)`; f.appendChild(d);
+        f.tabIndex = 0; f.setAttribute('role', 'button'); f.setAttribute('aria-label', n + ', mit Pfeiltasten verschieben');
+        f.addEventListener('pointerdown', e => {
+          brett.appendChild(f); f.setPointerCapture(e.pointerId);
+          const mv = ev => { const b = brett.getBoundingClientRect(); f.style.left = Math.min(95, Math.max(5, (ev.clientX - b.left) / b.width * 100)) + '%'; f.style.top = Math.min(90, Math.max(10, (ev.clientY - b.top) / b.height * 100)) + '%'; };
+          const up = () => { f.removeEventListener('pointermove', mv); f.removeEventListener('pointerup', up); };
+          f.addEventListener('pointermove', mv); f.addEventListener('pointerup', up);
+        });
+        f.addEventListener('keydown', e => {
+          const d = { ArrowLeft: [-3, 0], ArrowRight: [3, 0], ArrowUp: [0, -4], ArrowDown: [0, 4] }[e.key]; if (!d) return; e.preventDefault();
+          f.style.left = Math.min(95, Math.max(5, parseFloat(f.style.left) + d[0])) + '%'; f.style.top = Math.min(90, Math.max(10, parseFloat(f.style.top) + d[1])) + '%';
+        });
+        brett.appendChild(f);
+      });
+    };
+    place();
+    document.getElementById('brett-reset').addEventListener('click', place);
+  }
+
+  // Konfliktkompass
+  const k = document.getElementById('kompass');
+  if (k) {
+    const deg = { 'k-n': 0, 'k-o': 90, 'k-s': 180, 'k-w': 270 };
+    k.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      k.querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', o === b));
+      document.getElementById('nadel').style.transform = `rotate(${deg[b.className]}deg)`;
+      document.getElementById('kompass-q').textContent = b.dataset.q;
+    }));
+  }
+}

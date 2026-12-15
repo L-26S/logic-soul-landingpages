@@ -293,7 +293,22 @@ business = f"""
 
 <section class="band navy"><div class="wrap">
 <p class="quote">„Coaching braucht einen Termin. Der Druckmoment nicht.“</p>
-<p style="margin-top:1.5rem;max-width:40em">ALMA ist kein Ersatz für Coaching oder Workshops, und kein Vergleich mit ChatGPT oder Copilot. ALMA gibt keine fertigen Antworten. ALMA ist die Begleitung dazwischen, für jede Führungskraft, nicht nur für die oberste Ebene.</p>
+</div></section>
+
+<section class="band navy" style="padding-top:0"><div class="wrap split" style="align-items:start">
+<div>
+<h2>Warum ALMA dir <em>keine Antworten vorgibt</em></h2>
+<p>ALMA arbeitet streng systemisch. Anders als ChatGPT oder Copilot sagt ALMA dir nicht, was du tun sollst. Wir sind überzeugt: Worauf du selbst kommst, das wendest du auch an. Vorgegebene Antworten gehen im Druckmoment schnell verloren.</p>
+<p>Systemische Arbeit hilft dir, deinen eigenen Weg zu finden. ALMA begleitet dich dabei, mit Fragen, mit Perspektiven und mit dem Blick auf alle, die zur Situation gehören.</p>
+<p>ALMA ist kein Ersatz für Coaching oder Workshops. ALMA ist die Begleitung dazwischen.</p>
+</div>
+<div class="vs">
+<div class="vs-h"><span>Allgemeine KI</span><span>ALMA</span></div>
+<div class="vs-r"><span>gibt dir eine fertige Antwort</span><span>stellt die Frage, die dich weiterbringt</span></div>
+<div class="vs-r"><span>schreibt dir den Text für das Gespräch</span><span>lässt dich üben, bis der Satz zu dir passt</span></div>
+<div class="vs-r"><span>sieht nur dein Problem</span><span>sieht alle, die dazugehören, und dich mittendrin</span></div>
+<div class="vs-r"><span>weiß es besser</span><span>traut dir zu, es selbst herauszufinden</span></div>
+</div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -306,7 +321,57 @@ business = f"""
 <div class="card"><h3>Teamdynamik</h3><p>Erkennen, was zwischen Menschen im Team passiert, und wo die Führungskraft selbst steht.</p></div>
 <div class="card"><h3>Entwicklung</h3><p>Der eigene Weg als Führungskraft, mit Reflexionscheck und einem Impuls pro Quartal.</p></div>
 </div>
-<p class="lead" style="margin-top:2rem">Dazu drei Werkzeuge: Meeting-Druck-Check, Konfliktkompass und Systembrett. Und für HR die Lizenzverwaltung und einen anonymen Quartalsbericht ab fünf Personen, mit Empfehlungen, welcher Workshop gerade hilft.</p>
+</div></section>
+
+<section class="band sand" id="werkzeuge"><div class="wrap">
+<h2>Drei Werkzeuge, <em>zum Ausprobieren</em></h2>
+<p class="lead narrow">Dazu kommt für HR die Lizenzverwaltung und ein anonymer Quartalsbericht ab fünf Personen, mit Empfehlungen, welcher Workshop gerade hilft.</p>
+<div class="tabs" role="tablist" aria-label="Werkzeuge">
+<button role="tab" aria-selected="true" aria-controls="t-brett" id="tab-brett">Systembrett</button>
+<button role="tab" aria-selected="false" aria-controls="t-kompass" id="tab-kompass" tabindex="-1">Konfliktkompass</button>
+<button role="tab" aria-selected="false" aria-controls="t-druck" id="tab-druck" tabindex="-1">Meeting-Druck-Check</button>
+</div>
+
+<div class="tool" role="tabpanel" id="t-brett" aria-labelledby="tab-brett">
+<div class="tool-txt">
+<h3>Systembrett</h3>
+<p>Stell auf, wer zu der Situation gehört. Nähe, Abstand und Blickrichtung zeigen, was zwischen euch steht, und wo du selbst stehst. Was beim Grübeln im Kreis läuft, siehst du hier von außen.</p>
+<p class="small">Probier es aus: Zieh die Figuren an ihren Platz.</p>
+<button type="button" class="btn ghost" id="brett-reset">Neu aufstellen</button>
+</div>
+<div class="brett" id="brett" aria-label="Systembrett zum Ausprobieren"></div>
+</div>
+
+<div class="tool" role="tabpanel" id="t-kompass" aria-labelledby="tab-kompass" hidden>
+<div class="tool-txt">
+<h3>Konfliktkompass</h3>
+<p>Ein Konflikt hat mehr als eine Richtung. Der Kompass hilft, erst zu sortieren, worum es eigentlich geht, bevor man reagiert. Wähl eine Richtung.</p>
+<p class="kompass-q" id="kompass-q" aria-live="polite">Worum geht es in eurem Konflikt zuerst?</p>
+</div>
+<div class="kompass" id="kompass">
+<button type="button" class="k-n" data-q="Worum geht es in der Sache wirklich, wenn du alle Gefühle für einen Moment weglässt?">Sache</button>
+<button type="button" class="k-o" data-q="Was ist zwischen euch passiert, bevor es um diese Sache ging?">Beziehung</button>
+<button type="button" class="k-s" data-q="Welche Rolle hast du in diesem Konflikt, und welche wird dir gerade zugeschrieben?">Rolle</button>
+<button type="button" class="k-w" data-q="Was gibt der Rahmen vor: Abläufe, Ziele, Druck von oben? Was davon kann keiner der Beteiligten ändern?">Rahmen</button>
+<div class="k-mid" aria-hidden="true"><i id="nadel"></i></div>
+</div>
+</div>
+
+<div class="tool" role="tabpanel" id="t-druck" aria-labelledby="tab-druck" hidden>
+<div class="tool-txt">
+<h3>Meeting-Druck-Check</h3>
+<p>Vor einem schwierigen Termin zeigt der Check in wenigen Minuten, wo der Druck sitzt: beim Ziel, bei der Botschaft, beim Gegenüber oder bei dem, was man selbst vertreten muss. Danach weiß man, was man vorher noch klären sollte.</p>
+<a class="btn" href="../check/index.html" data-ev="business-check">Kurze Version kostenlos testen</a>
+</div>
+<div class="druck">
+<p class="small">Beispiel einer Auswertung</p>
+<div class="druck-r"><span>Ziel</span><b style="width:25%"></b></div>
+<div class="druck-r"><span>Botschaft</span><b style="width:45%"></b></div>
+<div class="druck-r"><span>Gegenüber</span><b style="width:80%"></b></div>
+<div class="druck-r"><span>Druck von oben</span><b style="width:90%"></b></div>
+<p style="margin-top:1rem">Vorher klären: Was ist entschieden, und wo stehst du selbst?</p>
+</div>
+</div>
 </div></section>
 
 <section class="band sand" id="pakete"><div class="wrap">
