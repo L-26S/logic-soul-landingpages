@@ -87,15 +87,20 @@
 <div class="tool" role="tabpanel" id="t-kompass" aria-labelledby="tab-kompass" hidden>
 <div class="tool-txt">
 <h3>Konfliktkompass</h3>
-<p>Ein Konflikt hat mehr als eine Richtung. Der Kompass hilft, erst zu sortieren, worum es eigentlich geht, bevor man reagiert. Wähl eine Richtung.</p>
-<p class="kompass-q" id="kompass-q" aria-live="polite">Worum geht es in eurem Konflikt zuerst?</p>
+<p>Ein Konflikt sieht von außen aus wie ein Streit über eine Sache. Dahinter steckt aber nicht immer nur die Sache, sondern auch das Miteinander, die Rollen oder der Rahmen.</p>
+<p>Der Kompass sortiert erst, worum es eigentlich geht. Dann wird klar, welches Gespräch du führen musst.</p>
+<p class="small">Probier es aus: Was steckt hinter Toms Satz?</p>
 </div>
-<div class="kompass" id="kompass">
-<button type="button" class="k-n" data-q="Worum geht es in der Sache wirklich, wenn du alle Gefühle für einen Moment weglässt?">Sache</button>
-<button type="button" class="k-o" data-q="Was ist zwischen euch passiert, bevor es um diese Sache ging?">Beziehung</button>
-<button type="button" class="k-s" data-q="Welche Rolle hast du in diesem Konflikt, und welche wird dir gerade zugeschrieben?">Rolle</button>
-<button type="button" class="k-w" data-q="Was gibt der Rahmen vor: Abläufe, Ziele, Druck von oben? Was davon kann keiner der Beteiligten ändern?">Rahmen</button>
-<div class="k-mid" aria-hidden="true"><i id="nadel"></i></div>
+<div class="kk" id="kompass">
+<div class="kk-said"><span class="kk-who">Tom, im Teammeeting:</span>„Immer bleibt die Arbeit an mir hängen.“</div>
+<p class="kk-ask">Worum geht es hier eigentlich?</p>
+<div class="kk-opts">
+<button type="button" aria-pressed="false" data-a="Die Arbeit ist wirklich ungleich verteilt." data-q="Wer hat die Aufgaben verteilt, und kennt das Team die Regel dahinter?" data-g="Dann hilft ein klares Gespräch über Aufgaben, nicht über Gefühle."><b>Die Aufgabe</b><span>Sache</span></button>
+<button type="button" aria-pressed="false" data-a="Tom fühlt sich von den anderen nicht gesehen." data-q="Was ist zwischen Tom und den anderen passiert, bevor es um die Arbeit ging?" data-g="Dann löst eine neue Aufgabenliste nichts. Erst muss das Miteinander auf den Tisch."><b>Das Miteinander</b><span>Beziehung</span></button>
+<button type="button" aria-pressed="false" data-a="Tom erwartet, dass du als Führungskraft eingreifst." data-q="Welche Rolle schreibt Tom dir gerade zu, und willst du sie annehmen?" data-g="Dann geht es um deine Rolle, und das Gespräch führst du zuerst mit Tom allein."><b>Die Rollen</b><span>Rolle</span></button>
+<button type="button" aria-pressed="false" data-a="Das Team ist seit Monaten unterbesetzt." data-q="Was davon kann im Team niemand ändern, und wer muss es trotzdem wissen?" data-g="Dann ist niemand im Team schuld. Das Gespräch gehört nach oben."><b>Der Rahmen</b><span>Rahmen</span></button>
+</div>
+<div class="kk-out" id="kompass-q" aria-live="polite"><p class="kk-hint">Wähl eine Antwort. Es gibt kein Richtig oder Falsch.</p></div>
 </div>
 </div>
 

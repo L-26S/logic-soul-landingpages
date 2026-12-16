@@ -287,5 +287,26 @@ footer{background:var(--grain),#08121e}
 .facts dt{font-weight:500}
 .facts dd{color:var(--mid);font-size:.98rem}
 @media(max-width:520px){.facts>div{grid-template-columns:1fr;gap:.2rem}}
-.sig{width:220px;height:auto;margin-top:1.5rem}
+.sig{width:150px;height:auto;margin-top:1.25rem}
 .hint-band{padding:clamp(2.5rem,6vw,4rem) 0 0}
+
+/* Konfliktkompass: ein Satz, vier Ebenen */
+.kk{background:var(--sand);padding:clamp(1.25rem,3vw,2rem)}
+.kk-said{background:var(--cream);border-left:3px solid var(--gold);padding:1rem 1.25rem;font:400 1.3rem/1.4 'Playfair Display',serif;box-shadow:0 6px 18px rgba(13,27,42,.08)}
+.kk-who{display:block;font:300 .85rem 'DM Sans',sans-serif;color:var(--dim);margin-bottom:.2rem}
+.kk-ask{font-weight:500;margin:1.25rem 0 .6rem}
+.kk-opts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.kk-opts button{font:inherit;text-align:left;background:#fff;border:1px solid var(--line);padding:.7rem .9rem;min-height:56px;cursor:pointer;color:var(--navy);display:flex;flex-direction:column;transition:border-color .2s}
+.kk-opts button:hover{border-color:var(--gold)}
+.kk-opts button b{font-weight:500}
+.kk-opts button span{font-size:.8rem;color:var(--dim)}
+.kk-opts button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.kk-opts button[aria-pressed=true] span{color:var(--gold)}
+.kk-out{margin-top:1rem;min-height:9.5rem;background:#fff;padding:1rem 1.25rem}
+.kk-out p{margin:0}
+.kk-hint{color:var(--dim);font-size:.92rem}
+.kk-a{font-size:.92rem;color:var(--mid)}
+.kk-q{font:italic 400 1.15rem/1.45 'Playfair Display',serif;color:var(--goldd);margin-top:.5rem!important}
+.kk-q span{display:block;font:300 .8rem 'DM Sans',sans-serif;color:var(--dim);font-style:normal}
+.kk-g{font-size:.92rem;margin-top:.6rem!important;color:var(--navy)}
+@media(max-width:420px){.kk-opts{grid-template-columns:1fr}}

@@ -155,14 +155,13 @@
     document.getElementById('brett-reset').addEventListener('click', place);
   }
 
-  // Konfliktkompass
+  // Konfliktkompass: ein Satz, vier mögliche Ebenen
   const k = document.getElementById('kompass');
   if (k) {
-    const deg = { 'k-n': 0, 'k-o': 90, 'k-s': 180, 'k-w': 270 };
-    k.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
-      k.querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', o === b));
-      document.getElementById('nadel').style.transform = `rotate(${deg[b.className]}deg)`;
-      document.getElementById('kompass-q').textContent = b.dataset.q;
+    const out = document.getElementById('kompass-q');
+    k.querySelectorAll('.kk-opts button').forEach(b => b.addEventListener('click', () => {
+      k.querySelectorAll('.kk-opts button').forEach(o => o.setAttribute('aria-pressed', o === b));
+      out.innerHTML = `<p class="kk-a">Wenn gilt: ${b.dataset.a}</p><p class="kk-q"><span>ALMA fragt dich:</span>„${b.dataset.q}“</p><p class="kk-g">${b.dataset.g}</p>`;
     }));
   }
 }
