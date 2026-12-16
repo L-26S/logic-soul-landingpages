@@ -380,7 +380,7 @@ BIZ_FAQ = faq([
     ("Sieht HR, was einzelne Führungskräfte eingeben?", "Nein. HR sieht nur einen anonymen Bericht, und nur, wenn mindestens fünf Personen ALMA nutzen."),
     ("Wo werden die Daten verarbeitet?", "Die Daten liegen verschlüsselt in Frankfurt, die KI läuft in der EU. Jedes Unternehmen bekommt einen Vertrag zur Auftragsverarbeitung."),
     ("Braucht ihr für den Bericht die Zustimmung des Betriebsrats?", "Nicht pauschal. Je nach Betriebsvereinbarung kann es sinnvoll oder nötig sein, ihn zu informieren. Klärt das am besten früh, das Datenschutz-Paket hilft dabei."),
-    ("Was bringt ALMA für Seminare, die wir schon gebucht haben?", "Daran arbeiten wir gerade, geplant ist der Start im zweiten Quartal 2027. HR soll dann die Unterlagen eines Seminars oder Workshops hochladen können, egal von welchem Anbieter. Die Führungskraft beantwortet drei bis fünf Fragen dazu, und ALMA bindet die Inhalte zwei bis drei Monate lang im Alltag mit ein, damit das Gelernte angewendet wird."),
+    ("Was bringt ALMA für Seminare, die wir schon gebucht haben?", "Daran arbeiten wir gerade, geplant ist der Start im zweiten Quartal 2027. HR soll dann die Unterlagen eines Seminars oder Workshops hochladen können, nach Absprache mit dem jeweiligen Seminaranbieter. Die Führungskraft beantwortet drei bis fünf Fragen dazu, und ALMA bindet die Inhalte zwei bis drei Monate lang im Alltag mit ein, damit das Gelernte angewendet wird."),
     ("Eignet sich ALMA auch für neue Führungskräfte?", "Gerade für sie. ALMA ist da, wenn die ersten schwierigen Gespräche anstehen und noch niemand da ist, mit dem man vorher reden kann."),
     ("Für welche Unternehmen passt ALMA Business?", "Für Unternehmen mit etwa 50 bis 500 Mitarbeitenden und mindestens fünf Führungskräften, besonders bei neuen Führungskräften, Wachstum oder Umstrukturierung."),
     ("Was kostet ALMA Business?", "ALMA Business kostet 1.190 € pro Lizenz und Jahr, ab 20 Lizenzen 990 €. ALMA Business+ mit allen drei Workshops kostet 1.890 € pro Lizenz und Jahr. Dazu kommt eine einmalige Einrichtung von 990 €. Alle Preise zzgl. USt. Ein Firmentest kostet 99 € pro Lizenz und Monat und wird voll angerechnet."),
@@ -443,11 +443,11 @@ business = f"""
 <p class="lead">Nach einem Seminar ist der Kopf voll. Drei Wochen später ist der Alltag voller. Daran arbeiten wir gerade: ALMA soll dafür sorgen, dass das Gelernte dort ankommt, wo es gebraucht wird, im nächsten schwierigen Gespräch.</p>
 </div>
 <ol class="steps">
-<li><b>HR lädt die Unterlagen hoch</b><span>Aus jedem Seminar oder Workshop, den eure Führungskräfte besucht haben, egal bei wem.</span></li>
+<li><b>HR lädt die Unterlagen hoch</b><span>Aus Seminaren oder Workshops, die eure Führungskräfte besucht haben, nach Absprache mit dem Seminaranbieter.</span></li>
 <li><b>Drei bis fünf Fragen an die Führungskraft</b><span>Was hat sie mitgenommen, was will sie ausprobieren, wo hakt es noch?</span></li>
 <li><b>ALMA bindet es zwei bis drei Monate ein</b><span>Ganz nebenbei, wenn es passt: beim Vorbereiten, beim Üben, beim Nachdenken. So soll aus Wissen Anwendung werden.</span></li>
 </ol>
-<p class="small" style="margin-top:1.5rem">Geplant ist: Die Workshops von Logic | Soul sind direkt angebunden, alle anderen Seminare kommen über den Upload dazu. Ihr wollt beim Start dabei sein? Sprecht es im Erstgespräch an.</p>
+<p class="small" style="margin-top:1.5rem">Die Workshops von Yana Thomée sind schon heute Bestandteil von ALMA Business+. Seminarinhalte anderer Anbieter können ab dem zweiten Quartal 2027 nach Absprache mit dem jeweiligen Seminaranbieter in ALMA Business hochgeladen werden.</p>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -818,7 +818,7 @@ for page, title, desc, body, depth, ld in PAGES:
 ## ALMA Business
 - [ALMA Business]({SITE}/business/): KI-Begleitung für Führungskräfte. Zeigt erst das ganze Bild einer Situation (Rollen, Erwartungen, Absprachen, Kapazität), dann Vorbereiten, Üben mit Nachbesprechung, Sparring, Nachbereiten, Teamdynamik, Entwicklung.
 - Besonderheiten: digitales Systembrett, das ALMA mitliest (Nähe, Abstand, Blickrichtung); Konfliktkompass trennt Beobachtetes von Vermutetem; ALMA gibt keine fertigen Antworten vor und bewertet nie Personen; anonymer Quartalsbericht für HR erst ab 5 Personen; Daten verschlüsselt in Frankfurt, KI in der EU, AVV.
-- Geplant ab voraussichtlich Q2 2027, Seminartransfer: HR lädt Unterlagen beliebiger Seminare oder Workshops hoch, die Führungskraft beantwortet 3 bis 5 Fragen, ALMA bindet die Inhalte 2 bis 3 Monate im Alltag mit ein.
+- Geplant ab voraussichtlich Q2 2027, Seminartransfer: HR lädt Unterlagen anderer Seminaranbieter (nach Absprache mit ihnen) hoch, die Führungskraft beantwortet 3 bis 5 Fragen, ALMA bindet die Inhalte 2 bis 3 Monate im Alltag mit ein.
 - Preise (zzgl. USt.): ALMA Business 1.190 € pro Lizenz und Jahr (ab 20 Lizenzen 990 €), ALMA Business+ mit allen drei Workshops 1.890 €, Einrichtung einmalig 990 €, Firmentest 99 € pro Lizenz und Monat ab 5 Lizenzen.
 
 ## Online-Workshops
