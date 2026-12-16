@@ -161,7 +161,7 @@
     const out = document.getElementById('kompass-q');
     k.querySelectorAll('.kk-opts button').forEach(b => b.addEventListener('click', () => {
       k.querySelectorAll('.kk-opts button').forEach(o => o.setAttribute('aria-pressed', o === b));
-      out.innerHTML = `<p class="kk-a">Wenn gilt: ${b.dataset.a}</p><p class="kk-q"><span>ALMA fragt dich:</span>„${b.dataset.q}“</p><p class="kk-g">${b.dataset.g}</p>`;
+      out.innerHTML = `<p class="kk-a"><b>Beobachtet:</b> Toms Satz. <b>Vermutet:</b> ${b.dataset.a}</p><p class="kk-q"><span>ALMA fragt dich:</span>„${b.dataset.q}“</p><p class="kk-g">${b.dataset.g}</p>`;
     }));
   }
 }
