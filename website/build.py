@@ -217,12 +217,14 @@ start = f"""
 <section class="band"><div class="wrap">
 <h2>Probier es aus, bevor du dich entscheidest</h2>
 <p class="lead narrow">Du musst nichts kaufen, um zu merken, ob dir diese Art zu denken liegt.</p>
-<div class="cards">
-<div class="card hl"><h3>Meeting-Druck-Check</h3><p>Acht Fragen zu deinem nächsten schwierigen Termin. Du siehst, wo der Druck sitzt und was du vorher klären kannst.</p><p class="meta">3 Minuten, ohne Anmeldung</p><a class="btn" href="check/index.html" data-ev="gratis-check">Check starten</a></div>
-<div class="card"><h3>Live-Session</h3><p>Einmal im Monat 30 Minuten zu einer Situation aus dem Führungsalltag, mit Raum für deine Fragen.</p><p class="meta">Nächster Termin: 07.01.2027, 12:30 Uhr</p><a class="btn ghost" href="{LIVE}" data-ev="gratis-live">Platz sichern</a></div>
-<div class="card"><h3>PDF „Drei Sätze“</h3><p>Drei Sätze, die im Team anders ankommen, als sie gemeint sind, und was du stattdessen sagen kannst.</p><p class="meta">Kommt per Mail</p><a class="btn ghost" href="{PDF}" data-ev="gratis-pdf">PDF holen</a></div>
+<div class="feature">
+<div class="feature-main"><p class="meta">3 Minuten, ohne Anmeldung</p><h3>Meeting-Druck-Check</h3><p>Acht Fragen zu deinem nächsten schwierigen Termin. Du siehst, wo der Druck sitzt und was du vorher klären kannst.</p><div class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><a class="btn" href="check/index.html" data-ev="gratis-check">Check starten</a></div>
+<div class="rows">
+<a class="row" href="{LIVE}" data-ev="gratis-live"><span class="row-t">Live-Session</span><span class="row-d">Einmal im Monat 30 Minuten zu einer Situation aus dem Führungsalltag. Nächster Termin: 07.01.2027, 12:30 Uhr.</span><span class="row-go">Platz sichern →</span></a>
+<a class="row" href="{PDF}" data-ev="gratis-pdf"><span class="row-t">PDF „Drei Sätze“</span><span class="row-d">Drei Sätze, die im Team anders ankommen, als sie gemeint sind, und was du stattdessen sagen kannst.</span><span class="row-go">PDF holen →</span></a>
+<a class="row" href="fuehrungs-check/index.html" data-ev="gratis-hr"><span class="row-t">Führungs-Check für HR</span><span class="row-d">Für HR und Geschäftsführung: eine anonyme Umfrage unter euren Führungskräften, mit Auswertung.</span><span class="row-go">Anfragen →</span></a>
 </div>
-<p class="small" style="margin-top:1.5rem">Du arbeitest in HR? Für dich gibt es den <a href="fuehrungs-check/index.html">kostenfreien Führungs-Check</a> für dein Führungsteam.</p>
+</div>
 </div></section>
 
 <section class="band sand"><div class="wrap split">
@@ -232,6 +234,7 @@ start = f"""
 <p>Ich bin Yana Thomée und keine klassische Führungskraft. Ich kenne Führung vor allem von der Seite, auf der sie ankommt.</p>
 <p>Mein Schwerpunkt liegt im Vertrieb. Nebenbei arbeite ich im Service in der Gastronomie, und ich hatte bereits eine eigene Personalberatung. An jeder dieser Stationen fällt eines besonders auf: Wenn Führungskräfte übersehen, was ihre Worte auslösen, steht das Team schnell nicht mehr hinter ihnen.</p>
 <p>Daraus sind die Workshops und ALMA entstanden.</p>
+<img class="sig" src="img/unterschrift-yana.png" alt="Unterschrift Yana" width="150" height="146" loading="lazy">
 </div>
 </div></section>
 
@@ -345,15 +348,18 @@ business = f"""
 </div></section>
 
 <section class="band"><div class="wrap">
+<div class="split-head">
 <h2>Sechs Räume, je nachdem, was gerade gebraucht wird</h2>
-<div class="cards">
-<div class="card"><h3>Vorbereiten</h3><p>ALMA denkt mit und fragt nach, bis klar ist, was das Gespräch eigentlich erreichen soll.</p></div>
-<div class="card"><h3>Üben</h3><p>ALMA spielt das Gegenüber. Danach gibt es eine Nachbesprechung: Was kam wie an?</p></div>
-<div class="card"><h3>Sparring</h3><p>Gedanken ordnen und sich herausfordern lassen, wenn man jemanden zum Denken braucht.</p></div>
-<div class="card"><h3>Nachbereiten</h3><p>Ein ehrlicher Blick zurück, damit das nächste Gespräch leichter wird.</p></div>
-<div class="card"><h3>Teamdynamik</h3><p>Erkennen, was zwischen Menschen im Team passiert, und wo die Führungskraft selbst steht.</p></div>
-<div class="card"><h3>Entwicklung</h3><p>Der eigene Weg als Führungskraft, mit Reflexionscheck und einem Impuls pro Quartal.</p></div>
+<p class="lead">Vor dem Gespräch, mittendrin im Kopf oder danach: Du gehst in den Raum, der zu deinem Moment passt.</p>
 </div>
+<ol class="rooms">
+<li><b>Vorbereiten</b><span>ALMA denkt mit und fragt nach, bis klar ist, was das Gespräch eigentlich erreichen soll.</span></li>
+<li><b>Üben</b><span>ALMA spielt das Gegenüber. Danach gibt es eine Nachbesprechung: Was kam wie an?</span></li>
+<li><b>Sparring</b><span>Gedanken ordnen und sich herausfordern lassen, wenn man jemanden zum Denken braucht.</span></li>
+<li><b>Nachbereiten</b><span>Ein ehrlicher Blick zurück, damit das nächste Gespräch leichter wird.</span></li>
+<li><b>Teamdynamik</b><span>Erkennen, was zwischen Menschen im Team passiert, und wo die Führungskraft selbst steht.</span></li>
+<li><b>Entwicklung</b><span>Der eigene Weg als Führungskraft, mit Reflexionscheck und einem Impuls pro Quartal.</span></li>
+</ol>
 </div></section>
 
 <section class="band sand" id="werkzeuge"><div class="wrap">
@@ -407,14 +413,17 @@ business = f"""
 </div>
 </div></section>
 
-<section class="band" id="datenschutz"><div class="wrap">
+<section class="band" id="datenschutz"><div class="wrap split" style="align-items:start">
+<div>
 <h2>Datenschutz, an dem der Betriebsrat nichts aussetzen muss</h2>
-<div class="cards">
-<div class="card"><h3>Daten in Frankfurt</h3><p>Verschlüsselt gespeichert, die KI läuft in der EU.</p></div>
-<div class="card"><h3>HR sieht keine Inhalte</h3><p>Nur anonyme Werte ab fünf Personen. Was eine Führungskraft bespricht, gehört ihr.</p></div>
-<div class="card"><h3>AVV inklusive</h3><p>Ein Vertrag zur Auftragsverarbeitung mit jedem Unternehmen.</p></div>
-<div class="card"><h3>Löschfristen im System</h3><p>Daten lassen sich exportieren und vollständig löschen.</p></div>
+<p class="lead">Wer sich vor einem schwierigen Gespräch unsicher zeigt, muss sicher sein, dass das niemand mitliest. Auch HR nicht.</p>
 </div>
+<dl class="facts">
+<div><dt>Daten in Frankfurt</dt><dd>Verschlüsselt gespeichert, die KI läuft in der EU.</dd></div>
+<div><dt>HR sieht keine Inhalte</dt><dd>Nur anonyme Werte ab fünf Personen. Was eine Führungskraft bespricht, gehört ihr.</dd></div>
+<div><dt>AVV inklusive</dt><dd>Ein Vertrag zur Auftragsverarbeitung mit jedem Unternehmen.</dd></div>
+<div><dt>Löschfristen im System</dt><dd>Daten lassen sich exportieren und vollständig löschen.</dd></div>
+</dl>
 </div></section>
 
 <section class="band sand" id="pakete"><div class="wrap">
@@ -478,13 +487,18 @@ kostenfrei = f"""
 <p>Hier findest du alles, was du ohne Kauf nutzen kannst. Such dir aus, was zu deiner Situation passt.</p>
 </div></section>
 <section class="band sand"><div class="wrap">
-<div class="cards">
-<div class="card hl"><h3>Meeting-Druck-Check</h3><p>Acht Fragen zu deinem nächsten schwierigen Termin. Du siehst, wo der Druck sitzt und was du vorher klären kannst.</p><p class="meta">3 Minuten · für Führungskräfte</p><a class="btn" href="../check/index.html" data-ev="k-check">Check starten</a></div>
-<div class="card"><h3>Live-Session</h3><p>Einmal im Monat 30 Minuten zu einer Situation aus dem Führungsalltag. Nächster Termin: 07.01.2027, 12:30 Uhr.</p><p class="meta">online · für alle</p><a class="btn ghost" href="{LIVE}" data-ev="k-live">Platz sichern</a></div>
-<div class="card"><h3>PDF „Drei Sätze“</h3><p>Drei Sätze, die im Team anders ankommen, und was du stattdessen sagen kannst.</p><p class="meta">per Mail · für Führungskräfte</p><a class="btn ghost" href="{PDF}" data-ev="k-pdf">PDF holen</a></div>
-<div class="card"><h3>Führungs-Check für HR</h3><p>Eine kurze anonyme Umfrage unter euren Führungskräften, mit Auswertung und einem Gespräch darüber.</p><p class="meta">ab 5 Führungskräften · für HR und Geschäftsführung</p><a class="btn ghost" href="../fuehrungs-check/index.html" data-ev="k-fuehrungscheck">Anfragen</a></div>
-<div class="card"><h3>Impulsvortrag</h3><p>45 Minuten für euer Netzwerk, euren Verband oder euer Führungsteam: was zwischen Führung und Team wirklich passiert.</p><p class="meta">für IHK, Verbände, Unternehmen</p><a class="btn ghost" href="{CAL}" data-ev="k-vortrag">Anfragen</a></div>
-<div class="card"><h3>Newsletter</h3><p>„Irgendwie logisch, oder?“ kommt einmal im Monat, über Führungsmythen und das, was zwischen Führung und Team passiert.</p><p class="meta">auf LinkedIn</p><a class="btn ghost" href="{NEWSLETTER}" data-ev="k-newsletter">Abonnieren</a></div>
+<div class="feature">
+<div class="feature-main"><p class="meta">3 Minuten · für Führungskräfte</p><h3>Meeting-Druck-Check</h3><p>Acht Fragen zu deinem nächsten schwierigen Termin. Du siehst, wo der Druck sitzt und was du vorher klären kannst.</p><div class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><a class="btn" href="../check/index.html" data-ev="k-check">Check starten</a></div>
+<div class="rows">
+<a class="row" href="{LIVE}" data-ev="k-live"><span class="row-t">Live-Session</span><span class="row-d">Einmal im Monat 30 Minuten zu einer Situation aus dem Führungsalltag. Nächster Termin: 07.01.2027, 12:30 Uhr.</span><span class="row-go">Platz sichern →</span></a>
+<a class="row" href="{PDF}" data-ev="k-pdf"><span class="row-t">PDF „Drei Sätze“</span><span class="row-d">Drei Sätze, die im Team anders ankommen, und was du stattdessen sagen kannst. Kommt per Mail.</span><span class="row-go">PDF holen →</span></a>
+<a class="row" href="{NEWSLETTER}" data-ev="k-newsletter"><span class="row-t">Newsletter</span><span class="row-d">„Irgendwie logisch, oder?“ kommt einmal im Monat, über Führungsmythen und das, was zwischen Führung und Team passiert.</span><span class="row-go">Abonnieren →</span></a>
+</div>
+</div>
+<h2 style="margin-top:4rem">Für HR, Verbände und Netzwerke</h2>
+<div class="rows rows-wide">
+<a class="row" href="../fuehrungs-check/index.html" data-ev="k-fuehrungscheck"><span class="row-t">Führungs-Check für HR</span><span class="row-d">Eine kurze anonyme Umfrage unter euren Führungskräften, mit Auswertung und einem Gespräch darüber. Ab 5 Führungskräften.</span><span class="row-go">Anfragen →</span></a>
+<a class="row" href="{CAL}" data-ev="k-vortrag"><span class="row-t">Impulsvortrag</span><span class="row-d">45 Minuten für euer Netzwerk, euren Verband oder euer Führungsteam: was zwischen Führung und Team wirklich passiert.</span><span class="row-go">Anfragen →</span></a>
 </div>
 </div></section>
 """
