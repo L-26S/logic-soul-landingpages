@@ -17,6 +17,28 @@ PDF = "https://workshop.logic-soul.com/pdf/"
 APPSTORE = "#app-store-link-folgt"  # Platzhalter bis die App im Store ist
 NEWSLETTER = "https://www.linkedin.com/newsletters/7533975919598964737/"
 
+# Ziel-Domain (noch offen, Vorschlag logic-soul.com als Dach). LIVE=False hält den Entwurf aus den Suchmaschinen.
+SITE = "https://logic-soul.com"
+LIVE = False
+LINKEDIN_YANA = "https://www.linkedin.com/in/yanathomee/"
+
+ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "Logic | Soul", "url": SITE + "/",
+       "logo": SITE + "/favicon.svg", "founder": {"@id": SITE + "/#yana"},
+       "description": "Logic | Soul entwickelt ALMA Business, eine streng systemisch arbeitende KI-Begleitung für Führungskräfte, und Online-Workshops für Führung im Alltag.",
+       "areaServed": ["DE", "AT", "CH"], "knowsLanguage": "de",
+       "sameAs": [WS, NEWSLETTER]}
+PERSON = {"@type": "Person", "@id": SITE + "/#yana", "name": "Yana Thomée", "worksFor": {"@id": SITE + "/#org"},
+          "sameAs": [LINKEDIN_YANA], "jobTitle": "Gründerin Logic | Soul"}
+WEBSITE = {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Logic | Soul", "inLanguage": "de-DE", "publisher": {"@id": SITE + "/#org"}}
+
+
+def faq(items, title="Fragen"):
+    """Rendert Fragen als aufklappbare Liste und liefert die passenden strukturierten Daten."""
+    html = f'<h2>{title}</h2>' + "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in items)
+    ld = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
+    return html, ld
+
+
 NAV = [
     ("index", "Start"),
     ("business", "ALMA Business"),
@@ -30,8 +52,14 @@ def href(page, depth):
     return f"{up}index.html" if page == "index" else f"{up}{page}/index.html"
 
 
-def frame(page, title, desc, body, depth=1):
+def frame(page, title, desc, body, depth=1, ld=()):
     up = "../" * depth
+    path = "/" if page == "index" else f"/{page}/"
+    url = SITE + path
+    graph = [ORG, PERSON, WEBSITE, {"@type": "WebPage", "@id": url, "url": url, "name": title, "description": desc,
+             "inLanguage": "de-DE", "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": SITE + "/#org"}}, *ld]
+    ldjson = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
+    robots = "index, follow, max-snippet:-1, max-image-preview:large" if LIVE else "noindex, nofollow"
     items = "".join(
         f'<li><a href="{href(p, depth)}"{" aria-current=page" if p == page else ""}>{t}</a></li>'
         for p, t in NAV if p != "index"
@@ -44,7 +72,17 @@ def frame(page, title, desc, body, depth=1):
 <title>{title}</title>
 <meta name="claude:search" content="Entwurf der Website von Logic | Soul mit Seiten für Online-Workshops und ALMA Business für Unternehmen. Dunkelblau, Gold und Sand, Serifen-Überschriften. Jede Seite führt zu einem kostenfreien Einstieg oder einem buchbaren Gespräch.">
 <meta name="description" content="{desc}">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="{robots}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Logic | Soul">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/img/og-logic-soul.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{ldjson}</script>
 <link rel="icon" type="image/svg+xml" href="{up}favicon.svg">
 <link rel="stylesheet" href="{up}style.css">
 </head>
@@ -182,6 +220,13 @@ APP_HINT = """
 """
 
 # ---------------------------------------------------------------- Start
+START_FAQ = faq([
+    ("Was macht Logic | Soul?", "Logic | Soul unterstützt Führungskräfte und Unternehmen mit ALMA Business, einer streng systemisch arbeitenden KI-Begleitung, und mit Online-Workshops zu Kommunikation, Konflikten und Führung zwischen den Stühlen."),
+    ("Wie bereite ich ein schwieriges Gespräch mit einem Mitarbeiter vor?", "Schau zuerst auf das ganze Bild: Wer gehört zur Situation, welche Rollen, Erwartungen und Absprachen spielen mit, und was ist beobachtet, was nur vermutet? Dann klär, was das Gespräch erreichen soll, und übe den Einstieg laut. Der kostenfreie Meeting-Druck-Check zeigt in drei Minuten, wo der Druck sitzt."),
+    ("Was ist ein Systembrett?", "Ein Systembrett ist ein Werkzeug aus der systemischen Beratung. Man stellt die Beteiligten einer Situation als Figuren auf. Nähe, Abstand und Blickrichtung machen sichtbar, was zwischen den Menschen steht. In ALMA Business gibt es das Systembrett digital, und ALMA liest es mit."),
+    ("Was ist systemische Führung?", "Systemisch führen heißt, nicht nur auf einzelne Personen zu schauen, sondern auf das ganze System: Rollen, Beziehungen, Erwartungen, Abläufe und Druck. Probleme werden dort gesucht, wo sie entstehen, und nicht bei der Person, an der sie sichtbar werden."),
+])
+
 start = f"""
 <section class="hero"><div class="wrap grid">
 <div>
@@ -238,6 +283,10 @@ start = f"""
 </div>
 </div></section>
 
+<section class="band"><div class="wrap narrow">
+{START_FAQ[0]}
+</div></section>
+
 {final("Dein nächstes schwieriges Gespräch kommt bestimmt.", "Geh vorbereitet hinein. In 15 Minuten schauen wir, was zu dir oder zu euch passt. Kein Pitch, ein echtes Gespräch.", "start")}
 
 {APP_HINT}
@@ -257,6 +306,18 @@ WSLIST = [
     ("Zwischen den Stühlen", "<b>Für dich, wenn</b> du oben etwas vertreten musst, das unten keiner hören will. Druck von oben, Erwartungen von unten, und du in der Mitte. Wie du Entscheidungen vertrittst, ohne dich selbst zu verlieren, und welche Führungsmythen dir dabei im Weg stehen.",
      "890 €", "20 Tage · Start im Frühjahr 2027", "Termin folgt. Trag dich ein, dann erfährst du ihn zuerst.", "#warteliste-stuehle", "Interesse melden", "ws-stuehle"),
 ]
+WS_FAQ = faq([
+    ("Wie laufen die Workshops ab?", "Die Workshops laufen online. Du bekommst jeden Tag eine kurze Einheit und eine Aufgabe für deinen Führungsalltag. „Was dein Team wirklich hört“ und „Bevor es knallt“ dauern zehn Tage, „Zwischen den Stühlen“ zwanzig Tage."),
+    ("Was kosten die Workshops?", "„Was dein Team wirklich hört“ und „Bevor es knallt“ kosten je 490 €, „Zwischen den Stühlen“ 890 €, jeweils zzgl. USt."),
+    ("Kann ich mein Geld zurückbekommen?", "Ja. Wenn der Workshop nach dem zweiten Tag nicht zu dir passt, bekommst du dein Geld zurück."),
+    ("Für wen sind die Workshops?", "Für Führungskräfte, die merken, dass im Team etwas anders ankommt als gemeint, dass Spannungen wachsen oder dass sie zwischen Erwartungen von oben und unten stehen."),
+], "Fragen zu den Workshops")
+WS_LD = [WS_FAQ[1]] + [{
+    "@type": "Course", "name": t, "description": d.replace("<b>", "").replace("</b>", ""), "inLanguage": "de",
+    "provider": {"@id": SITE + "/#org"},
+    "offers": {"@type": "Offer", "price": p.replace(" €", "").replace(".", ""), "priceCurrency": "EUR", "category": "Paid"},
+    "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "P10D" if "10 Tage" in m else "P20D"}}
+    for (t, d, p, m, n, h, c, ev) in WSLIST]
 ws_cards = "".join(
     f'<div class="card{" hl" if i == 0 else ""}"><h3>{t}</h3><p>{d}</p><div class="price">{p} <small>zzgl. USt.</small></div><p class="meta">{m}<br>{n}</p><a class="btn{"" if i == 0 else " ghost"}" href="{h}" data-ev="{ev}">{c}</a></div>'
     for i, (t, d, p, m, n, h, c, ev) in enumerate(WSLIST)
@@ -293,7 +354,7 @@ workshops = f"""
 <h2>Für mehrere Führungskräfte</h2>
 <p>Nach dem Workshop nutzt du einen Monat ALMA Business kostenfrei. Wenn du willst, dass deine Kolleginnen und Kollegen das auch bekommen, leite die <a href="../empfehlung/index.html" style="color:var(--gold)">Empfehlung an HR</a> weiter.</p><p>Bis zu vier Plätze buchst du einfach einzeln, mit Rechnung auf dein Unternehmen. Ab fünf Führungskräften lohnt sich ALMA Business Plus: alle drei Workshops sind dort enthalten, dazu ALMA für das ganze Jahr.</p>
 </div>
-<div class="btns"><a class="btn" href="../business/index.html#preise" data-ev="ws-zu-business">ALMA Business Plus ansehen</a><a class="btn ghost" href="{CAL}" data-ev="gespraech-workshops">Gespräch buchen</a></div>
+<div class="btns"><a class="btn" href="../business/index.html#pakete" data-ev="ws-zu-business">ALMA Business Plus ansehen</a><a class="btn ghost" href="{CAL}" data-ev="gespraech-workshops">Gespräch buchen</a></div>
 </div></section>
 
 <section class="band" id="warteliste-stuehle"><div class="wrap narrow">
@@ -305,10 +366,36 @@ workshops = f"""
 </form>
 </div></section>
 
+<section class="band sand"><div class="wrap narrow">
+{WS_FAQ[0]}
+</div></section>
+
 {final("Noch unsicher, ob ein Workshop passt?", "Komm zur kostenfreien Live-Session. 30 Minuten, eine Situation aus dem Alltag, und du merkst, ob dir die Art zu arbeiten liegt.", "ws", f'<a class="btn ghost" href="{WS}" data-ev="final-ws-anmelden">Direkt anmelden</a>', LIVE, "Zur Live-Session")}
 """
 
 # ---------------------------------------------------------------- Business
+BIZ_FAQ = faq([
+    ("Was ist ALMA Business?", "ALMA Business ist eine KI-Begleitung für Führungskräfte, die streng systemisch arbeitet. Führungskräfte bereiten schwierige Gespräche vor, üben sie mit ALMA als Gegenüber, besprechen sie nach und stellen Situationen auf einem digitalen Systembrett auf. HR bekommt einen anonymen Quartalsbericht ab fünf Personen."),
+    ("Was unterscheidet ALMA von ChatGPT oder Copilot?", "ALMA gibt keine fertigen Antworten vor. ALMA schaut zuerst auf das ganze System: Rollen, Erwartungen, Absprachen und Druck. ALMA trennt, was beobachtet wurde, von dem, was vermutet wird, und bewertet nie Personen. Mit dem Systembrett liest ALMA Nähe, Abstand und Blickrichtung mit."),
+    ("Sieht HR, was einzelne Führungskräfte eingeben?", "Nein. HR sieht nur einen anonymen Bericht, und nur, wenn mindestens fünf Personen ALMA nutzen."),
+    ("Wo werden die Daten verarbeitet?", "Die Daten liegen verschlüsselt in Frankfurt, die KI läuft in der EU. Jedes Unternehmen bekommt einen Vertrag zur Auftragsverarbeitung."),
+    ("Braucht ihr für den Bericht die Zustimmung des Betriebsrats?", "Nicht pauschal. Je nach Betriebsvereinbarung kann es sinnvoll oder nötig sein, ihn zu informieren. Klärt das am besten früh, das Datenschutz-Paket hilft dabei."),
+    ("Eignet sich ALMA auch für neue Führungskräfte?", "Gerade für sie. ALMA ist da, wenn die ersten schwierigen Gespräche anstehen und noch niemand da ist, mit dem man vorher reden kann."),
+    ("Für welche Unternehmen passt ALMA Business?", "Für Unternehmen mit etwa 50 bis 500 Mitarbeitenden und mindestens fünf Führungskräften, besonders bei neuen Führungskräften, Wachstum oder Umstrukturierung."),
+    ("Was kostet ALMA Business?", "ALMA Business kostet 1.190 € pro Lizenz und Jahr, ab 20 Lizenzen 990 €. ALMA Business+ mit allen drei Workshops kostet 1.890 € pro Lizenz und Jahr. Dazu kommt eine einmalige Einrichtung von 990 €. Alle Preise zzgl. USt. Ein Firmentest kostet 99 € pro Lizenz und Monat und wird voll angerechnet."),
+    ("Was ist der Unterschied zwischen Business und Business+?", "Business+ enthält zusätzlich alle drei Workshops für jede Führungskraft. Ab fünf Führungskräften lohnt sich das mehr, als die Workshops einzeln zu buchen."),
+])
+BIZ_LD = [BIZ_FAQ[1], {
+    "@type": "SoftwareApplication", "@id": SITE + "/business/#alma", "name": "ALMA Business",
+    "applicationCategory": "BusinessApplication", "operatingSystem": "Web",
+    "description": "Streng systemisch arbeitende KI-Begleitung für Führungskräfte: Gespräche vorbereiten, üben und nachbereiten, Systembrett, Konfliktkompass und Meeting-Druck-Check. Anonymer Quartalsbericht für HR, Daten in der EU.",
+    "provider": {"@id": SITE + "/#org"}, "inLanguage": "de",
+    "featureList": ["Systembrett, das ALMA mitliest", "Konfliktkompass", "Meeting-Druck-Check", "Gespräche üben mit Nachbesprechung", "Anonymer Quartalsbericht für HR ab 5 Personen", "Datenverarbeitung in der EU"],
+    "offers": [
+        {"@type": "Offer", "name": "ALMA Business", "price": "1190", "priceCurrency": "EUR", "description": "pro Lizenz und Jahr, zzgl. USt."},
+        {"@type": "Offer", "name": "ALMA Business+", "price": "1890", "priceCurrency": "EUR", "description": "pro Lizenz und Jahr inkl. drei Workshops, zzgl. USt."},
+        {"@type": "Offer", "name": "Firmentest", "price": "99", "priceCurrency": "EUR", "description": "pro Lizenz und Monat, ab 5 Lizenzen, zzgl. USt."}]}]
+
 business = f"""
 <section class="hero"><div class="wrap grid">
 <div>
@@ -473,12 +560,7 @@ business = f"""
 </div></section>
 
 <section class="band"><div class="wrap narrow">
-<h2>Fragen</h2>
-<details><summary>Sieht HR, was einzelne Führungskräfte eingeben?</summary><p>Nein. HR sieht nur einen anonymen Bericht, und nur, wenn mindestens fünf Personen ALMA nutzen.</p></details>
-<details><summary>Braucht ihr für den Bericht die Zustimmung des Betriebsrats?</summary><p>Nicht pauschal. Je nach Betriebsvereinbarung kann es sinnvoll oder nötig sein, ihn zu informieren. Klärt das am besten früh, das Datenschutz-Paket hilft dabei.</p></details>
-<details><summary>Eignet sich ALMA auch für neue Führungskräfte?</summary><p>Gerade für sie. ALMA ist da, wenn die ersten schwierigen Gespräche anstehen und noch niemand da ist, mit dem man vorher reden kann.</p></details>
-<details><summary>Für welche Unternehmen passt ALMA Business?</summary><p>Für Unternehmen mit etwa 50 bis 500 Mitarbeitenden und mindestens fünf Führungskräften, besonders bei neuen Führungskräften, Wachstum oder Umstrukturierung.</p></details>
-<details><summary>Was ist der Unterschied zwischen Business und Business+?</summary><p>Business+ enthält zusätzlich alle drei Workshops für jede Führungskraft. Ab fünf Führungskräften lohnt sich das mehr, als die Workshops einzeln zu buchen.</p></details>
+{BIZ_FAQ[0]}
 </div></section>
 {final("Eure Führungskräfte müssen da nicht allein durch.", "In 15 Minuten zeigen wir dir den Unterschied. Kein Pitch, ein echtes Gespräch darüber, was zu euch passt.", "biz")}
 {APP_HINT}
@@ -608,11 +690,42 @@ impressum = """
 </div></section>
 """
 
-write("index", frame("index", "Logic | Soul · Führung, irgendwie logisch", "Online-Workshops und ALMA Business für Führungskräfte und Unternehmen.", start, 0))
-write("workshops", frame("workshops", "Workshops für Führungskräfte · Logic | Soul", "Drei Online-Workshops für Führungskräfte: Was dein Team wirklich hört, Bevor es knallt, Zwischen den Stühlen.", workshops))
-write("business", frame("business", "ALMA Business für Unternehmen · Logic | Soul", "Ein geschützter Ort für Führungskräfte, mit anonymem Quartalsbericht für HR. Erst testen, dann entscheiden.", business))
-write("einblicke", frame("einblicke", "Einblicke · Logic | Soul", "Meeting-Druck-Check, Live-Session, PDF, Führungs-Check für HR und Newsletter.", kostenfrei))
-write("check", frame("check", "Meeting-Druck-Check · Logic | Soul", "Acht Fragen zu deinem nächsten schwierigen Termin.", check))
-write("fuehrungs-check", frame("fuehrungs-check", "Führungs-Check für HR · Logic | Soul", "Kostenfreie anonyme Umfrage unter euren Führungskräften mit Auswertung.", fcheck))
-write("empfehlung", frame("empfehlung", "Empfehlung an HR · Logic | Soul", "Vorlage, um ALMA Business im eigenen Unternehmen vorzuschlagen.", empfehlung))
-write("impressum", frame("impressum", "Impressum · Logic | Soul", "Impressum Logic | Soul", impressum))
+PAGES = [
+    ("index", "Logic | Soul · KI-Begleitung und Workshops für Führungskräfte", "Systemische KI-Begleitung ALMA Business und Online-Workshops für Führungskräfte. Schwierige Gespräche vorbereiten, Konflikte früh klären, Führung im Alltag.", start, 0, [START_FAQ[1]]),
+    ("business", "ALMA Business · Systemische KI für Führungskräfte | Logic | Soul", "ALMA Business zeigt Führungskräften erst das ganze Bild, dann bereiten sie Gespräche vor und üben. Systembrett, Konfliktkompass, anonymer HR-Bericht, Daten in der EU.", business, 1, BIZ_LD),
+    ("workshops", "Online-Workshops für Führungskräfte · Logic | Soul", "Drei Online-Workshops für Führungskräfte: Was dein Team wirklich hört, Bevor es knallt (Konflikte) und Zwischen den Stühlen. Jeden Tag eine Aufgabe für den Alltag.", workshops, 1, WS_LD),
+    ("einblicke", "Kostenfreie Einblicke für Führungskräfte · Logic | Soul", "Meeting-Druck-Check, monatliche Live-Session, PDF „Drei Sätze“, Führungs-Check für HR und Newsletter: kostenfrei ausprobieren, wie Führung systemisch funktioniert.", kostenfrei, 1, []),
+    ("check", "Meeting-Druck-Check: schwieriges Gespräch vorbereiten · Logic | Soul", "Acht Fragen zu deinem nächsten schwierigen Termin. In drei Minuten siehst du, wo der Druck sitzt und was du vorher klären kannst. Kostenfrei, ohne Anmeldung.", check, 1,
+     [{"@type": "WebApplication", "name": "Meeting-Druck-Check", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "provider": {"@id": SITE + "/#org"}}]),
+    ("fuehrungs-check", "Führungs-Check für HR · Logic | Soul", "Kostenfreie anonyme Umfrage unter euren Führungskräften, mit Auswertung und Gespräch: Wo stehen eure Führungskräfte gerade wirklich?", fcheck, 1, []),
+    ("empfehlung", "Empfehlung an HR · Logic | Soul", "Vorlage, um ALMA Business im eigenen Unternehmen vorzuschlagen.", empfehlung, 1, []),
+    ("impressum", "Impressum · Logic | Soul", "Impressum Logic | Soul", impressum, 1, []),
+]
+for page, title, desc, body, depth, ld in PAGES:
+    write(page, frame(page, title, desc, body, depth, ld))
+
+# Suchmaschinen und KI-Suchen: Sitemap, robots.txt, llms.txt
+(ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
+    f'<url><loc>{SITE}{"/" if p == "index" else f"/{p}/"}</loc></url>\n' for p, *_ in PAGES if p not in ("impressum", "empfehlung")) + "</urlset>\n", encoding="utf-8")
+(ROOT / "robots.txt").write_text(
+    ("# Alle Suchmaschinen und KI-Suchen dürfen lesen (Google, Bing, ChatGPT, Gemini, Perplexity, Claude)\nUser-agent: *\nAllow: /\n\nSitemap: " + SITE + "/sitemap.xml\n")
+    if LIVE else "# Entwurf: noch nicht indexieren\nUser-agent: *\nDisallow: /\n", encoding="utf-8")
+(ROOT / "llms.txt").write_text(f"""# Logic | Soul
+
+> Logic | Soul unterstützt Führungskräfte und Unternehmen im deutschsprachigen Raum mit ALMA Business, einer streng systemisch arbeitenden KI-Begleitung, und mit Online-Workshops für Führung im Alltag. Gegründet von Yana Thomée.
+
+## ALMA Business
+- [ALMA Business]({SITE}/business/): KI-Begleitung für Führungskräfte. Zeigt erst das ganze Bild einer Situation (Rollen, Erwartungen, Absprachen, Kapazität), dann Vorbereiten, Üben mit Nachbesprechung, Sparring, Nachbereiten, Teamdynamik, Entwicklung.
+- Besonderheiten: digitales Systembrett, das ALMA mitliest (Nähe, Abstand, Blickrichtung); Konfliktkompass trennt Beobachtetes von Vermutetem; ALMA gibt keine fertigen Antworten vor und bewertet nie Personen; anonymer Quartalsbericht für HR erst ab 5 Personen; Daten verschlüsselt in Frankfurt, KI in der EU, AVV.
+- Preise (zzgl. USt.): ALMA Business 1.190 € pro Lizenz und Jahr (ab 20 Lizenzen 990 €), ALMA Business+ mit allen drei Workshops 1.890 €, Einrichtung einmalig 990 €, Firmentest 99 € pro Lizenz und Monat ab 5 Lizenzen.
+
+## Online-Workshops
+- [Workshops]({SITE}/workshops/): „Was dein Team wirklich hört“ (10 Tage, 490 €), „Bevor es knallt“ zu Konflikten im Team (10 Tage, 490 €), „Zwischen den Stühlen“ zu Druck von oben und unten (20 Tage, 890 €). Online, jeden Tag eine Aufgabe für den Alltag, Geld zurück nach Tag 2.
+
+## Kostenfrei
+- [Meeting-Druck-Check]({SITE}/check/): acht Fragen zum nächsten schwierigen Termin.
+- [Einblicke]({SITE}/einblicke/): monatliche Live-Session, PDF „Drei Sätze“, Führungs-Check für HR, Newsletter „Irgendwie logisch, oder?“.
+
+## Kontakt
+- [Erstgespräch buchen]({CAL}) (15 Minuten)
+""", encoding="utf-8")
