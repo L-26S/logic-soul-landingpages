@@ -175,7 +175,7 @@ STICKY = f'<div class="sticky" aria-hidden="false"><span>15 Minuten, kein Pitch.
 
 # Die App nur klein, als Zusatz für Einzelne
 APP_HINT = """
-<section class="band" style="padding-top:0"><div class="wrap"><div class="card hint">
+<section class="band hint-band"><div class="wrap"><div class="card hint">
 <p style="max-width:44em;color:var(--mid)"><b style="font-weight:500;color:var(--navy)">Du bist Führungskraft und willst ALMA erst für dich privat testen?</b> Für deinen täglichen Führungsalltag gibt es ALMA auch als App, mit Systembrett und Reflexionscheck. 14 Tage kostenfrei, danach 39,90 € im Monat.</p>
 <a class="btn ghost" href="#app-store-link-folgt" data-ev="app-hinweis">ALMA App ansehen</a>
 </div></div></section>

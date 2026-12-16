@@ -289,3 +289,4 @@ footer{background:var(--grain),#08121e}
 .facts dd{color:var(--mid);font-size:.98rem}
 @media(max-width:520px){.facts>div{grid-template-columns:1fr;gap:.2rem}}
 .sig{font:400 2.6rem/1 'Mrs Saint Delafield',cursive;color:var(--navy);margin-top:1.5rem!important}
+.hint-band{padding:clamp(2.5rem,6vw,4rem) 0 0}
