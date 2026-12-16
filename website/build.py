@@ -101,7 +101,7 @@ def frame(page, title, desc, body, depth=1, ld=()):
 <div><a class="logo" href="{href('index', depth)}"><b>Logic</b><i>|</i><span>Soul</span></a><p style="margin-top:.75rem">Führung, irgendwie logisch, oder?</p></div>
 <div><h4>Für Unternehmen</h4><ul><li><a href="{href('business', depth)}">ALMA Business und Business+</a></li><li><a href="{href('fuehrungs-check', depth)}">Führungs-Check für HR</a></li><li><a href="{CAL}" data-ev="gespraech-fuss">Gespräch buchen</a></li></ul></div>
 <div><h4>Für dich</h4><ul><li><a href="{href('workshops', depth)}">Workshops</a></li><li><a href="{href('check', depth)}">Meeting-Druck-Check</a></li></ul></div>
-<div><h4>Einblicke</h4><ul><li><a href="{LIVE}">Live-Session</a></li><li><a href="{PDF}">PDF „Drei Sätze“</a></li><li><a href="{NEWSLETTER}">Newsletter</a></li></ul></div>
+<div><h4>Einblicke</h4><ul><li><a href="{LIVE}">Live-Session</a></li><li><a href="{PDF}">PDF „Drei Sätze“</a></li><li><a href="{NEWSLETTER}">Newsletter</a></li><li><a href="{href('ratgeber/konflikt-im-team-ansprechen', depth)}">Ratgeber: Konflikt ansprechen</a></li></ul></div>
 </div>
 <div class="legal"><span>© 2026 Logic | Soul · Yana Thomée</span><span><a href="{href('impressum', depth)}">Impressum</a> · <a href="https://workshop.logic-soul.com/datenschutz/">Datenschutz</a> · <a href="https://logic-soul.com/widerruf/">Vertrag widerrufen</a></span></div>
 </div></footer>
@@ -579,6 +579,7 @@ kostenfrei = f"""
 <div class="rows">
 <a class="row" href="{LIVE}" data-ev="k-live"><span class="row-t">Live-Session</span><span class="row-d">Einmal im Monat 30 Minuten zu einer Situation aus dem Führungsalltag. Nächster Termin: 07.01.2027, 12:30 Uhr.</span><span class="row-go">Platz sichern →</span></a>
 <a class="row" href="{PDF}" data-ev="k-pdf"><span class="row-t">PDF „Drei Sätze“</span><span class="row-d">Drei Sätze, die im Team anders ankommen, und was du stattdessen sagen kannst. Kommt per Mail.</span><span class="row-go">PDF holen →</span></a>
+<a class="row" href="../ratgeber/konflikt-im-team-ansprechen/index.html" data-ev="k-ratgeber"><span class="row-t">Ratgeber: Konflikt im Team ansprechen</span><span class="row-d">Woran du einen stillen Konflikt erkennst, woran er hakt und wie du ihn in fünf Schritten ansprichst.</span><span class="row-go">Lesen →</span></a>
 <a class="row" href="{NEWSLETTER}" data-ev="k-newsletter"><span class="row-t">Newsletter</span><span class="row-d">„Irgendwie logisch, oder?“ kommt einmal im Monat, über Führungsmythen und das, was zwischen Führung und Team passiert.</span><span class="row-go">Abonnieren →</span></a>
 </div>
 </div>
@@ -680,6 +681,90 @@ empfehlung = f"""
 </div></section>
 """
 
+# ---------------------------------------------------------------- Ratgeber
+KONFLIKT_FAQ = faq([
+    ("Soll ich beide Beteiligten gleichzeitig ansprechen?", "Meistens nicht als Erstes. Sprich zuerst mit jeder Person einzeln, damit niemand sich vor den anderen verteidigen muss. Ein gemeinsames Gespräch ergibt erst Sinn, wenn du weißt, woran es hakt, und beide bereit sind, nach vorn zu schauen."),
+    ("Was mache ich, wenn keiner darüber reden will?", "Dann sprich an, was du beobachtest, und lass offen, was dahinter steckt: „Mir fällt auf, dass ihr euch Informationen nur noch über Dritte gebt. Wie erlebt ihr das gerade?“ Druck macht Schweigen lauter. Eine ehrliche Beobachtung macht es leichter, etwas zu sagen."),
+    ("Was, wenn ich selbst Teil des Konflikts bin?", "Dann nimm das ernst und benenne deinen Anteil zuerst. Dein Team merkt sehr genau, ob du einen Konflikt klären oder nur beenden willst. Hilfreich ist ein Blick von außen, bevor du ins Gespräch gehst."),
+    ("Wann gehört ein Konflikt nach oben?", "Wenn er an Dingen hängt, die im Team niemand ändern kann: zu wenig Leute, widersprüchliche Ziele, unklare Zuständigkeiten zwischen Bereichen. Dann ist niemand im Team schuld, und das Gespräch gehört zu denen, die den Rahmen setzen."),
+], "Häufige Fragen")
+KONFLIKT_LD = [KONFLIKT_FAQ[1], {
+    "@type": "Article", "headline": "Konflikt im Team ansprechen: So gehst du vor, bevor es knallt",
+    "description": "Woran du merkst, dass es im Team einen Konflikt gibt, woran er hakt und wie du ihn in fünf Schritten ansprichst. Mit Sätzen, die helfen, und Sätzen, die es schlimmer machen.",
+    "author": {"@id": SITE + "/#yana"}, "publisher": {"@id": SITE + "/#org"}, "inLanguage": "de",
+    "datePublished": "2026-12-16", "dateModified": "2026-12-16",
+    "mainEntityOfPage": SITE + "/ratgeber/konflikt-im-team-ansprechen/", "image": SITE + "/img/og-logic-soul.png"}]
+
+konflikt = f"""
+<section class="hero"><div class="wrap narrow">
+<p class="small" style="color:#9aa5b1;margin:0">Ratgeber · Konflikte im Team</p>
+<h1>Konflikt im Team ansprechen: So gehst du vor, bevor es knallt</h1>
+<p>Von Yana Thomée · 16. Dezember 2026 · 6 Minuten Lesezeit</p>
+</div></section>
+
+<article class="band"><div class="wrap narrow prose">
+<div class="tldr"><b>Kurz gesagt</b>
+<p>Sprich einen Konflikt im Team an, sobald du ihn bemerkst, nicht erst, wenn er laut wird. Kläre vorher, woran es hakt: an den Rollen, an den Erwartungen, an den Absprachen oder an der Kapazität. Trenne dabei, was du beobachtet hast, von dem, was du vermutest. Sprich zuerst mit den Beteiligten einzeln, beschreib, was du siehst, statt zu bewerten, und frag, wie sie es erleben.</p></div>
+
+<h2>Woran merkst du, dass es im Team einen Konflikt gibt?</h2>
+<p>Die meisten Konflikte im Team sind nicht laut. Sie sind still. Gestritten wird nicht, es wird ausgewichen. Achte auf diese Zeichen:</p>
+<ul>
+<li>Informationen laufen über eine dritte Person, die sich das nicht ausgesucht hat.</li>
+<li>Es wird eine Mail geschrieben, wo früher jemand kurz rübergegangen ist.</li>
+<li>Im Meeting sitzen zwei so, dass sie sich nicht ansehen müssen.</li>
+<li>Bestimmte Themen kommen auf keine Agenda mehr.</li>
+<li>Auf die Frage, ob alles passt, sagen alle sofort Ja.</li>
+</ul>
+<p>Für die Führungskraft sieht das nach Ruhe aus. Für das Team fühlt es sich anders an.</p>
+
+<h2>Warum erfährst du als Führungskraft so spät davon?</h2>
+<p>Konflikte im Team werden erst still und dann laut. Die meisten Führungskräfte erfahren in der lauten Phase davon. Das Team kennt sie da schon seit Wochen.</p>
+<p>Das liegt nicht daran, dass du nicht hinschaust. Niemand will petzen. Und alle ahnen, was passiert, wenn es bei dir ankommt: Beide werden ins Büro geholt, es gibt ein klärendes Gespräch, und danach ist es schlimmer als vorher. Irgendwie logisch, oder? Dann klärt man es lieber unter sich. Oder eben gar nicht.</p>
+
+<h2>Vor dem Gespräch: Woran hakt es eigentlich?</h2>
+<p>Ein Konflikt sieht aus wie ein Streit zwischen Menschen. Dahinter steckt aber nicht immer nur das Miteinander, sondern auch die Art, wie Arbeit organisiert ist. Bevor du sprichst, lohnt sich ein Blick auf vier Stellen:</p>
+<dl class="facts">
+<div><dt>Rollen</dt><dd>Wer entscheidet hier was? Weiß das Team, wer welche Aufgabe bekommt und warum?</dd></div>
+<div><dt>Erwartungen</dt><dd>Was soll eigentlich erreicht werden? Verstehen alle unter „fertig“ dasselbe?</dd></div>
+<div><dt>Absprachen</dt><dd>Was wurde vereinbart, und haben es alle gleich verstanden?</dd></div>
+<div><dt>Kapazität</dt><dd>Reichen Zeit und Leute überhaupt für das, was verlangt wird?</dd></div>
+</dl>
+<p>Schreib dir dann zwei Spalten auf: Was hast du selbst beobachtet? Und was vermutest du? „Tom sagt, die Arbeit bleibt immer an ihm hängen“ ist eine Beobachtung. „Tom fühlt sich ausgenutzt“ ist eine Vermutung. Ins Gespräch nimmst du die Beobachtung mit, die Vermutung wird zur Frage.</p>
+
+<h2>Einen Konflikt im Team ansprechen, in fünf Schritten</h2>
+<ol class="steps-list">
+<li><b>Zuerst einzeln sprechen.</b> Niemand soll sich vor den anderen verteidigen müssen. Ein gemeinsames Gespräch kommt später, wenn überhaupt.</li>
+<li><b>Beschreiben, was du siehst.</b> Ohne Urteil und ohne Schuldfrage: „Mir fällt auf, dass ihr Informationen gerade nur noch über Aylin austauscht.“</li>
+<li><b>Fragen, wie es erlebt wird.</b> „Wie erlebst du das gerade?“ Dann zuhören und nicht sofort einordnen.</li>
+<li><b>Den eigenen Anteil und den Rahmen mitdenken.</b> Hast du etwas offen gelassen? Fehlt eine Entscheidung, die bei dir liegt? Dann sag das.</li>
+<li><b>Eine kleine nächste Absprache treffen und nachfassen.</b> Keine große Lösung, sondern ein erster Schritt, und ein Termin, an dem ihr schaut, ob er trägt.</li>
+</ol>
+
+<h2>Sätze, die helfen, und Sätze, die es schlimmer machen</h2>
+<div class="vs light">
+<div class="vs-h"><span>Macht es schlimmer</span><span>Hilft eher</span></div>
+<div class="vs-r"><span>„Ich will, dass das jetzt aufhört.“</span><span>„Mir fällt etwas auf, und ich möchte verstehen, was los ist.“</span></div>
+<div class="vs-r"><span>„Ihr seid doch erwachsen.“</span><span>„Was müsste anders sein, damit ihr gut zusammenarbeiten könnt?“</span></div>
+<div class="vs-r"><span>„Wer hat angefangen?“</span><span>„Seit wann ist das so, und was war davor?“</span></div>
+<div class="vs-r"><span>„Das klären wir jetzt zu dritt.“</span><span>„Ich spreche erst mit euch einzeln.“</span></div>
+</div>
+
+<h2>Und wenn es gar nicht am Team liegt?</h2>
+<p>Manchmal hakt es an der Kapazität: zu wenig Leute, zu viele Ziele, Druck von oben. Dann ist niemand im Team schuld, und kein Teamgespräch der Welt löst das Problem. Dann gehört das Gespräch nach oben. Deine Aufgabe ist es, das sichtbar zu machen, statt es im Team auszugleichen.</p>
+
+{KONFLIKT_FAQ[0]}
+</div></article>
+
+<section class="band sand"><div class="wrap">
+<h2>Weiter, wenn du tiefer gehen willst</h2>
+<div class="rows rows-wide">
+<a class="row" href="{href('workshops', 2)}" data-ev="ratgeber-knallt"><span class="row-t">Workshop „Bevor es knallt“</span><span class="row-d">In zehn Tagen lernst du, Spannungen im Team zu erkennen, bevor sie eskalieren. Mit Systembrett und einer Aufgabe pro Tag. Start 22.02.2027.</span><span class="row-go">Auf die Warteliste →</span></a>
+<a class="row" href="{href('business', 2)}#werkzeuge" data-ev="ratgeber-kompass"><span class="row-t">Konfliktkompass in ALMA Business</span><span class="row-d">Sortiert deinen Konflikt nach Rollen, Erwartungen, Absprachen und Kapazität und trennt Beobachtetes von Vermutetem.</span><span class="row-go">Werkzeug ansehen →</span></a>
+<a class="row" href="{href('check', 2)}" data-ev="ratgeber-check"><span class="row-t">Meeting-Druck-Check</span><span class="row-d">Acht Fragen zu deinem nächsten schwierigen Termin. Kostenfrei, in drei Minuten.</span><span class="row-go">Check starten →</span></a>
+</div>
+</div></section>
+"""
+
 impressum = """
 <section class="band"><div class="wrap narrow">
 <h1>Impressum</h1>
@@ -699,6 +784,7 @@ PAGES = [
      [{"@type": "WebApplication", "name": "Meeting-Druck-Check", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "provider": {"@id": SITE + "/#org"}}]),
     ("fuehrungs-check", "Führungs-Check für HR · Logic | Soul", "Kostenfreie anonyme Umfrage unter euren Führungskräften, mit Auswertung und Gespräch: Wo stehen eure Führungskräfte gerade wirklich?", fcheck, 1, []),
     ("empfehlung", "Empfehlung an HR · Logic | Soul", "Vorlage, um ALMA Business im eigenen Unternehmen vorzuschlagen.", empfehlung, 1, []),
+    ("ratgeber/konflikt-im-team-ansprechen", "Konflikt im Team ansprechen: So gehst du vor · Logic | Soul", "Woran du merkst, dass es im Team einen Konflikt gibt, woran er hakt und wie du ihn in fünf Schritten ansprichst. Mit Sätzen, die helfen, und Sätzen, die es schlimmer machen.", konflikt, 2, KONFLIKT_LD),
     ("impressum", "Impressum · Logic | Soul", "Impressum Logic | Soul", impressum, 1, []),
 ]
 for page, title, desc, body, depth, ld in PAGES:
@@ -725,6 +811,9 @@ for page, title, desc, body, depth, ld in PAGES:
 ## Kostenfrei
 - [Meeting-Druck-Check]({SITE}/check/): acht Fragen zum nächsten schwierigen Termin.
 - [Einblicke]({SITE}/einblicke/): monatliche Live-Session, PDF „Drei Sätze“, Führungs-Check für HR, Newsletter „Irgendwie logisch, oder?“.
+
+## Ratgeber
+- [Konflikt im Team ansprechen]({SITE}/ratgeber/konflikt-im-team-ansprechen/): Warnzeichen, vier Stellen, an denen Konflikte haken, fünf Schritte und hilfreiche Sätze.
 
 ## Kontakt
 - [Erstgespräch buchen]({CAL}) (15 Minuten)

@@ -314,3 +314,23 @@ footer{background:var(--grain),#08121e}
 .card.test>div:first-child{flex:1 1 26em}
 .card.test .price{margin:0}
 .card.test>.btn{margin:0;align-self:center}
+
+/* Ratgeber-Artikel */
+.prose h2{margin-top:3rem}
+.prose ul,.prose ol{margin:1rem 0 0 1.2rem;color:var(--mid)}
+.prose li{margin:.4rem 0}
+.prose .facts{margin-top:1.25rem}
+.tldr{background:var(--sand);border-left:3px solid var(--gold);padding:1.25rem 1.5rem}
+.tldr b{font-weight:500}
+.tldr p{margin-top:.4rem!important}
+.steps-list{list-style:none;counter-reset:st;margin-left:0!important}
+.steps-list li{counter-increment:st;position:relative;padding-left:2.6rem;margin:1rem 0}
+.steps-list li::before{content:counter(st);position:absolute;left:0;top:-.1rem;font:400 1.5rem 'Playfair Display',serif;color:var(--goldd)}
+.steps-list b{color:var(--navy);font-weight:500}
+.vs.light{border-top:1px solid var(--line);margin-top:1.25rem}
+.vs.light .vs-h,.vs.light .vs-r{border-bottom-color:var(--line)}
+.vs.light .vs-h span{color:var(--dim)}
+.vs.light .vs-h span+span{color:var(--goldd)}
+.vs.light .vs-r span{color:var(--dim)}
+.vs.light .vs-r span+span{color:var(--navy)}
+.prose details{margin-top:0}

@@ -14,5 +14,8 @@
 - [Meeting-Druck-Check](https://logic-soul.com/check/): acht Fragen zum nächsten schwierigen Termin.
 - [Einblicke](https://logic-soul.com/einblicke/): monatliche Live-Session, PDF „Drei Sätze“, Führungs-Check für HR, Newsletter „Irgendwie logisch, oder?“.
 
+## Ratgeber
+- [Konflikt im Team ansprechen](https://logic-soul.com/ratgeber/konflikt-im-team-ansprechen/): Warnzeichen, vier Stellen, an denen Konflikte haken, fünf Schritte und hilfreiche Sätze.
+
 ## Kontakt
 - [Erstgespräch buchen](https://cal.eu/logic-soul/15min) (15 Minuten)
