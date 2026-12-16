@@ -310,3 +310,7 @@ footer{background:var(--grain),#08121e}
 .kk-q span{display:block;font:300 .8rem 'DM Sans',sans-serif;color:var(--dim);font-style:normal}
 .kk-g{font-size:.92rem;margin-top:.6rem!important;color:var(--navy)}
 @media(max-width:420px){.kk-opts{grid-template-columns:1fr}}
+.card.test{flex-direction:row;flex-wrap:wrap;align-items:center;gap:1rem 2.5rem;margin-top:1.5rem}
+.card.test>div:first-child{flex:1 1 26em}
+.card.test .price{margin:0}
+.card.test>.btn{margin:0;align-self:center}

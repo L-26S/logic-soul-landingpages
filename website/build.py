@@ -440,10 +440,7 @@ business = f"""
 <p class="small" style="margin-top:1.25rem">Alle Preise zzgl. USt. Einrichtung einmalig 990 € pro Unternehmen. Alle Lizenzen laufen zum gleichen Datum, auch später hinzugekommene: eine Rechnung, ein Datum. Live-Schulung für euer Führungsteam auf Anfrage.</p>
 <h3 style="margin-top:3rem">Erst testen, ohne Risiko</h3>
 <p style="color:var(--mid)">Was ihr im Test bezahlt, wird voll auf die Jahreslizenz angerechnet. Wenn es nicht passt, endet er einfach.</p>
-<div class="cards">
-<div class="card"><h3>Firmentest</h3><div class="price">99 € <small>pro Lizenz und Monat</small></div><p>Ab 5 Lizenzen für 2 bis 3 Monate, mit allen Räumen und Werkzeugen. Wird voll auf die Jahreslizenz angerechnet.</p><a class="btn ghost" href="{CAL}" data-ev="preis-firmentest">Firmentest anfragen</a></div>
-<div class="card"><h3>Pilot mit Begleitung</h3><div class="price">1.490 € <small>einmalig</small></div><p>5 Lizenzen für 3 Monate, mit Start-, Zwischen- und Ergebnisgespräch. Wird auf den Jahresvertrag angerechnet.</p><a class="btn ghost" href="{CAL}" data-ev="preis-pilot">Pilot anfragen</a></div>
-</div>
+<div class="card test"><div><h3>Firmentest</h3><p>Ab 5 Lizenzen für 2 bis 3 Monate, mit allen Räumen und Werkzeugen. Wird voll auf die Jahreslizenz angerechnet.</p></div><div class="price">99 € <small>pro Lizenz und Monat</small></div><a class="btn" href="{CAL}" data-ev="preis-firmentest">Firmentest anfragen</a></div>
 </div></section>
 
 <section class="band navy" id="ablauf"><div class="wrap">
@@ -451,7 +448,7 @@ business = f"""
 <ol class="steps">
 <li><b>Erstgespräch, 15 Minuten</b><span>Was ist bei euch gerade los, und passt ALMA dazu?</span></li>
 <li><b>Vorführung, 45 Minuten</b><span>Eine echte Situation aus eurem Alltag, mit Übung, Systembrett und Beispielbericht.</span></li>
-<li><b>Firmentest oder Pilot</b><span>Mindestens fünf Führungskräfte testen zwei bis drei Monate.</span></li>
+<li><b>Firmentest</b><span>Mindestens fünf Führungskräfte testen zwei bis drei Monate.</span></li>
 <li><b>Jahresvertrag</b><span>Business oder Business+. Der Test wird angerechnet.</span></li>
 </ol>
 <p style="margin-top:2.5rem">In 15 Minuten zeigen wir dir den Unterschied. Kein Pitch, ein echtes Gespräch darüber, was zu euch passt.</p>
@@ -610,7 +607,7 @@ impressum = """
 
 write("index", frame("index", "Logic | Soul · Führung, irgendwie logisch", "Online-Workshops und ALMA Business für Führungskräfte und Unternehmen.", start, 0))
 write("workshops", frame("workshops", "Workshops für Führungskräfte · Logic | Soul", "Drei Online-Workshops für Führungskräfte: Was dein Team wirklich hört, Bevor es knallt, Zwischen den Stühlen.", workshops))
-write("business", frame("business", "ALMA Business für Unternehmen · Logic | Soul", "Ein geschützter Ort für Führungskräfte, mit anonymem Quartalsbericht für HR. Mit Pilot zum Start.", business))
+write("business", frame("business", "ALMA Business für Unternehmen · Logic | Soul", "Ein geschützter Ort für Führungskräfte, mit anonymem Quartalsbericht für HR. Erst testen, dann entscheiden.", business))
 write("einblicke", frame("einblicke", "Einblicke · Logic | Soul", "Meeting-Druck-Check, Live-Session, PDF, Führungs-Check für HR und Newsletter.", kostenfrei))
 write("check", frame("check", "Meeting-Druck-Check · Logic | Soul", "Acht Fragen zu deinem nächsten schwierigen Termin.", check))
 write("fuehrungs-check", frame("fuehrungs-check", "Führungs-Check für HR · Logic | Soul", "Kostenfreie anonyme Umfrage unter euren Führungskräften mit Auswertung.", fcheck))
