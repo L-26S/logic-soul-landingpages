@@ -334,3 +334,4 @@ footer{background:var(--grain),#08121e}
 .vs.light .vs-r span{color:var(--dim)}
 .vs.light .vs-r span+span{color:var(--navy)}
 .prose details{margin-top:0}
+.soon{display:inline-block;font-size:.85rem;color:var(--goldd);border:1px solid var(--gold);padding:.2rem .7rem;margin-bottom:.9rem!important}
