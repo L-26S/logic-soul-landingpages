@@ -37,7 +37,7 @@ def frame(page, title, desc, body, depth=1):
         for p, t in NAV if p != "index"
     )
     return f"""<!doctype html>
-<html lang="de" class="rund">
+<html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -49,7 +49,7 @@ def frame(page, title, desc, body, depth=1):
 <link rel="stylesheet" href="{up}style.css">
 </head>
 <body>
-<div class="draft">Entwurf, noch nicht live. Preise und Texte warten auf Freigabe. <span class="look">Ansicht: <button type="button" data-look="rund" aria-pressed="true">Abgerundet</button><button type="button" data-look="eckig" aria-pressed="false">Eckig</button></span></div>
+<div class="draft">Entwurf, noch nicht live. Preise und Texte warten auf Freigabe.</div>
 <header><div class="wrap nav">
 <a class="logo" href="{href('index', depth)}"><b>Logic</b><i>|</i><span>Soul</span></a>
 <button class="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu">☰</button>
@@ -203,7 +203,7 @@ start = f"""
 
 <section class="band navy"><div class="wrap split" style="align-items:start">
 <div>
-<h2>Es liegt nicht an dir. <em>Es fehlt der Ort davor.</em></h2>
+<h2>Es liegt nicht an dir. Es fehlt der Ort davor.</h2>
 <p>Coaching braucht einen Termin. Der Druckmoment nicht. Und eine fertige Antwort aus dem Internet geht genau dann verloren, wenn es zählt.</p>
 <p>Deshalb arbeitet hier alles systemisch: Du kommst selbst auf deinen Weg, und was du selbst herausfindest, wendest du auch an.</p>
 </div>
@@ -215,7 +215,7 @@ start = f"""
 </div></section>
 
 <section class="band"><div class="wrap">
-<h2>Probier es aus, <em>bevor du dich entscheidest</em></h2>
+<h2>Probier es aus, bevor du dich entscheidest</h2>
 <p class="lead narrow">Du musst nichts kaufen, um zu merken, ob dir diese Art zu denken liegt.</p>
 <div class="cards">
 <div class="card hl"><h3>Meeting-Druck-Check</h3><p>Acht Fragen zu deinem nächsten schwierigen Termin. Du siehst, wo der Druck sitzt und was du vorher klären kannst.</p><p class="meta">3 Minuten, ohne Anmeldung</p><a class="btn" href="check/index.html" data-ev="gratis-check">Check starten</a></div>
@@ -260,7 +260,7 @@ ws_cards = "".join(
 )
 workshops = f"""
 <section class="hero"><div class="wrap narrow">
-<h1>Drei Workshops für die Momente, <em>in denen Führung schwer wird.</em></h1>
+<h1>Drei Workshops für die Momente, in denen Führung schwer wird.</h1>
 <p>Online und im eigenen Tempo: jeden Tag ein kurzes Video, eine Seite im Arbeitsbuch und eine kleine Aufgabe für deinen Alltag. Für Führungskräfte und die, die es werden wollen.</p>
 {board("ws")}
 </div></section>
@@ -309,7 +309,7 @@ workshops = f"""
 business = f"""
 <section class="hero"><div class="wrap grid">
 <div>
-<h1>Deine Führungskräfte stehen nicht mehr <em>allein vor ihrem Team.</em></h1>
+<h1>Deine Führungskräfte stehen nicht mehr allein vor ihrem Team.</h1>
 <p>ALMA Business ist der geschützte Ort, an dem sich Führungskräfte vorbereiten, üben und nachdenken, bevor es im Team zählt. HR sieht anonym, wo Unterstützung fehlt, nie wer. Mit ALMA Business+ sind alle drei Workshops dabei.</p>
 <div class="btns"><a class="btn" href="{CAL}" data-ev="business-gespraech">Erstgespräch buchen</a><a class="btn ghost" href="#pakete">Pakete ansehen</a></div>
 </div>
@@ -330,7 +330,7 @@ business = f"""
 
 <section class="band navy" style="padding-top:0"><div class="wrap split" style="align-items:start">
 <div>
-<h2>Warum ALMA dir <em>keine Antworten vorgibt</em></h2>
+<h2>Warum ALMA dir keine Antworten vorgibt</h2>
 <p>ALMA arbeitet streng systemisch. Anders als ChatGPT oder Copilot sagt ALMA dir nicht, was du tun sollst. Wir sind überzeugt: Worauf du selbst kommst, das wendest du auch an. Vorgegebene Antworten gehen im Druckmoment schnell verloren.</p>
 <p>Systemische Arbeit hilft dir, deinen eigenen Weg zu finden. ALMA begleitet dich dabei, mit Fragen, mit Perspektiven und mit dem Blick auf alle, die zur Situation gehören.</p>
 <p>ALMA ist kein Ersatz für Coaching oder Workshops. ALMA ist die Begleitung dazwischen.</p>
@@ -345,7 +345,7 @@ business = f"""
 </div></section>
 
 <section class="band"><div class="wrap">
-<h2>Sechs Räume, je nachdem, <em>was gerade gebraucht wird</em></h2>
+<h2>Sechs Räume, je nachdem, was gerade gebraucht wird</h2>
 <div class="cards">
 <div class="card"><h3>Vorbereiten</h3><p>ALMA denkt mit und fragt nach, bis klar ist, was das Gespräch eigentlich erreichen soll.</p></div>
 <div class="card"><h3>Üben</h3><p>ALMA spielt das Gegenüber. Danach gibt es eine Nachbesprechung: Was kam wie an?</p></div>
@@ -357,7 +357,7 @@ business = f"""
 </div></section>
 
 <section class="band sand" id="werkzeuge"><div class="wrap">
-<h2>Drei Werkzeuge, <em>zum Ausprobieren</em></h2>
+<h2>Drei Werkzeuge, zum Ausprobieren</h2>
 <p class="lead narrow">Dazu kommt für HR die Lizenzverwaltung und ein anonymer Quartalsbericht ab fünf Personen, mit Empfehlungen, welcher Workshop gerade hilft.</p>
 <div class="tabs" role="tablist" aria-label="Werkzeuge">
 <button role="tab" aria-selected="true" aria-controls="t-brett" id="tab-brett">Systembrett</button>
@@ -433,7 +433,7 @@ business = f"""
 </div></section>
 
 <section class="band navy" id="ablauf"><div class="wrap">
-<h2>Kein Tool-Rollout. <em>Eine echte Einführung.</em></h2>
+<h2>Kein Tool-Rollout. Eine echte Einführung.</h2>
 <ol class="steps">
 <li><b>Erstgespräch, 15 Minuten</b><span>Was ist bei euch gerade los, und passt ALMA dazu?</span></li>
 <li><b>Vorführung, 45 Minuten</b><span>Eine echte Situation aus eurem Alltag, mit Übung, Systembrett und Beispielbericht.</span></li>
@@ -474,7 +474,7 @@ business = f"""
 # ---------------------------------------------------------------- Kostenfrei
 kostenfrei = f"""
 <section class="hero"><div class="wrap narrow">
-<h1>Einblicke, <em>die im Alltag wirken.</em></h1>
+<h1>Einblicke, die im Alltag wirken.</h1>
 <p>Hier findest du alles, was du ohne Kauf nutzen kannst. Such dir aus, was zu deiner Situation passt.</p>
 </div></section>
 <section class="band sand"><div class="wrap">
@@ -492,7 +492,7 @@ kostenfrei = f"""
 # ---------------------------------------------------------------- Meeting-Druck-Check
 check = f"""
 <section class="hero"><div class="wrap narrow">
-<h1>Wie viel Druck nimmst du <em>in deinen nächsten Termin mit?</em></h1>
+<h1>Wie viel Druck nimmst du in deinen nächsten Termin mit?</h1>
 <p>Denk an ein Gespräch oder Meeting, das bald ansteht und dir im Kopf herumgeht. Acht Fragen, drei Minuten, ohne Anmeldung.</p>
 </div></section>
 <section class="band sand"><div class="wrap">
@@ -530,7 +530,7 @@ window.CHECK={{
 # ---------------------------------------------------------------- Führungs-Check HR
 fcheck = f"""
 <section class="hero"><div class="wrap narrow">
-<h1>Wo steht euer Führungsteam <em>gerade wirklich?</em></h1>
+<h1>Wo steht euer Führungsteam gerade wirklich?</h1>
 <p>Der Führungs-Check ist eine kurze anonyme Umfrage unter euren Führungskräften. Zehn Fragen, fünf Minuten pro Person. Du bekommst eine Auswertung, und wir sprechen 30 Minuten darüber. Kostenfrei.</p>
 </div></section>
 <section class="band sand"><div class="wrap">
