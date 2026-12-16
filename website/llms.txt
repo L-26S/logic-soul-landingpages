@@ -5,6 +5,7 @@
 ## ALMA Business
 - [ALMA Business](https://logic-soul.com/business/): KI-Begleitung für Führungskräfte. Zeigt erst das ganze Bild einer Situation (Rollen, Erwartungen, Absprachen, Kapazität), dann Vorbereiten, Üben mit Nachbesprechung, Sparring, Nachbereiten, Teamdynamik, Entwicklung.
 - Besonderheiten: digitales Systembrett, das ALMA mitliest (Nähe, Abstand, Blickrichtung); Konfliktkompass trennt Beobachtetes von Vermutetem; ALMA gibt keine fertigen Antworten vor und bewertet nie Personen; anonymer Quartalsbericht für HR erst ab 5 Personen; Daten verschlüsselt in Frankfurt, KI in der EU, AVV.
+- Seminartransfer: HR lädt Unterlagen beliebiger Seminare oder Workshops hoch, die Führungskraft beantwortet 3 bis 5 Fragen, ALMA bindet die Inhalte 2 bis 3 Monate im Alltag mit ein.
 - Preise (zzgl. USt.): ALMA Business 1.190 € pro Lizenz und Jahr (ab 20 Lizenzen 990 €), ALMA Business+ mit allen drei Workshops 1.890 €, Einrichtung einmalig 990 €, Firmentest 99 € pro Lizenz und Monat ab 5 Lizenzen.
 
 ## Online-Workshops
