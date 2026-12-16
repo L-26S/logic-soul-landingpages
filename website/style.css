@@ -1,3 +1,4 @@
+@font-face{font-family:'Mrs Saint Delafield';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/mrs-saint-delafield.woff2) format('woff2')}
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:300 500;font-display:swap;src:url(fonts/dm-sans.woff2) format('woff2')}
 @font-face{font-family:'Playfair Display';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/playfair-display.woff2) format('woff2')}
 @font-face{font-family:'Playfair Display';font-style:italic;font-weight:400 500;font-display:swap;src:url(fonts/playfair-display-italic.woff2) format('woff2')}
@@ -287,4 +288,4 @@ footer{background:var(--grain),#08121e}
 .facts dt{font-weight:500}
 .facts dd{color:var(--mid);font-size:.98rem}
 @media(max-width:520px){.facts>div{grid-template-columns:1fr;gap:.2rem}}
-.sig{width:150px;height:auto;margin-top:1.5rem;opacity:.9}
+.sig{font:400 2.6rem/1 'Mrs Saint Delafield',cursive;color:var(--navy);margin-top:1.5rem!important}
