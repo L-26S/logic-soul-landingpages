@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deine Kreislauf-Karte · Was dein Team wirklich hört</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FAFAF8">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/dm-sans.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/playfair-display.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/playfair-display-italic.woff2) format('woff2')}
+:root{color-scheme:light only;--gold:#C5A059;--gold-dark:#a8863e;--navy:#0D1B2A;--sand:#F3F0E8;--felt:#ECE6D8;--border:rgba(13,27,42,0.12);--mid:rgba(13,27,42,0.65);--dim:rgba(13,27,42,0.45)}
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:#FAFAF8}
+body{color:var(--navy);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.7;-webkit-tap-highlight-color:transparent}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.page{max-width:1120px;margin:0 auto;padding:2rem 1.5rem 4rem}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.brand{font-size:0.8rem;letter-spacing:0.08em;color:var(--mid);text-decoration:none}
+.who{font-size:0.8rem;color:var(--dim)}
+.who button{border:0;background:none;text-decoration:underline;color:var(--mid);font-size:0.8rem}
+h1{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(1.7rem,3.2vw,2.3rem);line-height:1.2}
+.lead{color:var(--mid);max-width:42rem;margin-top:0.4rem}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:2.5rem;align-items:start}
+.days{display:flex;gap:0.35rem;flex-wrap:wrap;margin-bottom:1rem}
+.days button{min-width:2.6rem;height:2.6rem;border:1px solid var(--border);background:#fff;border-radius:2px;font-size:0.85rem;position:relative}
+.days button.has:after{content:"";position:absolute;left:50%;bottom:5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--gold)}
+.days button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.days .lab{align-self:center;font-size:0.8rem;color:var(--dim);margin-right:0.3rem}
+.karte{background:var(--felt);box-shadow:inset 0 0 0 9px #E0D8C6,inset 0 0 0 10px #D3C9B3,0 18px 36px -20px rgba(13,27,42,0.3);padding:1rem}
+.karte svg{display:block;width:100%;height:auto}
+.st{cursor:pointer}
+.st rect{fill:#fff;stroke:var(--navy);stroke-width:1.2}
+.st.on rect{stroke:var(--gold-dark);stroke-width:2.5}
+.st .t{font-size:13px;font-weight:500;fill:var(--navy)}
+.st .x{font-size:12.5px;fill:rgba(13,27,42,0.72)}
+.st .ph{font-size:12.5px;fill:rgba(13,27,42,0.38);font-style:italic}
+.st.me rect{fill:#FBF6EA}
+.arr{cursor:pointer}
+.arr path.l{fill:none;stroke:var(--navy);stroke-width:1.6}
+.arr path.hit{fill:none;stroke:transparent;stroke-width:26}
+.arr:hover path.l{stroke:var(--gold-dark)}
+.arr.cut path.l{stroke-dasharray:6 6;stroke:var(--gold-dark);stroke-width:2.2}
+.cutmark{fill:var(--gold);stroke:#fff;stroke-width:2}
+.mid .s{font-family:'Playfair Display',serif;font-style:italic;font-size:19px;fill:var(--navy)}
+.mid .k{font-size:11px;letter-spacing:.08em;fill:var(--dim)}
+.under{display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:1rem}
+.btn{border:1px solid var(--border);background:#fff;padding:0.55rem 0.9rem;border-radius:2px;font-size:0.85rem;line-height:1.3}
+.btn:hover{border-color:var(--navy)}
+.btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+.panel{background:#fff;border:1px solid var(--border);padding:1.2rem 1.3rem 1.3rem;margin-bottom:1.1rem}
+.panel h2{font-size:0.95rem;font-weight:500;margin-bottom:0.5rem}
+.panel p{font-size:0.86rem;color:var(--mid)}
+label.f{display:block;font-size:0.82rem;color:var(--mid);margin:0.7rem 0 0.25rem}
+label.f b{font-weight:500;color:var(--navy)}
+input.i,textarea,select{width:100%;border:1px solid var(--border);padding:0.5rem 0.65rem;border-radius:2px;background:#fff;font-size:0.9rem}
+textarea{min-height:3.6rem;resize:vertical}
+.n{display:inline-grid;place-items:center;width:1.3rem;height:1.3rem;border-radius:50%;background:var(--navy);color:#fff;font-size:0.7rem;margin-right:0.35rem;vertical-align:1px}
+.n.g{background:var(--gold-dark)}
+.small{font-size:0.78rem;color:var(--dim);margin-top:0.6rem}
+.hint{background:var(--sand);padding:0.6rem 0.75rem;font-size:0.84rem;color:var(--mid);margin-top:0.6rem}
+/* Muster */
+.muster{margin-top:3rem}
+.muster h2{font-family:'Playfair Display',serif;font-weight:400;font-size:1.6rem;margin-bottom:0.3rem}
+.words{display:flex;flex-wrap:wrap;gap:0.4rem;margin:1rem 0 1.4rem}
+.words span{background:#fff;border:1px solid var(--border);padding:0.2rem 0.6rem;font-size:0.82rem}
+.words span i{font-style:normal;color:var(--dim);margin-right:0.3rem}
+table{width:100%;border-collapse:collapse;font-size:0.86rem;background:#fff}
+th,td{text-align:left;vertical-align:top;padding:0.6rem 0.7rem;border-bottom:1px solid var(--border)}
+th{font-weight:500;font-size:0.78rem;color:var(--mid);background:var(--sand)}
+td.d{white-space:nowrap;color:var(--dim)}
+td .cut{color:var(--gold-dark)}
+.pattern{margin-top:1.2rem}
+/* Login */
+.gate{position:fixed;inset:0;background:#FAFAF8;display:grid;place-items:center;padding:1.5rem;z-index:10}
+.gate .box{max-width:400px;width:100%}
+.gate h1{margin-bottom:0.4rem}
+.gate form{margin-top:1.4rem;display:grid;gap:0.7rem}
+.gate .note{font-size:0.8rem;color:var(--dim);margin-top:1rem}
+.gate .demo{margin-top:1.2rem;border:0;background:none;text-decoration:underline;color:var(--mid);font-size:0.85rem}
+.toast{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:0.85rem;padding:0.55rem 1rem;border-radius:2px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:860px){
+  .page{padding:1.2rem 1rem 3rem}
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  .karte{padding:0.4rem}
+  table{font-size:0.8rem}
+  .hide-m{display:none}
+}
+@media print{.days,.under,.toast,.gate,.who{display:none!important}.layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <div class="box">
+    <a class="brand" href="/">Logic | Soul · Was dein Team wirklich hört</a>
+    <h1 style="margin-top:1.2rem">Deine Kreislauf-Karte</h1>
+    <p class="lead">Melde dich mit der E-Mail-Adresse an, mit der du den Kurs gebucht hast.</p>
+    <form id="login">
+      <input class="i" type="email" placeholder="E-Mail-Adresse" autocomplete="email" aria-label="E-Mail-Adresse">
+      <input class="i" type="password" placeholder="Passwort" autocomplete="current-password" aria-label="Passwort">
+      <button class="btn pri" type="submit">Anmelden</button>
+    </form>
+    <p class="note">Erstes Mal hier? Du bekommst zum Kursstart eine Mail mit einem Link, über den du dein Passwort festlegst. Deine Karte ist bis vier Wochen nach Kursende erreichbar, danach wird sie gelöscht.</p>
+    <button class="demo" id="demo" type="button">Vorschau ohne Anmeldung ansehen</button>
+  </div>
+</div>
+
+<div class="page">
+<div class="top">
+  <div>
+    <h1>Deine Kreislauf-Karte</h1>
+    <p class="lead">Du sagst etwas. Dein Team hört etwas. Es reagiert, und du reagierst auf die Reaktion. Jeden Kurstag gehst du einen Kreislauf durch und suchst die Stelle, an der du ihn unterbrechen kannst.</p>
+  </div>
+  <div class="who" id="who">Angemeldet als Vorschau · <button type="button" id="logout">Abmelden</button></div>
+</div>
+
+<div class="layout">
+<div class="main">
+  <div class="days" id="days" role="group" aria-label="Kurstag wählen"><span class="lab">Tag</span></div>
+  <div class="karte"><svg id="svg" viewBox="0 0 640 560" role="img" aria-label="Kreislauf mit vier Stationen"></svg></div>
+  <div class="under">
+    <button class="btn" id="musterBtn" type="button">Mein Muster ansehen</button>
+    <button class="btn" id="print" type="button">Drucken</button>
+  </div>
+  <p class="small">Tipp: Tipp auf einen Pfeil, um zu markieren, wo du den Kreislauf unterbrichst.</p>
+</div>
+
+<div class="side">
+  <div class="panel">
+    <h2>Ankommen</h2>
+    <p>Einmal ausatmen. Wenn du an dein Team denkst, was meldet sich zuerst?</p>
+    <input class="i" id="wort" maxlength="30" placeholder="Ein Wort" style="margin-top:0.6rem">
+  </div>
+  <div class="panel">
+    <h2 id="dayTitle">Tag 1</h2>
+    <label class="f" for="s1"><span class="n">1</span><b>Ich sage …</b></label>
+    <textarea id="s1"></textarea>
+    <label class="f" for="s2"><span class="n">2</span><b>Mein Team hört …</b></label>
+    <input class="i" id="stuhl" maxlength="24" placeholder="Aus wessen Stuhl hörst du? z. B. Tom" style="margin-bottom:0.4rem">
+    <textarea id="s2"></textarea>
+    <label class="f" for="s3"><span class="n">3</span><b>Mein Team reagiert …</b></label>
+    <textarea id="s3" placeholder="still werden, absichern, nicht mehr fragen …"></textarea>
+    <label class="f" for="s4"><span class="n g">4</span><b>Ich deute das als … und tue dann …</b></label>
+    <textarea id="s4"></textarea>
+    <label class="f" for="cut"><b>Wo unterbreche ich?</b></label>
+    <select id="cut">
+      <option value="">Noch offen</option>
+      <option value="0">Zwischen 1 und 2: anders sagen</option>
+      <option value="1">Zwischen 2 und 3: nachfragen, was ankam</option>
+      <option value="2">Zwischen 3 und 4: Reaktion anders deuten</option>
+      <option value="3">Zwischen 4 und 1: anders handeln</option>
+    </select>
+    <label class="f" for="statt"><b>Stattdessen …</b></label>
+    <textarea id="statt"></textarea>
+    <div class="hint" id="karte"></div>
+  </div>
+</div>
+</div>
+
+<section class="muster" id="muster" hidden>
+  <h2>Dein Muster</h2>
+  <p class="lead">Lies die vierte Spalte von oben nach unten. Was tust du immer wieder, wenn dein Team anders reagiert als erwartet?</p>
+  <div class="words" id="words"></div>
+  <table>
+    <thead><tr><th>Tag</th><th>Ich sage</th><th class="hide-m">Mein Team reagiert</th><th>Ich deute und tue</th><th>Hier unterbreche ich</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="panel pattern">
+    <h2>Mein Muster in einem Satz</h2>
+    <p>Das nimmst du mit in dein Teamgespräch.</p>
+    <textarea id="muster1" placeholder="Wenn mein Team …, dann …" style="margin-top:0.6rem"></textarea>
+  </div>
+</section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+var KEY='ls-kreislauf-team-v1';
+var SATZ=['Ein Satz von dir aus dieser Woche','„Meine Tür steht immer offen.“','„Das ist kein Vorwurf, aber …“','„Gut gemacht.“','„Ich vertraue dir.“','„Ich verstehe dich.“','„Wir müssen reden.“','„Macht euch keine Sorgen.“','„Das hat die Geschäftsführung so entschieden.“','Dein häufigster Satz'];
+var KARTE=['Statt nur zu reden: nachfragen, was ankam.','„Ich komme diese Woche bei jedem kurz vorbei. Zehn Minuten, ohne Agenda.“','„Der Bericht kam zwei Tage später als vereinbart. Was ist passiert?“','„Wie du gestern den Kunden aufgefangen hast, hat uns den Auftrag gerettet.“','„Das entscheidest du. Sag mir nur Bescheid, wenn das Budget über 5.000 € geht.“','„Wenn ich dich richtig höre, ärgert dich vor allem, dass … Stimmt das?“','„Ich möchte morgen mit dir über die Planung für März sprechen. Nichts Dramatisches.“','„Das wissen wir. Das wissen wir noch nicht. Am Freitag sage ich euch den nächsten Stand.“','„Ich hätte mir einen Teil anders gewünscht, verstehe aber den Grund. Hier haben wir Spielraum.“','„Ich möchte von euch wissen, was ihr hört.“'];
+var F=['s1','s2','s3','s4'],TITLE=['Ich sage','Mein Team hört','Mein Team reagiert','Ich deute und tue'];
+var st={day:1,days:{},muster:''},$=function(i){return document.getElementById(i)};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.days)st=p}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function cur(){return st.days[st.day]||(st.days[st.day]={})}
+function has(n){var d=st.days[n];return !!(d&&(d.s1||d.s4||d.wort))}
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},1800)}
+function wrap(t,max,lines){var w=(t||'').split(/\s+/),out=[],l='';w.forEach(function(x){if((l+' '+x).trim().length>max){out.push(l.trim());l=x}else l+=' '+x});if(l.trim())out.push(l.trim());if(out.length>lines){out=out.slice(0,lines);out[lines-1]=out[lines-1].replace(/.{0,2}$/,'…')}return out}
+var NS='http://www.w3.org/2000/svg';
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+// Stationen im Uhrzeigersinn: oben, rechts, unten, links
+var POS=[[320,70],[530,280],[320,490],[110,280]],W=200,H=96;
+function render(){
+  var d=cur(),svg=$('svg');svg.innerHTML='';
+  var defs=el('defs',{},svg),m=el('marker',{id:'ah',viewBox:'0 0 10 10',refX:'8',refY:'5',markerWidth:'7',markerHeight:'7',orient:'auto-start-reverse'},defs);el('path',{d:'M0,0 L10,5 L0,10 z',fill:'#0D1B2A'},m);
+  var m2=el('marker',{id:'ahg',viewBox:'0 0 10 10',refX:'8',refY:'5',markerWidth:'7',markerHeight:'7',orient:'auto-start-reverse'},defs);el('path',{d:'M0,0 L10,5 L0,10 z',fill:'#a8863e'},m2);
+  // Pfeile als Bögen
+  var ARC=[['M430,90','Q540,110 540,222'],['M540,338','Q540,450 430,470'],['M210,470','Q100,450 100,338'],['M100,222','Q100,110 210,90']];
+  ARC.forEach(function(a,i){var g=el('g',{class:'arr'+(String(d.cut)===String(i)?' cut':''),tabindex:'0',role:'button','aria-label':'Hier unterbrechen: zwischen '+(i+1)+' und '+(i%4+2>4?1:i+2)},svg);
+    el('path',{class:'hit',d:a.join(' ')},g);el('path',{class:'l',d:a.join(' '),'marker-end':String(d.cut)===String(i)?'url(#ahg)':'url(#ah)'},g);
+    if(String(d.cut)===String(i)){var c=[[505,135],[505,425],[135,425],[135,135]][i];el('circle',{class:'cutmark',cx:c[0],cy:c[1],r:9},g);}
+    g.addEventListener('click',function(){d.cut=String(d.cut)===String(i)?'':String(i);save();render();if(d.cut!=='')toast('Hier unterbrichst du den Kreislauf.')});
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();g.dispatchEvent(new Event('click'))}});
+  });
+  // Mitte
+  var mid=el('g',{class:'mid'},svg);el('text',{x:320,y:262,'text-anchor':'middle',class:'k'},mid).textContent='TAG '+st.day;
+  wrap(SATZ[st.day-1],30,2).forEach(function(l,i){el('text',{x:320,y:292+i*24,'text-anchor':'middle',class:'s'},mid).textContent=l});
+  // Stationen
+  F.forEach(function(f,i){var g=el('g',{class:'st'+(i===3?' me':''),transform:'translate('+(POS[i][0]-W/2)+','+(POS[i][1]-H/2)+')',tabindex:'0',role:'button','aria-label':TITLE[i]},svg);
+    el('rect',{width:W,height:H,rx:3},g);
+    el('text',{x:12,y:22,class:'t'},g).textContent=(i+1)+'  '+TITLE[i]+(i===1&&d.stuhl?' ('+d.stuhl+')':'');
+    var txt=d[f],ls=wrap(txt,30,3);
+    if(ls.length)ls.forEach(function(l,j){el('text',{x:12,y:44+j*17,class:'x'},g).textContent=l});
+    else el('text',{x:12,y:46,class:'ph'},g).textContent='Antippen zum Ausfüllen';
+    g.addEventListener('click',function(){$(f).focus()});
+  });
+  [].forEach.call($('days').querySelectorAll('button'),function(b){var n=+b.dataset.d;b.setAttribute('aria-pressed',n===st.day);b.classList.toggle('has',has(n))});
+  $('dayTitle').textContent='Tag '+st.day+': '+SATZ[st.day-1];
+  ['s1','s2','s3','s4','stuhl','statt','wort'].forEach(function(k){if(document.activeElement!==$(k))$(k).value=d[k]||''});
+  $('cut').value=d.cut||'';
+  $('karte').innerHTML='<b style="font-weight:500;color:#0D1B2A">Satzkarte des Tages</b><br>'+KARTE[st.day-1];
+  if(!$('muster').hidden)renderMuster();
+}
+function renderMuster(){
+  var w=$('words'),r=$('rows');w.innerHTML='';r.innerHTML='';
+  var CUT=['anders sagen','nachfragen','anders deuten','anders handeln'];
+  for(var i=1;i<=10;i++){var d=st.days[i]||{};
+    if(d.wort){var s=document.createElement('span');s.innerHTML='<i>Tag '+i+'</i>';s.appendChild(document.createTextNode(d.wort));w.appendChild(s)}
+    if(!has(i))continue;
+    var tr=document.createElement('tr');
+    [['d','Tag '+i],['',d.s1||''],['hide-m',d.s3||''],['',d.s4||''],['',(d.cut!==undefined&&d.cut!==''?CUT[+d.cut]+(d.statt?': ':''):'')+(d.statt||'')]].forEach(function(c){var td=document.createElement('td');if(c[0])td.className=c[0];td.textContent=c[1];tr.appendChild(td)});
+    r.appendChild(tr)}
+  if(!r.children.length)r.innerHTML='<tr><td colspan="5" style="color:rgba(13,27,42,.45)">Noch keine Kreisläufe. Füll zuerst einen Tag aus.</td></tr>';
+  if(document.activeElement!==$('muster1'))$('muster1').value=st.muster||'';
+}
+for(var i=1;i<=10;i++){var b=document.createElement('button');b.type='button';b.textContent=i;b.dataset.d=i;b.setAttribute('aria-label','Tag '+i);$('days').appendChild(b)}
+$('days').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.day=+b.dataset.d;save();render()});
+['s1','s2','s3','s4','stuhl','statt','wort'].forEach(function(k){$(k).addEventListener('input',function(){cur()[k]=$(k).value;save();render()})});
+$('cut').addEventListener('change',function(){cur().cut=$('cut').value;save();render()});
+$('muster1').addEventListener('input',function(){st.muster=$('muster1').value;save()});
+$('musterBtn').addEventListener('click',function(){var m=$('muster');m.hidden=!m.hidden;$('musterBtn').textContent=m.hidden?'Mein Muster ansehen':'Muster ausblenden';if(!m.hidden){renderMuster();m.scrollIntoView({behavior:'smooth'})}});
+$('print').addEventListener('click',function(){window.print()});
+// Vorschau: Anmeldung kommt mit dem Kurs-Login (wie beim Systembrett)
+$('login').addEventListener('submit',function(e){e.preventDefault();toast('In der Vorschau ist die Anmeldung noch nicht aktiv.')});
+$('demo').addEventListener('click',function(){$('gate').hidden=true});
+$('logout').addEventListener('click',function(){$('gate').hidden=false});
+if(/[?&]vorschau/.test(location.search))$('gate').hidden=true;
+render();
+})();
+</script>
+</body>
+</html>
