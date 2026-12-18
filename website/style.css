@@ -345,5 +345,7 @@ footer{background:var(--grain),#08121e}
 .brett-out{margin-top:.75rem;background:var(--cream);border-left:3px solid var(--gold);padding:1rem 1.25rem}
 .brett-out p{margin:0}
 .brett-out p+p{margin-top:.6rem}
-.brett-k{font-size:.85rem;color:var(--dim)}
+.brett-out .brett-k{font-size:.85rem;color:var(--dim);font-weight:600;margin:1.1rem 0 .15rem}
+.brett-out .brett-k:first-child{margin-top:0}
+.brett-hint{color:var(--dim);font-size:.9em}
 .brett-note{font-size:.8rem;color:var(--dim)}

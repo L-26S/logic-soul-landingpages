@@ -130,7 +130,7 @@
   // Systembrett: Figuren ziehen, drehen, Ergebnis zeigen (Beispiel nach festen Regeln, ohne KI)
   const brett = document.getElementById('brett');
   if (brett) {
-    const start = [['Du', 50, 62, 'du', 0], ['Tom', 22, 30, '', 80], ['Aylin', 78, 28, '', 45], ['Miriam', 80, 74, '', 0], ['Chefin', 12, 80, '', 75], ['Thema', 50, 22, 'thema', 0]];
+    const start = [['Du', 50, 62, 'du', 0], ['Tom', 22, 30, '', 90], ['Aylin', 78, 28, '', 270], ['Miriam', 80, 74, '', 315], ['Chefin', 12, 80, '', 75], ['Thema', 50, 22, 'thema', 0]];
     const tools = document.getElementById('brett-tools'), out = document.getElementById('brett-out');
     let figs = [], sel = null, shown = false;
     const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -153,23 +153,67 @@
     const Name = f => { const s = name(f); return s.charAt(0).toUpperCase() + s.slice(1); };
     const zu = f => f.n === 'Thema' ? 'zum Thema' : f.n === 'Chefin' ? 'zur Chefin' : 'zu ' + f.n;
     const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' und ' + a[a.length - 1];
+    const List = fs => { const s = list(fs.map(name)); return s.charAt(0).toUpperCase() + s.slice(1); };
     function read() {
       const du = figs.find(f => f.c === 'du'), people = figs.filter(f => f.c !== 'thema'), thema = figs.find(f => f.c === 'thema');
-      const obs = []; let ask = null;
-      const unseen = people.filter(f => f !== du && !figs.some(o => o !== f && facing(o, f) === 'zu'));
-      if (unseen.length) { obs.push(`Mir fällt auf, dass ${list(unseen.map(name))} von niemandem angeschaut ${unseen.length > 1 ? 'werden' : 'wird'}.`); ask = ask || `Wie ist es, wenn du von deinem Platz aus ${zu(unseen[0])} schaust?`; }
-      const backs = people.filter(f => f !== du && facing(f, du) === 'ruecken');
-      if (backs.length) { obs.push(`${list(backs.map(Name))} ${backs.length > 1 ? 'kehren' : 'kehrt'} dir den Rücken zu.`); ask = ask || `Was würde sich verändern, wenn sich ${name(backs[0])} zu dir umdreht?`; }
-      const lookDu = figs.filter(f => f !== du && facing(du, f) === 'zu');
-      obs.push(lookDu.length ? `Du selbst schaust ${list(lookDu.map(zu))}.` : 'Du selbst schaust gerade auf keine der anderen Figuren.');
-      if (thema && dist(du, thema) > .42) obs.push('Das Thema steht weit weg von dir.');
-      else if (thema) { const nearT = people.filter(f => f !== du).sort((a, b) => dist(a, thema) - dist(b, thema))[0]; if (nearT && dist(nearT, thema) < dist(du, thema)) obs.push(`${Name(nearT)} steht näher am Thema als du.`); }
-      const rand = people.filter(f => f !== du && edge(f) && !unseen.includes(f));
-      if (rand.length) obs.push(`${list(rand.map(Name))} ${rand.length > 1 ? 'stehen' : 'steht'} am Rand.`);
-      for (let i = 0; i < people.length; i++) for (let j = i + 1; j < people.length; j++) { const a = people[i], b = people[j]; if (a !== du && b !== du && facing(a, b) === 'ruecken' && facing(b, a) === 'ruecken' && dist(a, b) < .45) obs.push(`${Name(a)} und ${name(b)} stehen Rücken an Rücken.`); }
-      ask = ask || 'Welche Figur würdest du als Erstes umstellen, und wohin?';
+      const others = people.filter(f => f !== du), chef = figs.find(f => f.n === 'Chefin'), team = others.filter(f => f !== chef);
+      // Jede Figur schaut auf genau eine Figur: die, die ihrer Blickrichtung am nächsten ist (höchstens 35° daneben)
+      const diff = (a, b) => { let d = Math.abs(a.r - ang(a, b)) % 360; return d > 180 ? 360 - d : d; };
+      const target = new Map(figs.map(a => [a, a.c === 'thema' ? null : figs.filter(b => b !== a && diff(a, b) <= 35).sort((b, c) => diff(a, b) - diff(a, c))[0] || null]));
+      const sees = (a, b) => target.get(a) === b;
+      // 1. Was auffällt (Beobachtung)
+      const obs = [];
+      const unseen = others.filter(f => !figs.some(o => o !== f && sees(o, f)));
+      if (unseen.length) obs.push(`${List(unseen)} ${unseen.length > 1 ? 'werden' : 'wird'} von niemandem angeschaut.`);
+      const backs = others.filter(f => facing(f, du) === 'ruecken');
+      if (backs.length) obs.push(`${List(backs)} ${backs.length > 1 ? 'kehren' : 'kehrt'} dir den Rücken zu.`);
+      const lookDu = figs.filter(f => f !== du && sees(du, f));
+      obs.push(lookDu.length ? `Du selbst schaust ${list(lookDu.map(zu))}.` : 'Du selbst schaust auf keine der anderen Figuren.');
+      const pairs = [];
+      for (let i = 0; i < others.length; i++) for (let j = i + 1; j < others.length; j++) { const a = others[i], b = others[j]; if (sees(a, b) && sees(b, a)) pairs.push([a, b]); }
+      if (pairs.length) obs.push(`${Name(pairs[0][0])} und ${name(pairs[0][1])} schauen sich an.`);
+      // 2. Muster suchen: eine Hypothese, eine Frage, ein Versuch
+      const nearT = thema ? others.slice().sort((a, b) => dist(a, thema) - dist(b, thema))[0] : null;
+      const themaSeen = thema && people.some(f => sees(f, thema));
+      const atDu = others.filter(f => sees(f, du));
+      let hyp, ask, try_;
+      const pair = pairs[0], third = pair && others.find(f => f !== pair[0] && f !== pair[1] && !sees(pair[0], f) && !sees(pair[1], f) && f !== chef);
+      if (pair && third) {
+        hyp = `${Name(pair[0])} und ${name(pair[1])} sind einander zugewandt, ${name(third)} steht außerhalb davon. Vielleicht ist das ein Dreieck, in dem die Nähe der beiden auch davon lebt, dass jemand draußen bleibt. Dann wäre der Platz von ${name(third)} kein Zufall, sondern Teil des Musters.`;
+        ask = `Wenn ${name(third)} beschreiben müsste, wie ${name(pair[0])} und ${name(pair[1])} zueinander stehen: Was würde ${third.n === 'Tom' ? 'er' : 'sie'} sagen?`;
+        try_ = `Stell ${name(third)} probeweise zwischen die beiden und schau, was sich an deinem Blick verändert.`;
+      } else if (chef && sees(chef, du) && !sees(du, chef) && lookDu.some(f => team.includes(f))) {
+        hyp = 'Die Chefin schaut auf dich, du schaust zum Team. Vielleicht stehst du zwischen den Stühlen und trägst Erwartungen von oben nach unten weiter, ohne dass beide Seiten sich direkt sehen.';
+        ask = 'Was würde die Chefin über das Team sagen, wenn sie es einmal von deinem Platz aus sehen könnte?';
+        try_ = 'Dreh dich probeweise so, dass du die Chefin und das Team zugleich im Blick hast. Wo müsstest du dafür stehen?';
+      } else if (atDu.length >= 2) {
+        hyp = `${List(atDu)} schauen auf dich. Vielleicht läuft vieles über dich: Das gibt dem Team Halt, und zugleich trägst du dadurch mehr, als eine Person tragen kann.`;
+        ask = 'Was würde im Team als Erstes passieren, wenn du einen Schritt zurücktrittst?';
+        try_ = 'Stell dich probeweise an den Rand und schau, wohin sich die Blicke dann richten würden.';
+      } else if (thema && !themaSeen) {
+        hyp = 'Niemand schaut zum Thema. Vielleicht ist es leichter, über die Beziehungen zu sprechen als über die Sache selbst. Oder das Thema ist für jemanden so heikel, dass alle lieber wegschauen.';
+        ask = 'Wer würde als Erstes merken, dass das Thema geklärt ist, und woran?';
+        try_ = 'Dreh dich probeweise zum Thema und spür nach, wie es ist, es direkt anzuschauen.';
+      } else if (unseen.length) {
+        const u = unseen[0];
+        hyp = `${Name(u)} wird nicht angeschaut und hat trotzdem einen Platz im Bild. Vielleicht hat dieser Platz eine Funktion für das Ganze: Solange ${name(u)} außen steht, muss im Team etwas nicht angesprochen werden.`;
+        ask = `Angenommen, ${name(u)} würde ab morgen von allen angeschaut: Wer wäre am meisten überrascht, und was würde sich für dich ändern?`;
+        try_ = `Stell ${name(u)} probeweise neben dich und schau, was sich an deinem Blick verändert.`;
+      } else if (nearT && dist(nearT, thema) < dist(du, thema)) {
+        hyp = `${Name(nearT)} steht näher am Thema als du. Vielleicht trägt ${nearT.n === 'Tom' ? 'er' : 'sie'} schon mehr davon, als im Alltag sichtbar wird.`;
+        ask = `Was würde ${name(nearT)} sagen, wie es ist, so nah am Thema zu stehen?`;
+        try_ = 'Geh probeweise einen Schritt näher ans Thema und schau, wer dann wo steht.';
+      } else {
+        hyp = 'Das Bild wirkt recht ausgeglichen. Systemisch lohnt die Frage, was dieses Gleichgewicht zusammenhält, und was es kosten würde, wenn sich eine Figur bewegt.';
+        ask = 'Wer im Bild hätte am meisten davon, wenn alles so bleibt, wie es ist?';
+        try_ = 'Stell eine Figur probeweise um und schau, wie sich die anderen dann zueinander verhalten.';
+      }
       out.hidden = false;
-      out.innerHTML = `<p class="brett-k">So könnte ALMA dein Brett lesen:</p><p>${obs.slice(0, 4).join(' ')}</p><p class="kk-q">„${ask}“</p><p class="brett-note">Das Brett zeigt dein inneres Bild, nicht die Wirklichkeit. Auf dieser Seite entsteht der Text nach festen Regeln. In ALMA beschreibt die KI dein Brett frei und fragt nach.</p>`;
+      out.innerHTML = `<p class="brett-k">Was auffällt</p><p>${obs.slice(0, 3).join(' ')}</p>`
+        + `<p class="brett-k">Eine mögliche Lesart</p><p>${hyp} <span class="brett-hint">Das ist eine Hypothese, keine Tatsache.</span></p>`
+        + `<p class="brett-k">Eine Frage dazu</p><p class="kk-q">„${ask}“</p>`
+        + `<p class="brett-k">Zum Ausprobieren</p><p>${try_}</p>`
+        + '<p class="brett-note">Das Brett zeigt dein inneres Bild, nicht die Wirklichkeit. Auf dieser Seite entsteht der Text nach festen Regeln. In ALMA liest die KI dein Brett frei, bildet Hypothesen und fragt nach.</p>';
     }
 
     const place = () => {
