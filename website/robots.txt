@@ -1,0 +1,3 @@
+# Entwurf: noch nicht indexieren
+User-agent: *
+Disallow: /
