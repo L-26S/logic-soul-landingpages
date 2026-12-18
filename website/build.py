@@ -478,12 +478,15 @@ business = f"""
 <div class="tool-txt">
 <h3>Systembrett</h3>
 <p>Stell auf, wer zu der Situation gehört. Nähe, Abstand und Blickrichtung zeigen, was zwischen euch steht, und wo du selbst stehst. Was beim Grübeln im Kreis läuft, siehst du hier von außen.</p>
-<p>ALMA liest das Brett mit und sagt dir, was auffällt, zum Beispiel:</p>
-<p class="kk-q" style="margin-top:.4rem">„Mir fällt auf, dass die Chefin am Rand steht und von niemandem angeschaut wird. Wie ist es, wenn du von deinem Platz aus zu ihr schaust?“</p>
-<p class="small">Probier es aus: Zieh die Figuren an ihren Platz.</p>
-<button type="button" class="btn ghost" id="brett-reset">Neu aufstellen</button>
+<p>ALMA liest das Brett mit und sagt dir, was auffällt.</p>
+<p class="small">Probier es aus: Zieh die Figuren an ihren Platz. Tipp eine Figur an und dreh sie, damit sie dorthin schaut, wohin sie im echten Leben schaut. Dann zeig dir das Ergebnis.</p>
+<div class="btns" style="margin-top:1rem"><button type="button" class="btn" id="brett-go">Ergebnis zeigen</button><button type="button" class="btn ghost" id="brett-reset">Neu aufstellen</button></div>
 </div>
+<div class="brett-wrap">
 <div class="brett" id="brett" aria-label="Systembrett zum Ausprobieren"></div>
+<div class="brett-tools" id="brett-tools" aria-live="polite"></div>
+<div class="brett-out" id="brett-out" aria-live="polite" hidden></div>
+</div>
 </div>
 
 <div class="tool" role="tabpanel" id="t-kompass" aria-labelledby="tab-kompass" hidden>

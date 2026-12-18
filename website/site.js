@@ -127,32 +127,77 @@
     t.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); sel(tabs[(i + d + tabs.length) % tabs.length], true); } });
   });
 
-  // Systembrett: Figuren ziehen
+  // Systembrett: Figuren ziehen, drehen, Ergebnis zeigen (Beispiel nach festen Regeln, ohne KI)
   const brett = document.getElementById('brett');
   if (brett) {
-    const start = [['Du', 50, 62, 'du', 0], ['Tom', 22, 30, '', 140], ['Aylin', 78, 28, '', 220], ['Miriam', 80, 74, '', 300], ['Chefin', 20, 78, '', 60], ['Thema', 50, 22, 'thema', 0]];
+    const start = [['Du', 50, 62, 'du', 0], ['Tom', 22, 30, '', 80], ['Aylin', 78, 28, '', 45], ['Miriam', 80, 74, '', 0], ['Chefin', 12, 80, '', 75], ['Thema', 50, 22, 'thema', 0]];
+    const tools = document.getElementById('brett-tools'), out = document.getElementById('brett-out');
+    let figs = [], sel = null, shown = false;
+    const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+    const draw = f => { f.el.style.left = f.x + '%'; f.el.style.top = f.y + '%'; f.d.style.transform = `rotate(${f.r}deg)`; f.el.classList.toggle('sel', f === sel); };
+    const showTools = () => {
+      if (!sel) { tools.innerHTML = '<span>Tipp eine Figur an, um sie zu drehen.</span>'; return; }
+      tools.innerHTML = `<span><b>${sel.n}</b> schaut</span>${sel.c === 'thema' ? '<span>(Themen haben keine Blickrichtung)</span>' : '<button type="button" data-t="-45" aria-label="nach links drehen">↺</button><button type="button" data-t="45" aria-label="nach rechts drehen">↻</button>'}`;
+    };
+    const changed = () => { figs.forEach(draw); showTools(); if (shown) read(); };
+    const select = f => { sel = f; changed(); };
+    tools.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || !sel) return; sel.r = (sel.r + Number(b.dataset.t) + 360) % 360; changed(); });
+
+    // Lesen: Abstände in Pixeln, 0° = Blick nach oben
+    const pos = f => { const b = brett.getBoundingClientRect(); return { x: f.x / 100 * b.width, y: f.y / 100 * b.height, w: b.width }; };
+    const ang = (a, b) => { const p = pos(a), q = pos(b); return (Math.atan2(q.x - p.x, -(q.y - p.y)) * 180 / Math.PI + 360) % 360; };
+    const facing = (a, b) => { if (a.c === 'thema') return 'neutral'; let d = Math.abs(a.r - ang(a, b)) % 360; if (d > 180) d = 360 - d; return d <= 35 ? 'zu' : d >= 145 ? 'ruecken' : 'seitlich'; };
+    const dist = (a, b) => { const p = pos(a), q = pos(b); return Math.hypot(p.x - q.x, p.y - q.y) / p.w; };
+    const edge = f => f.x < 16 || f.x > 84 || f.y < 20 || f.y > 80;
+    const name = f => f.n === 'Thema' ? 'das Thema' : f.n === 'Chefin' ? 'die Chefin' : f.n;
+    const Name = f => { const s = name(f); return s.charAt(0).toUpperCase() + s.slice(1); };
+    const zu = f => f.n === 'Thema' ? 'zum Thema' : f.n === 'Chefin' ? 'zur Chefin' : 'zu ' + f.n;
+    const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' und ' + a[a.length - 1];
+    function read() {
+      const du = figs.find(f => f.c === 'du'), people = figs.filter(f => f.c !== 'thema'), thema = figs.find(f => f.c === 'thema');
+      const obs = []; let ask = null;
+      const unseen = people.filter(f => f !== du && !figs.some(o => o !== f && facing(o, f) === 'zu'));
+      if (unseen.length) { obs.push(`Mir fällt auf, dass ${list(unseen.map(name))} von niemandem angeschaut ${unseen.length > 1 ? 'werden' : 'wird'}.`); ask = ask || `Wie ist es, wenn du von deinem Platz aus ${zu(unseen[0])} schaust?`; }
+      const backs = people.filter(f => f !== du && facing(f, du) === 'ruecken');
+      if (backs.length) { obs.push(`${list(backs.map(Name))} ${backs.length > 1 ? 'kehren' : 'kehrt'} dir den Rücken zu.`); ask = ask || `Was würde sich verändern, wenn sich ${name(backs[0])} zu dir umdreht?`; }
+      const lookDu = figs.filter(f => f !== du && facing(du, f) === 'zu');
+      obs.push(lookDu.length ? `Du selbst schaust ${list(lookDu.map(zu))}.` : 'Du selbst schaust gerade auf keine der anderen Figuren.');
+      if (thema && dist(du, thema) > .42) obs.push('Das Thema steht weit weg von dir.');
+      else if (thema) { const nearT = people.filter(f => f !== du).sort((a, b) => dist(a, thema) - dist(b, thema))[0]; if (nearT && dist(nearT, thema) < dist(du, thema)) obs.push(`${Name(nearT)} steht näher am Thema als du.`); }
+      const rand = people.filter(f => f !== du && edge(f) && !unseen.includes(f));
+      if (rand.length) obs.push(`${list(rand.map(Name))} ${rand.length > 1 ? 'stehen' : 'steht'} am Rand.`);
+      for (let i = 0; i < people.length; i++) for (let j = i + 1; j < people.length; j++) { const a = people[i], b = people[j]; if (a !== du && b !== du && facing(a, b) === 'ruecken' && facing(b, a) === 'ruecken' && dist(a, b) < .45) obs.push(`${Name(a)} und ${name(b)} stehen Rücken an Rücken.`); }
+      ask = ask || 'Welche Figur würdest du als Erstes umstellen, und wohin?';
+      out.hidden = false;
+      out.innerHTML = `<p class="brett-k">So könnte ALMA dein Brett lesen:</p><p>${obs.slice(0, 4).join(' ')}</p><p class="kk-q">„${ask}“</p><p class="brett-note">Das Brett zeigt dein inneres Bild, nicht die Wirklichkeit. Auf dieser Seite entsteht der Text nach festen Regeln. In ALMA beschreibt die KI dein Brett frei und fragt nach.</p>`;
+    }
+
     const place = () => {
-      brett.innerHTML = '';
-      start.forEach(([n, x, y, c, r]) => {
-        const f = document.createElement('div');
-        f.className = 'fig ' + c; f.textContent = n; f.style.left = x + '%'; f.style.top = y + '%';
-        const d = document.createElement('i'); d.className = 'dir'; d.style.transform = `rotate(${r}deg)`; f.appendChild(d);
-        f.tabIndex = 0; f.setAttribute('role', 'button'); f.setAttribute('aria-label', n + ', mit Pfeiltasten verschieben');
-        f.addEventListener('pointerdown', e => {
-          brett.appendChild(f); f.setPointerCapture(e.pointerId);
-          const mv = ev => { const b = brett.getBoundingClientRect(); f.style.left = Math.min(95, Math.max(5, (ev.clientX - b.left) / b.width * 100)) + '%'; f.style.top = Math.min(90, Math.max(10, (ev.clientY - b.top) / b.height * 100)) + '%'; };
-          const up = () => { f.removeEventListener('pointermove', mv); f.removeEventListener('pointerup', up); };
-          f.addEventListener('pointermove', mv); f.addEventListener('pointerup', up);
+      brett.innerHTML = ''; sel = null; shown = false; out.hidden = true;
+      figs = start.map(([n, x, y, c, r]) => {
+        const el = document.createElement('div'); el.className = 'fig ' + c; el.textContent = n;
+        const d = document.createElement('i'); d.className = 'dir'; el.appendChild(d);
+        el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-label', n + '. Pfeiltasten verschieben, Q und E drehen.');
+        const f = { n, x, y, c, r, el, d };
+        el.addEventListener('pointerdown', e => {
+          brett.appendChild(el); el.setPointerCapture(e.pointerId); select(f);
+          const mv = ev => { const b = brett.getBoundingClientRect(); f.x = clamp((ev.clientX - b.left) / b.width * 100, 5, 95); f.y = clamp((ev.clientY - b.top) / b.height * 100, 10, 90); changed(); };
+          const up = () => { el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); };
+          el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up);
         });
-        f.addEventListener('keydown', e => {
-          const d = { ArrowLeft: [-3, 0], ArrowRight: [3, 0], ArrowUp: [0, -4], ArrowDown: [0, 4] }[e.key]; if (!d) return; e.preventDefault();
-          f.style.left = Math.min(95, Math.max(5, parseFloat(f.style.left) + d[0])) + '%'; f.style.top = Math.min(90, Math.max(10, parseFloat(f.style.top) + d[1])) + '%';
+        el.addEventListener('focus', () => { if (sel !== f) select(f); });
+        el.addEventListener('keydown', e => {
+          const m = { ArrowLeft: [-3, 0], ArrowRight: [3, 0], ArrowUp: [0, -4], ArrowDown: [0, 4] }[e.key];
+          if (m) { e.preventDefault(); f.x = clamp(f.x + m[0], 5, 95); f.y = clamp(f.y + m[1], 10, 90); changed(); }
+          else if ((e.key === 'q' || e.key === 'e') && f.c !== 'thema') { f.r = (f.r + (e.key === 'q' ? -45 : 45) + 360) % 360; changed(); }
         });
-        brett.appendChild(f);
+        brett.appendChild(el); return f;
       });
+      changed();
     };
     place();
     document.getElementById('brett-reset').addEventListener('click', place);
+    document.getElementById('brett-go').addEventListener('click', () => { shown = true; read(); out.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
   }
 
   // Konfliktkompass: ein Satz, vier mögliche Ebenen

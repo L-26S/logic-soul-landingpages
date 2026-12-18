@@ -335,3 +335,15 @@ footer{background:var(--grain),#08121e}
 .vs.light .vs-r span+span{color:var(--navy)}
 .prose details{margin-top:0}
 .soon{display:inline-block;font-size:.85rem;color:var(--goldd);border:1px solid var(--gold);padding:.2rem .7rem;margin-bottom:.9rem!important}
+
+/* Systembrett: drehen und Ergebnis */
+.brett-wrap{min-width:0}
+.fig.sel{outline:3px solid var(--gold);outline-offset:3px}
+.brett-tools{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:.9rem;color:var(--mid);margin-top:.6rem;min-height:44px}
+.brett-tools button{font:inherit;font-size:1.2rem;width:44px;height:44px;background:#fff;border:1px solid var(--line);cursor:pointer;color:var(--navy)}
+.brett-tools button:hover{border-color:var(--gold)}
+.brett-out{margin-top:.75rem;background:var(--cream);border-left:3px solid var(--gold);padding:1rem 1.25rem}
+.brett-out p{margin:0}
+.brett-out p+p{margin-top:.6rem}
+.brett-k{font-size:.85rem;color:var(--dim)}
+.brett-note{font-size:.8rem;color:var(--dim)}
